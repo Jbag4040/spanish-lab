@@ -57,7 +57,7 @@ el estante;shelf;📚;+ estantes`);
   S.forms("me queda", "quedan, le queda, le quedan, te quedan"); S.forms("probarse", "probármelas");
   S.forms("caballo", "andar a caballo");
   S.add("have", `
-he;I have (done something);✅;fn + has, ha, hemos, han
+he;I have (done something);✅;fn + has, ha, hemos, han, haya, hayas, hayan, hayamos, habías, habíamos, habían, habré, habrás, habrá, habremos, habrán, habría, habrías, habríamos, habrían, hubiera, hubieras, hubiéramos, hubieran, haberlo, habido
 sacar;get (a grade) / take out;💯;v`);
   `
 = free
@@ -315,9 +315,6 @@ Párate, por favor. Este asiento es para la señora.;Stand up, please. This seat
 Anoche soñé con un caballo que volaba.;Last night I dreamed about a horse that was flying.
 Mi sueño es enseñar y compartir lo que sé.;My dream is to teach and to share what I know.`.trim().split(/^= /m).filter(Boolean).forEach((b) => {
     const [id, ...rest] = b.trim().split("\n"), t = g.THEMES.find((x) => x.id === id);
-    t.extra = [...(t.extra || []), ...rest.map((l) => { const [es, en] = l.split(";"); return { es, en }; })];
+    t.extra = [...(t.extra || []), ...rest.map((l) => { const [es, en] = l.split(/;(?! )/); return { es, en }; })];
   });
-  /* All of these are practiced in the lessons. Only two in five also come back later on the memory schedule (js/path.js), so that the
-   * daily review stays as short as in the template and is mostly about words. */
-  for (const t of g.THEMES) (t.extra || []).forEach((l, i) => { l.light = i % 5 > 1; });
 })(typeof window !== "undefined" ? window : globalThis);

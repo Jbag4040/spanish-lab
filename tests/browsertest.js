@@ -68,7 +68,7 @@ const LOOK = `(() => {
   await size(390); await send("Page.navigate", { url: home }); await until("!!window.PATH");
   await wait(200); await look("the first screen");
 
-  const EVERY = ["", "goal", "practice", "words", "letters", "chart", "me", "ai", "progress", "talks", "talks/food.0", "hear/food.0", "listen", "phrases", "read", "speak", "check", "record", "sound", "tale", "tale/2", "speed", "test", "place", "exam", "drills", "cert/A1", "cert/none", "lesson/food-w0", "lesson/food-s0", "lesson/food-talk", "lesson/read-r", "lesson/s-gender", "lesson/st-cat", "nothing-here"];
+  const EVERY = ["", "goal", "practice", "words", "letters", "chart", "me", "ai", "progress", "talks", "talks/food.0", "hear/food.0", "listen", "phrases", "read", "speak", "check", "record", "sound", "tale", "tale/2", "speed", "test", "place", "exam", "write", "write/s1", "write/v1", "write/word-1", "write/test/s1", "write/hear", "write/sums", "write/free", "write/own", "sheets", "sheets/trace", "sheets/families", "drills", "cert/A1", "cert/none", "lesson/food-w0", "lesson/food-s0", "lesson/food-talk", "lesson/read-r", "lesson/s-gender", "lesson/st-cat", "lesson/st-bridge", "tale/26", "nothing-here"];
   for (const course of await run("Langs.ids()")) { /* a new language is looked at as soon as it is there */
     const certs = `{ certs: { "${course}.A1": { pct: 92, at: 1 } } }`;
     await learned(course, 9, certs); await load();
@@ -92,6 +92,7 @@ const LOOK = `(() => {
     await size(390);
     /* A certificate is one page, on Letter and on A4, whatever the level. */
     for (const v of ["A1"]) for (const [w, h, name] of [[8.5, 11, "Letter"], [8.27, 11.69, "A4"]]) { await go("cert/" + v); const pdf = Buffer.from((await send("Page.printToPDF", { paperWidth: w, paperHeight: h, printBackground: true })).data, "base64").toString("latin1"); ok((pdf.match(/\/Type\s*\/Page\b/g) || []).length === 1, `${course} certificate ${v} fits one ${name} page`); }
+    await go("sheets/trace"); { const pdf = Buffer.from((await send("Page.printToPDF", { preferCSSPageSize: true })).data, "base64").toString("latin1"); ok((pdf.match(/\/Type\s*\/Page\b/g) || []).length === await run(`document.querySelectorAll(".papers .paper").length`), `${course} writing sheets print one to a page`); }
     /* A wrong sentence typed, then the right one from tiles: the tiles count. */
     await run(`(() => { const make = Quiz.lesson; Quiz.lesson = (...a) => (window.asked = make(...a).filter((q) => q.type === "build" && !q.recall && q.words.length > 2).slice(0, 1)); })()`);
     let tried = false;

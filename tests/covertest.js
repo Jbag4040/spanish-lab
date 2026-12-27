@@ -7,7 +7,7 @@ require("./load.js");
 const { PATH, Exams, Langs } = globalThis, ES = Langs.get("es");
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log("FAIL", m); } };
-const LEAST = { A1: 0.97, A2: 0.97 };
+const LEAST = { A1: 0.97, A2: 0.97, B1: 0.97, B2: 0.97 };
 const textsOf = (e) => e.papers.flatMap((p) => p.parts.flatMap((part) => [part.title, ...part.text, ...part.bank, ...part.rec, ...part.qs.flatMap((q) => [q.q, ...q.text, ...q.opts, ...q.rec, ...q.points, ...q.tasks, q.model])])).filter(Boolean).map((x) => x.t);
 const known = new Set(), kinds = {};
 for (const s of PATH.es) for (const l of s.lessons) {

@@ -19,6 +19,7 @@ for (const s of STORIES) for (const p of VoiceKey.parts(s.es)) add(p, "f");
 for (const x of DRILLS.es.spoken()) add(x.say, ...x.v);
 /* The recordings of the exams and of the training for them. */
 for (const l of globalThis.Exams.LEVELS) for (const e of [globalThis.Exams.get("es", l), globalThis.Exams.training("es", l)]) if (e) for (const p of e.papers) for (const part of p.parts) for (const r of [...part.rec, ...part.qs.flatMap((q) => q.rec)]) for (const x of r.say) add(x, r.who);
+for (const s of globalThis.SHEETS.es.sets) for (const x of s.items) add(globalThis.SHEETS.es.info(x).say, "f");
 add(L.sample, "f");
 /* Numbers are put together from these pieces: up to 99, the hundreds, and the thousands up to 99. */
 for (let n = 0; n < 100; n++) { add(Spanish.number(n), "f"); if (n) add(Spanish.number(n * 1000), "f"); }

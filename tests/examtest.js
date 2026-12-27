@@ -13,8 +13,10 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log("FAIL", m); } };
 const SHAPE = {
   A1: { R: [45, 5, 6, 6, 8], L: [25, 5, 5, 8, 7], W: [25, 1, 1], S: [10, 1, 1, 5] },
   A2: { R: [60, 5, 8, 6, 6], L: [40, 6, 6, 6, 7], W: [45, 1, 1], S: [12, 1, 1, 5] },
+  B1: { R: [70, 6, 6, 6, 6, 6], L: [40, 6, 6, 6, 6, 6], W: [60, 1, 1], S: [15, 1, 4, 2, 4] },
+  B2: { R: [70, 6, 10, 6, 14], L: [40, 6, 6, 6, 6, 6], W: [80, 1, 1], S: [20, 3, 2, 3] },
 };
-const TOTAL = { A1: { l: 25, r: 25 }, A2: { l: 25, r: 25 } };
+const TOTAL = { A1: { l: 25, r: 25 }, A2: { l: 25, r: 25 }, B1: { l: 30, r: 30 }, B2: { l: 30, r: 36 } };
 const scenes = new Set(Scenes.list.map((s) => s.en));
 const side = "es";
 for (const level of Object.keys(SHAPE).filter((x) => (globalThis.EXAM_TEXT || {})[x])) {
@@ -55,7 +57,7 @@ for (const level of Object.keys(SHAPE).filter((x) => (globalThis.EXAM_TEXT || {}
 }
 
 /* Marks to points to a result. */
-for (const l of ["A1", "A2"]) for (const [k, p] of Object.entries(E.PASS[l])) {
+for (const l of ["A1", "A2", "B1", "B2"]) for (const [k, p] of Object.entries(E.PASS[l])) {
   const of = (TOTAL[l] || {})[k] || 60, need = Math.round(p * of);
   ok(E.points(l, k, need / of) >= 60 && E.points(l, k, (need - 1) / of) < 60, `${l} ${k}: ${need} of ${of} is the pass mark`);
   ok(E.points(l, k, 0) === 0 && E.points(l, k, 1) === 100, `${l} ${k} goes from 0 to 100`);

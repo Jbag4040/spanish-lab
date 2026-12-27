@@ -14,9 +14,10 @@ for (const [n, s] of [[0, "cero"], [16, "dieciséis"], [21, "veintiuno"], [31, "
 for (const w of L.dict.WORDS.values()) { const x = L.word(w); ok(x.front && x.back && x.reading && !/undefined|~/.test(Object.values(x).join()), "complete: " + w.key); if (L.beats(w)) ok(/^0*10*$/.test(L.beats(w)), "one strong part: " + w.key); }
 /* One variety: Latin American. The words of Spain are mentioned in notes, never used in a sentence. */
 const lines = [...THEMES.flatMap((t) => [...t.sentences, ...t.talk, ...t.more.flat(), ...(t.extra || [])]), ...GRAMMAR.flatMap((x) => x.sentences), ...SERIES.flatMap((e) => e.lines), ...STORIES];
+const SPAIN = new Set(GRAMMAR.filter((x) => x.id === "g-spain").flatMap((x) => x.sentences)); /* the lesson about Spain itself */
 for (const l of lines) {
-  const m = l.es.match(/(?<!\p{L})(vosotr[oa]s|os|vuestr[oa]s?|coger?|cojo|zumo|ordenador|móvil|patatas?|gafas|billetes?|conducir|vale|aparcar)(?!\p{L})/iu) || l.es.match(/(?<!\p{L})(?!dieciséis|veintiséis)\p{L}+(áis|éis)(?!\p{L})/u);
-  if (/España|Madrid/.test(l.es)) continue; /* said in Spain, on purpose */
+  const m = l.es.match(/(?<!\p{L})(vosotr[oa]s|os|vuestr[oa]s?|coger?|cojo|zumo|ordenador|móvil|patatas?|gafas|billetes?|conducir|(?<!que )vale(?! más| la pena)|aparcar)(?!\p{L})/iu) || l.es.match(/(?<!\p{L})(?!dieciséis|veintiséis)\p{L}+(áis|éis)(?!\p{L})/u);
+  if (/España|Madrid/.test(l.es) || SPAIN.has(l)) continue; /* said in Spain, on purpose */
   ok(!m, `said in Spain, not in Latin America: ${m && m[0]}: ${l.es}`);
   /* Marks that open are closed, and a question in one language is a question in the other. */
   const n = (c) => l.es.split(c).length - 1;

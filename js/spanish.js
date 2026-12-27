@@ -87,7 +87,7 @@
   const sounds = (t) => t.replace(/[¿?¡!.,…]/g, "").split(/\s+/).filter(Boolean).map(sayWord).join(" ");
 
   /* ── forms ── */
-  const MANY = { país: "países", joven: "jóvenes", examen: "exámenes" };
+  const MANY = { país: "países", joven: "jóvenes", examen: "exámenes", imagen: "imágenes", orden: "órdenes", volumen: "volúmenes", resumen: "resúmenes", origen: "orígenes", carácter: "caracteres", currículum: "currículums", clóset: "clósets" };
   const plural = (w) => MANY[w] || (/[aeiouáéó]$/.test(w) ? w + "s" : /z$/.test(w) ? w.slice(0, -1) + "ces" : /[áéíóú][ns]$/.test(w) ? plain(w) + "es" : /[^áéíóú]s$/.test(w) && syllables(w).length > 1 && stress(w) < syllables(w).length - 1 ? w : w + "es");
   function adjective(w) {
     if (/o$/.test(w)) { const s = w.slice(0, -1); return [s + "a", s + "os", s + "as"]; }
@@ -105,16 +105,17 @@
 
   /* ── past, going on, and asking: the forms A2 needs, for every verb ── */
   const PAST = { seguir: "seguí seguiste siguió seguimos siguieron", conseguir: "conseguí conseguiste consiguió conseguimos consiguieron", ser: "fui fuiste fue fuimos fueron", ir: "fui fuiste fue fuimos fueron", dar: "di diste dio dimos dieron", ver: "vi viste vio vimos vieron", hacer: "hice hiciste hizo hicimos hicieron", decir: "dije dijiste dijo dijimos dijeron", traer: "traje trajiste trajo trajimos trajeron", "reír": "reí reíste rio reímos rieron", "sonreír": "sonreí sonreíste sonrió sonreímos sonrieron", "oír": "oí oíste oyó oímos oyeron" };
-  const STEM = { estar: "estuv", tener: "tuv", poder: "pud", poner: "pus", saber: "sup", querer: "quis", venir: "vin", haber: "hub", andar: "anduv" };
-  const DONE = { hacer: "hecho", decir: "dicho", ver: "visto", escribir: "escrito", abrir: "abierto", poner: "puesto", volver: "vuelto", devolver: "devuelto", romper: "roto", morir: "muerto", "freír": "frito", ir: "ido" };
+  const STEM = { mantener: "mantuv", proponer: "propus", suponer: "supus", producir: "produj", traducir: "traduj", reducir: "reduj", estar: "estuv", tener: "tuv", poder: "pud", poner: "pus", saber: "sup", querer: "quis", venir: "vin", haber: "hub", andar: "anduv" };
+  const DONE = { proponer: "propuesto", suponer: "supuesto", describir: "descrito", descubrir: "descubierto", resolver: "resuelto", hacer: "hecho", decir: "dicho", ver: "visto", escribir: "escrito", abrir: "abierto", poner: "puesto", volver: "vuelto", devolver: "devuelto", romper: "roto", morir: "muerto", "freír": "frito", ir: "ido" };
   const GOING = { seguir: "siguiendo", conseguir: "consiguiendo", ir: "yendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", "reír": "riendo", "oír": "oyendo" };
+  const WILL = { tener: "tendr", poner: "pondr", venir: "vendr", salir: "saldr", poder: "podr", querer: "querr", saber: "sabr", haber: "habr", hacer: "har", decir: "dir", mantener: "mantendr", proponer: "propondr" }, WE = { ir: "vaya", ser: "sea", estar: "este", dar: "de", saber: "sepa", ver: "vea", dormir: "durma", morir: "muera" };
   const ASK = { ir: "vaya vayan", ser: "sea sean", estar: "esté estén", dar: "dé den", saber: "sepa sepan" }, DO = { hacer: "haz", decir: "di", poner: "pon", salir: "sal", tener: "ten", venir: "ven", ir: "ve" };
   /** What a verb can also look like. five: its present; the vowel that changes in it changes here too. */
   function later(verb, five) {
     const self = /se$/.test(verb), base = verb.replace(/se$/, ""), kind = plain(base).slice(-2, -1), stem = base.slice(0, -2), vowel = /[aeiouáéíóú]$/.test(stem) && !/[gq]u$/.test(stem);
     const bare = five.map((f) => f.split(" ").pop()), narrow = kind === "i" ? (/(ie|i)[^aeiou]+(e|o)$/.test(bare[0]) && /e[^aeiou]+$/.test(stem) ? stem.replace(/e([^aeiou]+)$/, "i$1") : /o[^aeiou]+$/.test(stem) && /ue/.test(bare[0]) ? stem.replace(/o([^aeiou]+)$/, "u$1") : stem) : stem;
     const soft = stem.replace(/c$/, "qu").replace(/g$/, "gu").replace(/z$/, "c");
-    const past = PAST[base] ? PAST[base].split(" ") : STEM[base] ? ["e", "iste", "o", "imos", "ieron"].map((e) => STEM[base] + e) : kind === "a" ? [soft + "é", stem + "aste", stem + "ó", stem + "amos", stem + "aron"]
+    const past = PAST[base] ? PAST[base].split(" ") : STEM[base] ? ["e", "iste", "o", "imos", /j$/.test(STEM[base]) ? "eron" : "ieron"].map((e) => STEM[base] + e) : kind === "a" ? [soft + "é", stem + "aste", stem + "ó", stem + "amos", stem + "aron"]
       : vowel ? [stem + "í", stem + "íste", stem + "yó", stem + "ímos", stem + "yeron"] : [stem + "í", stem + "iste", narrow + "ió", stem + "imos", narrow + "ieron"];
     const was = base === "ser" ? ["era", "eras", "era", "éramos", "eran"] : base === "ir" ? ["iba", "ibas", "iba", "íbamos", "iban"] : base === "ver" ? ["veía", "veías", "veía", "veíamos", "veían"] : kind === "a" ? ["aba", "abas", "aba", "ábamos", "aban"].map((e) => stem + e) : ["ía", "ías", "ía", "íamos", "ían"].map((e) => stem + e);
     const done = DONE[base] || stem + (kind === "a" ? "ado" : vowel ? "ído" : "ido"), going = GOING[base] || (kind === "a" ? stem + "ando" : vowel ? stem + "yendo" : narrow + "iendo");
@@ -122,6 +123,14 @@
     const mine = (list) => (self ? list.map((f, i) => SELF[i] + " " + f) : list);
     const out = [...mine(past), ...mine(was), done, going, ...ask, ask[0] + "s"];
     if (DO[base]) out.push(DO[base]);
+    /* What will be, what would be, and what one wants, doubts or hopes: hablaré, hablaría, hablemos, hablara. */
+    const root = WILL[base] || plain(base), end = kind === "i" && !WILL[base] ? narrow : stem;
+    out.push(...mine(["é", "ás", "á", "emos", "án"].map((e) => root + e)), ...mine(["ía", "ías", "ía", "íamos", "ían"].map((e) => root + e)));
+    out.push(...mine([(WE[base] || (/(go|zco|yo)$/.test(bare[0]) ? ask[0] : end.replace(...(kind === "a" ? [/c$/, "qu"] : [/$/, ""])).replace(...(kind === "a" ? [/g$/, "gu"] : [/(?!)/, ""])).replace(...(kind === "a" ? [/z$/, "c"] : [/(?!)/, ""])) + (kind === "a" ? "e" : "a"))) + "mos"]).map((x) => (self ? x.replace(/^me /, "nos ") : x)));
+    if (self) out.push(...[ask[0], ask[0] + "s", ask[1]].map((f, i) => ["se", "te", "se"][i] + " " + f), "me " + ask[0]);
+    const they = past[4].replace(/ron$/, "");
+    out.push(...mine([they + "ra", they + "ras", they + "ra", they.replace(/a$/, "á").replace(/e$/, "é") + "ramos", they + "ran"]));
+    if (/o$/.test(done)) out.push(done.replace(/o$/, "a"), done + "s", done.replace(/o$/, "as"));
     /* With the little words at the end: verlo, dígame, siéntese, ayúdame, mirándolo. */
     const strong = (f) => {
       if (/[áéíóú]/.test(f)) return f;

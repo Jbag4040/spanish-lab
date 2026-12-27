@@ -185,5 +185,4 @@ The strong part moves|Push the marked vowel.|hablo habló|papa papá|esta está|
   /** Every text of the drills, with the voices it needs: tools/voice/list.js. */
   ES.spoken = () => [...letters.map((x) => ({ say: x.say, v: ["f"] })), ...flat(ES.sounds.map((s) => s.demo)).map((x) => ({ say: x.say, v: ["f"] })), ...flat(ES.ladder.rows.map((r) => r.rows.map((x) => x.cells))).map((x) => ({ say: x.say, v: ["f"] })), ...flat(ES.twins.map((t) => t.pairs)).map((x) => ({ say: x.say, v: ["f", "m", "f2", "m2"] })), ...ES.twist.map((x) => ({ say: x.say, v: ["f", "m"] }))];
   g.DRILLS = { es: ES };
-  g.SHEETS = g.SHEETS || {}; /* no writing sheets: whoever learns from English can write these letters already */
 })(typeof window !== "undefined" ? window : globalThis);

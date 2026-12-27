@@ -1,5 +1,5 @@
 /* Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-/* Short stories to read, and "The blue key", one story in ten episodes: Clara moves into an old building, finds a key that opens
+/* Short stories to read, and "The blue key", one story in 26 episodes (from the eleventh on in stories2.js): Clara moves into an old building, finds a key that opens
  * nothing, and looks for its door with her neighbor Teo and a cat. The episodes use words the course has taught by then.
  *   = id | the theme it follows | title in English       who | Spanish | English      who: n the storyteller, f Clara, m Teo
  *   ? question | right | wrong | wrong
@@ -26,7 +26,7 @@
     ["st-letter", "Story: a message for nobody", "Marta escribe un mensaje: «Te espero en la plaza a las seis». Pero el número no es correcto, y el mensaje llega a Andrés. Andrés no conoce a Marta. Piensa un poco, se pone una camisa azul y va a la plaza. A las seis hay una mujer al lado de la iglesia. Mira su teléfono. «¿Marta?» «Sí. ¿Y usted quién es?» «Soy el número equivocado», dice Andrés. Ella está muy seria. Después se ríe. Hoy tienen dos hijos y un perro.",
       "Marta writes a message: \"I'll wait for you on the square at six.\" But the number isn't right, and the message goes to Andrés. Andrés doesn't know Marta. He thinks for a moment, puts on a blue shirt and goes to the square. At six there's a woman next to the church. She's looking at her phone. \"Marta?\" \"Yes. And who are you?\" \"I'm the wrong number,\" says Andrés. She's very serious. Then she laughs. Today they have two children and a dog.",
       [["Why does Andrés get the message?", ["The number is wrong", "He's Marta's friend", "He works at the church"]], ["What do they have today?", ["Two children and a dog", "A store", "Two dogs"]]]],
-  ].map(([id, title, es, en, q]) => ({ id, level: 1, title: { en: title }, es, en, q }));
+  ].map(([id, title, es, en, q]) => ({ id, level: 1, title: { en: title }, es, en, q })).concat(g.STORIES_MORE || []);
   /* Words the stories use and no lesson teaches: a tap still gives their meaning. */
   g.GLOSS = `reina|queen
 papel|paper
@@ -50,7 +50,7 @@ cuánta|how much
 bastantes|enough
 esté|is (after "until")
 desayunar|have breakfast
-contra|against`.split("\n").map((l) => l.split("|"));
+contra|against`.split("\n").map((l) => l.split("|")).concat(g.GLOSS_MORE || []);
 
   S.add("series", `
 el vecino;neighbor;🏘️;+ vecina, vecinos
@@ -196,7 +196,7 @@ n | Después dice: «Mañana hacemos una fiesta aquí». | Then she says, "Tomor
 f | Me encanta la idea. Yo llevo el pan. | I love the idea. I'll bring the bread.
 m | Yo llevo la guitarra. | I'll bring my guitar.
 n | Y Canela duerme al sol. | And Canela sleeps in the sun.
-? What is behind the blue door? | A garden | A library | An old kitchen`.trim().split(/^= /m).filter(Boolean).map((b) => {
+? What is behind the blue door? | A garden | A library | An old kitchen`.concat(g.SERIES_MORE || "").trim().split(/^= /m).filter(Boolean).map((b) => {
     const [head, ...rows] = b.trim().split("\n"), [id, after, en] = head.split(" | "), lines = [];
     for (const r of rows) {
       const p = r.split(" | ").map((x) => x.trim());
@@ -211,6 +211,6 @@ arriba;up / upstairs;⬆️;
 ochenta;eighty;;
 el limonero;lemon tree;🍋;
 te quiero;I love you;❤️;`);
-  S.names("Vega Tomás Los");
+  S.names("Vega Tomás Los Salas Capitán Julio Mendoza Rosario Elvira Sanz Amparo Cielo Azul");
   S.index();
 })(typeof window !== "undefined" ? window : globalThis);

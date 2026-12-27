@@ -15,7 +15,7 @@ the template as of commit `db31052` (December 26, 2026), so that improvements ca
 | `js/quiz.js` | A typed answer that is nearly one of several right ones ("la casa / casa") now gets the hint "very close"; `¿¡«»` are ignored like other marks |
 | `js/path.js` | `closeBy: true` in a pack: words such as *but*, *with* and *already* are taught just before the first sentences that use them, not in one long list |
 | `js/path.js` | An extra sentence marked `light` is practiced in its lesson but does not join the memory schedule, so that many extra sentences do not make the daily review longer |
-| `js/exams.js` | Pass marks of A1 and A2 are those of DELE: 60%, in two pairs of papers |
+| `js/exams.js` | Pass marks are those of DELE at every level: 60%, in two pairs of papers |
 | `js/drills.js` | The hands-free drill offers only the sets a language has. Before, it failed without the ladder of syllables or the clusters |
 | `js/reader.js` | Only the measuring is left. Splitting a text into words belongs to the pack |
 | `tools/check-pack.js` | Interface texts are compared with one set |
@@ -31,6 +31,13 @@ the same address without touching each other.
 `js/spanish.js` (the counterpart of `thai.js`), `js/lang/es.js`, all of `js/data/`, `js/scenes.js`, `js/guide.js`, `js/voicekey.js`, the look in
 `css/styles.css`, icons and launch pictures, `tools/voice/`, and the tests `spanishtest`, `readertest`, `pathtest`, `fixtest`, `scenetest`, `voicetest`.
 
+## Writing by hand and the AI tutor
+
+`hand.js`, `pad.js`, `sheets.js`, `sheetviews.js`, `writeviews.js` and `aiviews.js` are the template's, with the names changed. New are
+`js/data/strokes.js` (the template's English letters plus the accents, ñ, ü, ¿ and ¡, whose strokes are worked out from the plain letters),
+`js/data/sheets.js`, and the Spanish side of `js/data/missions.js` and `worker/src/worker.js`. `writeviews.js` puts "capital" and "small" before
+the letter's name.
+
 ## Left out
 
-`thai.js`, `aiviews.js`, `hand.js`, `pad.js`, `sheets.js`, `sheetviews.js`, `writeviews.js`, the worker, the exams of B1 and B2, and the workbooks.
+`thai.js` and the drills only a tone language needs.

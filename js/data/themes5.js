@@ -12,7 +12,7 @@ I can say what people are doing and what they did, step by step.
 Sentarse is to sit down, estar sentado to be sitting. "Me siento" can mean "I sit down" or "I feel"; the rest of the sentence tells you which.
 In much of Latin America pararse means to stand up. In Spain it means to stop.
 == words
-reírse;laugh;😂;+ me río, te ríes, se ríe, nos reímos, se ríen, me reí, se rio, se rieron, riendo, te rías
+reírse;laugh;😂;v río ríes ríe reímos ríen + me río, te ríes, se ríe, nos reímos, se ríen, me reí, se rio, se rieron, riendo, te rías
 llorar;cry;😭;v
 sonreír;smile;😊;+ sonríe, sonrío, sonríes, sonríen, sonrió, sonriendo
 sentarse;sit down;🪑;+ se sienta, te sientas, nos sentamos, me senté, se sentó, siéntese, siéntate, sentado, sentada, sentados
@@ -21,7 +21,7 @@ empujar;push;🫸;v
 jalar;pull;🫷;v
 recoger;pick up;🫳;v recojo recoges recoge recogemos recogen
 romper;break;💥;v
-caerse;fall;🤕;+ me caigo, te caes, se cae, me caí, se cayó, se cayeron, caer
+caerse;fall;🤕;v caigo caes cae caemos caen + me caigo, te caes, se cae, me caí, se cayó, se cayeron, caer
 preparar;prepare / make;🧑‍🍳;v
 enseñar;teach / show;👩‍🏫;v
 compartir;share;🍕;v
@@ -511,7 +511,7 @@ los calcetines;socks;🧦
 la librería;bookstore;📚
 la zapatería;shoe store;👞
 la carnicería;butcher's;🥩
-probarse;try on;🪞;+ me pruebo, te pruebas, se prueba, me probé, probarme, probárselo, probárselas, probármelo
+probarse;try on;🪞;v pruebo pruebas prueba probamos prueban + me pruebo, te pruebas, se prueba, me probé, probarme, probárselo, probárselas, probármelo
 el recibo;receipt;🧾
 gastar;spend;💸;v
 el cajero;ATM / cashier;🏧;+ cajera
@@ -588,7 +588,7 @@ la excursión;excursion;🥾;+ excursiones
 la cámara;camera;📷
 acampar;camp;⛺;v
 la vista;view;🌄
-perderse;get lost;🧭;+ me pierdo, se pierde, nos perdimos, me perdí, se perdió, nos perdemos
+perderse;get lost;🧭;v pierdo pierdes pierde perdemos pierden + me pierdo, se pierde, nos perdimos, me perdí, se perdió, nos perdemos
 el desierto;desert;🏜️
 el volcán;volcano;🌋;+ volcanes
 el grado;degree (temperature);🌡️

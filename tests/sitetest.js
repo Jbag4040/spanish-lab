@@ -6,7 +6,7 @@ let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } };
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "spanishlab-")), { name, files } = make(out, ["audio", "splash"]);
 const all = fs.readFileSync(path.join(out, name), "utf8"), page = fs.readFileSync(path.join(out, "index.html"), "utf8"), list = fs.readdirSync(out).sort();
-ok(list.join() === "LICENSE,css,fonts,icons,index.html,js,manifest.webmanifest,sw.js", "only the app: " + list);
+ok(list.join() === "LICENSE,css,fonts,icons,index.html,js,manifest.webmanifest,sw.js,workbooks", "only the app: " + list);
 ok((page.match(/<script/g) || []).length === 1 && page.includes(`<script src="${name}">`), "one script");
 for (const f of files) ok(all.includes(fs.readFileSync(path.join(__dirname, "..", f), "utf8").replace(/^\/\* Spanish Lab ©.*\*\/\r?\n/, "").trim().slice(-400)), f + " is in it");
 try { new vm.Script(all); ok(true); } catch (e) { ok(false, "the script can be read: " + e.message); }

@@ -225,9 +225,9 @@ I can describe my day from morning to night, with times.
 Lunch, el almuerzo, is usually between one and three, and dinner is late and light.
 The verbs with "me" are things you do to yourself: me visto, I get dressed; me acuesto, I go to bed.
 == words
-despertarse;wake up;⏰;+ me despierto, te despiertas, se despierta, nos despertamos, se despiertan
-acostarse;go to bed;🛏️;+ me acuesto, te acuestas, se acuesta, nos acostamos, se acuestan
-vestirse;get dressed;👕;+ me visto, te vistes, se viste, nos vestimos, se visten
+despertarse;wake up;⏰;v despierto despiertas despierta despertamos despiertan + me despierto, te despiertas, se despierta, nos despertamos, se despiertan
+acostarse;go to bed;🛏️;v acuesto acuestas acuesta acostamos acuestan + me acuesto, te acuestas, se acuesta, nos acostamos, se acuestan
+vestirse;get dressed;👕;v visto vistes viste vestimos visten + me visto, te vistes, se viste, nos vestimos, se visten
 lavarse;wash (your hands, your face);🧼;v
 cepillarse;brush (your teeth);🪥;v
 desayunar;have breakfast;🥣;v

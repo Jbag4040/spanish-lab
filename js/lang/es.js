@@ -86,6 +86,19 @@
       sec("Building sentences", ["g-selo", "g-as"].map(gram));
       themes("move3 thing3 trip2 past2");
       ready("A2", ["g-join"]);
+      themes("small2 school work hotel phone festival");
+      sec("What will be, what would be", ["g-will", "g-would", "g-had"].map(gram));
+      themes("tech money beach renting fitness emergency nature2");
+      sec("Wishes and feelings", ["g-want", "g-feel", "g-dont"].map(gram));
+      themes("love opinions society learn2 work2 link2 world2 people3");
+      sec("Longer sentences", ["g-until", "g-porpara", "g-se", "g-passive", "g-still"].map(gram));
+      themes("think3 place3 life3 link3 course4 mind4 world4");
+      ready("B1", ["g-spain", "g-vos"]); /* the real exam uses recordings from several countries */
+      themes("people5 career5 argue5 city5");
+      sec("What isn't so", ["g-if2", "g-if3", "g-wanted"].map(gram));
+      themes("letter5 story5 health5 links5");
+      sec("Precise sentences", ["g-told", "g-although", "g-someone"].map(gram));
+      ready("B2", ["g-become", "g-by-then"]);
       sec("Reading and stories", STORIES.map(tale), true);
     },
 

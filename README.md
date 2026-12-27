@@ -11,34 +11,40 @@ same way of teaching, with a new language, new pictures, new guides, new voices 
 
 ![The first page on a computer: today's session, the week, and how well each word is remembered](docs/screenshots/today.png)
 
-| A new word | A conversation to act out | How a sound is made | Ten episodes of one story |
+| A new word | A conversation to act out | How a sound is made | Letters, by hand |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/word.png" width="200" alt="The word la guitarra with its strong syllable, how it sounds, and a note"> | <img src="docs/screenshots/conversation.png" width="200" alt="A conversation about food between a woman and a man, with a note on me gusta"> | <img src="docs/screenshots/sound.png" width="200" alt="A mouth from the side with the tongue in place for one sound"> | <img src="docs/screenshots/story.png" width="200" alt="Episode 2 of The blue key"> |
+| <img src="docs/screenshots/word.png" width="200" alt="The word la guitarra with its strong syllable, how it sounds, and a note"> | <img src="docs/screenshots/conversation.png" width="200" alt="A conversation about food between a woman and a man, with a note on me gusta"> | <img src="docs/screenshots/sound.png" width="200" alt="A mouth from the side with the tongue in place for one sound"> | <img src="docs/screenshots/write.png" width="200" alt="The letter ñ with numbered arrows, to be written with a finger"> |
 
 ## What is in it
 
-| | |
-|---|---|
-| **Path** | 821 lessons and 559 short practice lessons in 71 sections, from zero to the end of A2, in the order of the template |
-| **Words** | 1,199; 95 in 100 come back in at least three different sentences |
-| **Conversations** | 88, each with a role to take |
-| **Exams** | A full practice exam for A1 and for A2, in the shape of DELE, the official exam, each after its own training |
-| **Reading** | 6 short stories and 10 episodes of one long one |
-| **Grammar** | 26 short lessons, plus notes where English speakers go wrong |
-| **Culture** | 44 notes |
-| **Voices** | 4,282 recordings in four voices, about 45 MB |
+| | Spanish Lab | The template, for one language |
+|---|---|---|
+| **Levels** | A1, A2, B1, B2 | A1, A2, B1, B2 |
+| **Themes** | 80, in the template's order | 79 |
+| **Words** | 2,195; 99 in 100 come back in at least three different sentences | about 1,550 |
+| **Sentences** | 4,364 | about 2,200 |
+| **Conversations** | 160, each with a role to take | 156 |
+| **Grammar** | 47 short lessons, plus notes where English speakers go wrong | |
+| **Exams** | A full practice exam at each level, in the shape of DELE, the official exam, each after its own training | the same |
+| **Reading** | 22 stories and 26 episodes of one long one | the same |
+| **Writing by hand** | On the screen with a finger or stylus, 19 kinds of sheets to print, a workbook of 92 pages | the same |
+| **Culture** | 80 notes | |
+| **Voices** | 7,981 recordings in four voices, about 98 MB | |
+| **AI tutor** | Written and tested, switched off: [it needs a server](docs/ai-tutor.md) | on |
 
-### Does it cover A1 and A2?
+### Does it cover the levels?
 
 Measured, not guessed; `node tests/covertest.js 1` prints it again.
 
-| | A1 | A2 |
-|---|:---:|:---:|
-| Words of the practice exam that are taught before it | 98% | 98% |
-| Kinds of task in the exam that are trained before it | all | all |
+| | A1 | A2 | B1 | B2 |
+|---|:---:|:---:|:---:|:---:|
+| Words taught by the end of the level | 753 | 1,203 | 1,941 | 2,195 |
+| Words of the practice exam that are taught before it | 98% | 98% | 97% | 98% |
+| Kinds of task in the exam that are trained before it | all | all | all | all |
 
 The practice exams were written for this course from the published exam guides, so this shows that the course teaches what they ask for. It is not proof
-that a learner passes the real exam: nobody has tried that yet.
+that a learner passes the real exam: nobody has tried that yet. For B2 in particular the course gives the grammar and the kinds of task, but
+fewer words than people at that level usually know. Whoever wants to pass B2 should also read and listen to a lot of Spanish outside it.
 
 - **Strong syllables you can see.** Every word shows its beats, a big circle for the strong one, and how it sounds to someone who
   reads English: *guitarra*, ghee-TAH-rrah. Both are worked out from the spelling (`js/spanish.js`).
@@ -46,7 +52,7 @@ that a learner passes the real exam: nobody has tried that yet.
   *levantarse*, so any word in any story can be tapped.
 - **Reading aloud in ten lessons**: five clean vowels, the silent h, ñ and ll, j and g, one r or two, where the strong part goes.
 - **A sound gym** with pairs that change the word: *pero* and *perro*, *papa* and *papá*, in four voices.
-- **"The blue key"**, one long story: Clara finds a key that opens nothing, and looks for its door with her neighbor and his cat.
+- **"The blue key"**, one story in 26 episodes: Clara finds a key that opens nothing, and looks for its door with her neighbor and his cat.
 - **24 scenes from across the Spanish-speaking world**, drawn in code in four lights, and five guides: Lola the llama, Coco the coquí,
   Lupe the axolotl, Quique the quetzal and Lino the lynx.
 - Everything the engine brings: a memory schedule for every word (FSRS), a hint and a second try, conversations with a role to take,
@@ -57,18 +63,9 @@ that a learner passes the real exam: nobody has tried that yet.
 - **No native speaker has reviewed the Spanish.** It was written by an AI model (Claude) and checked by rules: every word is in the
   dictionary, is taught before it is used, and belongs to one variety. That finds errors, not awkward sentences. Start with the first
   three themes in `js/data/themes1.js`; what is corrected there will not be repeated in later ones.
-- **The voices are made by computer**: three open models, four voices. A Spanish speech recognizer listened to every recording: about 96% came back as written or nearly so. The other 168, mostly single
+- **The voices are made by computer**: three open models, four voices. A Spanish speech recognizer listened to every recording: about 97% came back as written or nearly so. The other 216, mostly single
   syllables and very short words, are listed in `tools/voice/doubtful.csv` and are the first to check by ear. The app has a page for marking clips by ear (`#/check`).
 - **How much people learn with it has not been measured**, and it has not been tried on real phones.
-- It ends at A2. The template goes on to B2.
-
-## Not here yet
-
-| Part | Why |
-|---|---|
-| Levels B1 and B2 | The next 45 themes of the template. `docs/adding-content.md` says how to write one |
-| AI tutor | Its worker speaks only Thai and English. With a Spanish worker's address in `js/ai.js` and in the content policy in `index.html`, and `js/aiviews.js` and `js/data/missions.js` from Thai Lab, it comes back |
-| Handwriting | Left out on purpose: these are the letters the learner already writes |
 
 ## Working on it
 
@@ -86,6 +83,8 @@ No framework, no build step, no packages. A push to `main` runs the tests and pu
 | `js/data/` | The course: words, themes, grammar, stories, sounds |
 | `js/scenes.js`, `js/guide.js`, `css/` | Pictures, guides, look |
 | `tools/voice/` | Makes the recordings, and has a speech recognizer listen to them |
+| `tools/letters/` | Puts the workbook together |
+| `worker/` | The server of the AI tutor. [How to switch it on](docs/ai-tutor.md) |
 | Everything else in `js/` | The engine, shared with Thai Lab. [What was changed in it](docs/engine-changes.md) |
 
 Created by Jonathan Philip Mayo. The research behind the method is listed in

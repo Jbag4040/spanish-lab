@@ -22,11 +22,11 @@
   const PASS = {
     A1: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
     A2: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
-    B1: { l: 18 / 25, r: 23 / 32, w: 24 / 40, s: 18 / 30 },
-    B2: { l: 18 / 30, r: 24 / 42, u: 18 / 28, w: 24 / 40, s: 36 / 60 },
+    B1: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
+    B2: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
   };
   /* Skills that are added up together, where the real exam does so: each pair has to reach the pass mark by itself. */
-  const PAIRS = { A1: [["r", "w"], ["l", "s"]], A2: [["r", "w"], ["l", "s"]] };
+  const DELE = [["r", "w"], ["l", "s"]], PAIRS = { A1: DELE, A2: DELE, B1: DELE, B2: DELE };
   /* What writing and speaking are marked on, each from 0 to 5; the last one for speaking counts for a third. */
   const CRITERIA = {
     w: { A1: ["content", "organize", "language"], A2: ["content", "organize", "language"], B1: ["content", "style", "organize", "language"], B2: ["content", "style", "organize", "language"] },

@@ -136,7 +136,7 @@ Mi español es mejor ahora.;My Spanish is better now.`.trim();
   /** Lessons written as above, as a list. */
   g.grammarOf = (text) => text.trim().split(/^= /m).filter(Boolean).map((b) => {
     const [head, ...rest] = b.trim().split("\n"), [id, title, icon] = head.split(" | ");
-    return { id, title, icon, notes: rest.filter((l) => l.startsWith("* ")).map((l) => l.slice(2)), sentences: rest.filter((l) => l && !l.startsWith("* ")).map((l) => { const [es, en] = l.split(";"); return { es, en }; }) };
+    return { id, title, icon, notes: rest.filter((l) => l.startsWith("* ")).map((l) => l.slice(2)), sentences: rest.filter((l) => l && !l.startsWith("* ")).map((l) => { const [es, en] = l.split(/;(?! )/); return { es, en }; }) };
   });
   g.GRAMMAR = g.grammarOf(g.GRAMMAR);
   S.add("grammar", `

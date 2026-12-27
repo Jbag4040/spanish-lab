@@ -14,7 +14,7 @@
   "use strict";
   const S = g.Spanish;
   g.THEMES = []; g.CANS = { es: {} }; g.CULTURE = { es: {} }; g.LISTENQ = { es: new Map() };
-  const rows = (t) => (t || "").trim().split("\n").filter(Boolean).map((l) => l.split(";").map((x) => x.trim()));
+  const rows = (t) => (t || "").trim().split("\n").filter(Boolean).map((l) => l.split(/;(?! )/).map((x) => x.trim())) /* a semicolon inside a sentence has a space after it */;
   g.addTheme = (id, title, icon, text) => {
     const part = Object.fromEntries(text.trim().split(/^== /m).filter(Boolean).map((b) => { const at = b.indexOf("\n"); return [b.slice(0, at).trim(), b.slice(at + 1).trim()]; }));
     S.add(id, part.words);
