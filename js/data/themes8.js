@@ -22,19 +22,19 @@ confesar;confess;🙊;v:ie
 ocultar;hide (the truth);🎭;v
 cuidadoso;careful;🥚;adj
 estricto;strict;📏;adj
-la crítica;criticism / review;🗯️
+la crítica;criticism / review;🗯
 criticar;criticize;👎;v
 fingir;pretend;🎬;v finjo finges finge fingimos fingen
 molesto;annoyed / annoying;😒;adj
 la relación;relationship;🔗;+ relaciones
-regañar;scold;☝️;v
+regañar;scold;☝;v
 terco;stubborn;🐐;adj
 sensible;sensitive;🌸;+ sensibles
 sensato;sensible;🦉;adj
 comportarse;behave;🧒;v
 el comportamiento;behavior;🐾
 el orgullo;pride;🦚
-la sospecha;suspicion;🕵️
+la sospecha;suspicion;🕵
 == lines
 Fingió que no me conocía.;He pretended not to know me.
 Es muy sensible a las críticas.;She's very sensitive to criticism.
@@ -90,14 +90,14 @@ Contador is an accountant in Latin America; in Spain it's contable. Ordenador an
 Actual means current: mi trabajo actual is my current job. "Actual" in English is real or verdadero.
 == words
 jubilarse;retire;🎣;v
-la jubilación;retirement / pension;🏖️
+la jubilación;retirement / pension;🏖
 exitoso;successful;🏆;adj
 el intérprete;interpreter;🎧;+ la intérprete, intérpretes
 el contador;accountant;🧮;+ contadora, contadores
 el músico;musician;🎻;+ música~person, músicos
 el pescador;fisherman;🎣;+ pescadora, pescadores
-la vocación;vocation;🕯️;+ vocaciones
-la ambición;ambition;🏔️;+ ambiciones
+la vocación;vocation;🕯;+ vocaciones
+la ambición;ambition;🏔;+ ambiciones
 ambicioso;ambitious;🦅;adj
 la rutina;routine;🔁
 agotado;exhausted / sold out;🪫;adj
@@ -111,7 +111,7 @@ actual;current;📅;+ actuales
 la jornada;working day;🕘
 el rendimiento;performance;📊
 dedicarle tiempo a;devote time to;⌚;+ le dedico tiempo a, le dedica tiempo a, dedicar tiempo a
-la trayectoria;career path;🛤️
+la trayectoria;career path;🛤
 == lines
 Mi padre se jubiló el año pasado.;My father retired last year.
 Dejó un puesto seguro para emprender.;She left a secure position to start her own business.
@@ -160,7 +160,7 @@ Le dedica tiempo a todo, menos a sí misma.;She devotes time to everything excep
 Los emprendedores exitosos también fracasaron.;Successful entrepreneurs failed too.
 El bajo rendimiento no siempre es falta de ganas.;Poor performance isn't always a lack of will.`);
 
-  theme("argue5", "Giving your opinion", "⚖️", `
+  theme("argue5", "Giving your opinion", "⚖", `
 == can
 I can build an argument with two sides, support it with facts, and reach a conclusion.
 == note
@@ -169,14 +169,14 @@ Una cuestión is an issue, una pregunta a question. "Es cuestión de tiempo", it
 == words
 el propósito;purpose;🎯
 el valor~worth;value;💎;+ valores~worth
-la diferencia;difference;↔️
+la diferencia;difference;↔
 complicado;complicated;🧶;adj
 afirmar;claim / state;📢;v
 el ensayo;essay;📝
 el párrafo;paragraph;¶
 por un lado;on the one hand;🫲
 por otro lado;on the other hand;🫱
-en resumen;in short;✂️
+en resumen;in short;✂
 la cifra;figure (number);🔢
 el lector;reader;👓;+ lectora, lectores
 la consecuencia;consequence;🎳
@@ -188,7 +188,7 @@ demostrar;prove / show;🧪;v:ue
 en el fondo;deep down;🌊
 el hecho;fact;📌
 estar convencido de;be convinced of;💯;+ estoy convencido de, estoy convencida de, está convencido de, está convencida de, convencido, convencida
-el debate;debate;🎙️;+ debates
+el debate;debate;🎙;+ debates
 justificar;justify;🧾;v
 == lines
 Por un lado, ahorramos tiempo; por otro lado, no nos vemos.;On the one hand we save time; on the other hand we don't see each other.
@@ -246,27 +246,27 @@ España vacía, "empty Spain", is the name for the villages that people have lef
 == words
 el transporte público;public transportation;🚌
 la ciclovía;bike lane;🚴
-la vivienda;housing / home;🏘️
+la vivienda;housing / home;🏘
 el residente;resident;🏠;+ la residente, residentes
-construir;build;🏗️;v construyo construyes construye construimos construyen
+construir;build;🏗;v construyo construyes construye construimos construyen
 la construcción;construction;👷;+ construcciones
-abandonar;abandon;🏚️;v
+abandonar;abandon;🏚;v
 cultivar;grow (crops);🌽;v
 el cultivo;crop;🌾
 la cosecha;harvest;🧺
 la fuente;fountain / source;⛲
-el rascacielos;skyscraper;🏙️
+el rascacielos;skyscraper;🏙
 el atasco;traffic jam;🚗
 la acera;sidewalk;🚶
 el campesino;farmer;👨‍🌾;+ campesina
-sostenible;sustainable;♻️;+ sostenibles
-el desperdicio;waste;🗑️
+sostenible;sustainable;♻;+ sostenibles
+el desperdicio;waste;🗑
 el peatón;pedestrian;🚸;+ peatones
 el ruido de fondo;background noise;📻
 la miel;honey;🍯
 los residuos;waste (material);🏭
 el crecimiento;growth;📈
-las afueras;outskirts;🛤️
+las afueras;outskirts;🛤
 == lines
 La vivienda está carísima en el centro.;Housing is extremely expensive downtown.
 Construyeron una ciclovía en mi calle.;They built a bike lane on my street.
@@ -315,15 +315,15 @@ Los residentes plantaron árboles en la acera.;The residents planted trees on th
 El crecimiento de la población cambió el barrio.;Population growth changed the neighborhood.
 El transporte público no llega a las zonas rurales.;Public transportation doesn't reach rural areas.`);
 
-  theme("letter5", "Letters and complaints", "✉️", `
+  theme("letter5", "Letters and complaints", "✉", `
 == can
 I can write a formal letter or email that gets an answer: a complaint, a request, an apology.
 == note
 Open with Estimado señor Ruiz: (with a colon) and close with Atentamente or Saludos cordiales. Quedo a la espera de su respuesta means I await your reply.
 The polite distance comes from verbs: quisiera, me gustaría, les agradecería que… + a past form: que me devolvieran el dinero.
 == words
-estimado;dear (in a formal letter);✉️;adj
-atentamente;sincerely;🖋️
+estimado;dear (in a formal letter);✉;adj
+atentamente;sincerely;🖋
 el reclamo;complaint / claim;📣
 el reembolso;refund;💵
 dañado;damaged;📦;adj
@@ -333,12 +333,12 @@ solicitar;request / apply for;📝;v
 agradecer;thank / be grateful for;🙏;v agradezco agradeces agradece agradecemos agradecen
 las disculpas;apologies;🙇;+ disculpa
 la molestia;trouble / inconvenience;😕
-la garantía;guarantee / warranty;🛡️
+la garantía;guarantee / warranty;🛡
 el defecto;defect;🔧
 el consumidor;consumer;🛒;+ consumidora, consumidores
-lo antes posible;as soon as possible;⏱️
+lo antes posible;as soon as possible;⏱
 el comprobante;proof of payment;🧾;+ comprobantes
-la reparación;repair;🛠️;+ reparaciones
+la reparación;repair;🛠;+ reparaciones
 el plazo de entrega;delivery time;🚚
 la respuesta~reply;reply;📨
 dirigirse a;address / write to;📬;+ me dirijo a, se dirige a, dirigirme a, diríjase a
@@ -394,7 +394,7 @@ Terminó la carta con «atentamente» y un dibujo.;She ended the letter with "si
 El paquete dañado sigue en la puerta.;The damaged package is still at the door.
 Firmó con un frío saludo.;He signed off with a cold greeting.`);
 
-  theme("story5", "Telling a longer story", "🕰️", `
+  theme("story5", "Telling a longer story", "🕰", `
 == can
 I can tell a long story with suspense: what had happened before, what was going on, and what nobody expected.
 == note
@@ -405,14 +405,14 @@ el recuerdo;memory (of something);📷
 el silencio;silence;🤫
 por casualidad;by chance;🎲
 resulta que;it turns out that;🙃;+ resultó que, resulta
-el cajón;drawer;🗄️;+ cajones
-anotar;write down;✍️;v
-grabar;record;🎙️;v
+el cajón;drawer;🗄;+ cajones
+anotar;write down;✍;v
+grabar;record;🎙;v
 lanzar;throw / launch;🪃;v
-darse la vuelta;turn around;↩️;+ se dio la vuelta, me di la vuelta, date la vuelta, se da la vuelta
+darse la vuelta;turn around;↩;+ se dio la vuelta, me di la vuelta, date la vuelta, se da la vuelta
 el misterio;mystery;🔍
-misterioso;mysterious;🕵️;adj
-susurrar;whisper;🗣️;v
+misterioso;mysterious;🕵;adj
+susurrar;whisper;🗣;v
 temblar;tremble / shake;🫨;v:ie
 el susto;fright;😱
 el rincón;corner (of a room);📐;+ rincones
@@ -484,20 +484,20 @@ operar;operate on;🔪;v
 el riesgo;risk;🎲
 el paciente~sick;patient;🤒
 el tratamiento;treatment;💊
-el síntoma;symptom;🌡️;+ síntomas
+el síntoma;symptom;🌡;+ síntomas
 la infección;infection;🦠;+ infecciones
-recuperarse;recover;🌤️;v
+recuperarse;recover;🌤;v
 la recuperación;recovery;🧘
 el bienestar;well-being;🌿
 el estado de ánimo;mood;🎭
 la ansiedad;anxiety;😰
 el insomnio;insomnia;🌃
-prevenir;prevent;🛡️;+ previene, previenen, prevengo, previno
+prevenir;prevent;🛡;+ previene, previenen, prevengo, previno
 la alimentación;diet / food;🥗
 el seguro médico;health insurance;📄
-la consulta;doctor's appointment / office;👩‍⚕️
+la consulta;doctor's appointment / office;👩‍⚕
 el diagnóstico;diagnosis;📋
-el descanso;rest / break;🛋️
+el descanso;rest / break;🛋
 el hábito;habit;🔁
 la adicción;addiction;📱;+ adicciones
 el tiempo libre;free time;🎈
@@ -558,24 +558,24 @@ I can shape a long argument with nevertheless, unless, as if and not only… but
 Como si always takes a past subjunctive: habla como si lo supiera todo, he talks as if he knew everything.
 No solo… sino también pairs up; sino corrects: no es caro, sino carísimo.
 == words
-no obstante;nevertheless;⚔️
-por lo tanto;therefore;➡️
+no obstante;nevertheless;⚔
+por lo tanto;therefore;➡
 puesto que;given that;📎
 como si;as if;🎭
 a medida que;as (gradually);📈
 por más que;however much;💪
 de modo que;so that / so;🔩
-sino;but (rather);↪️
+sino;but (rather);↪
 no solo;not only;➕
 sino también;but also;➕
 a lo mejor;maybe;🍀
-más bien;rather;⚖️
+más bien;rather;⚖
 de lo contrario;otherwise;🔀
-por si acaso;just in case;☂️
+por si acaso;just in case;☂
 hoy en día;these days;📅
-a largo plazo;in the long run;🛤️
+a largo plazo;in the long run;🛤
 al fin y al cabo;after all;🏁
-en cambio;on the other hand;↔️
+en cambio;on the other hand;↔
 tender a;tend to;🧲;+ tiendo a, tiendes a, tiende a, tienden a, tendemos a, tendía a
 en cuanto a;as for;👉
 aun así;even so;🙃

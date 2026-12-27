@@ -20,8 +20,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Third-party components
 
-- Typefaces: Asap and Sansita, both by Omnibus-Type, SIL Open Font License 1.1
-  (fonts/OFL-Asap.txt, fonts/OFL-Sansita.txt).
+- Typefaces: Asap and Manuale, both by Omnibus-Type, and Noto Emoji by Google,
+  SIL Open Font License 1.1 (fonts/OFL-*.txt).
 - Memory model: FSRS by Open Spaced Repetition, version 5, published default
   weights (MIT).
 - The recordings in audio/ were made with these open voice models:

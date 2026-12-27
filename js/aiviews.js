@@ -5,7 +5,7 @@
   const TEXT = {
     es: { missions: "Missions", missionSub: "Talk your way through a situation. Each has three things to get done, and you do them out loud.", goals: "What to get done", lines: "Lines you could use", prepare: "Practice the lines first", needs: "Missions, chat and corrections use AI, which needs a free account. The practice lines work without one.", example: "What it's like", talkNow: "Tap and talk", orType: "or type", heard: "I heard", mdone: "Mission complete", mpart: (n) => `${n} of 3 done so far`, fixes: "Worth remembering", noFixes: "No corrections worth mentioning. Well said.", tryNext: "Another mission", tick: "Tap a goal when you have done it.", start: "Start the mission", free: "Free chat",
       pitch: "Spoken missions, chat, and help with your writing", ai: "AI", title: "AI tutor", warn: "AI answers can be wrong, so check what surprises you.", signin: "Chat with your guide, get your mistakes explained and make fresh drills. You need a free account first.", signinBtn: "Sign in to use the AI tutor", talk: "Conversation practice", write: "Writing check", drill: "Fresh drills", drillHint: "New questions built from words you have met and missed.", make: "Make my drill", type: "Type in Spanish or English…", send: "Send", writeHint: "Write a sentence in Spanish and get it corrected.", check: "Check my writing", good: "Looks good!", meaning: "Meaning", why: "✨ Why?", more: "Ask a follow-up…", wait: "Thinking…", level: "Level", levels: ["beginner", "intermediate", "advanced"],
-      scenes: { meet: "👋 Meet someone", food: "🌮 Order food", market: "🥭 At the market", directions: "🗺️ Ask for directions", doctor: "🩺 See a doctor", hotel: "🏨 Check in", friend: "💬 Free chat" },
+      scenes: { meet: "👋 Meet someone", food: "🌮 Order food", market: "🥭 At the market", directions: "🗺 Ask for directions", doctor: "🩺 See a doctor", hotel: "🏨 Check in", friend: "💬 Free chat" },
       errors: { session: "Please sign in again (Me tab).", limit: "You have reached today's AI limit. It resets at midnight UTC.", offline: "Cannot reach the AI helper. Check your connection, or it may not be set up yet.", ai: "The AI gave an unusable answer. Try again.", other: "Something went wrong. Try again." } },
   };
   const LEVELS = ["beginner", "intermediate", "advanced"];
@@ -43,7 +43,7 @@
       }), "btn main");
       return page(head, h("p", {}, x().level + ": ", LEVELS.map((l, i) => btn(x().levels[i], (e) => { try { localStorage.setItem("spanishlab.ailevel", l); } catch (err) { /* ignore */ } for (const b of e.currentTarget.parentNode.querySelectorAll("button")) b.classList.remove("sel"); e.currentTarget.classList.add("sel"); }, "btn" + (level() === l ? " sel" : "")))), cards,
         h("h2", {}, x().talk), h("div", { class: "options" }, Object.entries(x().scenes).map(([id, label]) => h("a", { class: "opt link", href: "#/ai/talk-" + id }, label))),
-        h("h2", {}, x().write), h("a", { class: "opt link", href: "#/ai/write" }, "✍️ " + x().write),
+        h("h2", {}, x().write), h("a", { class: "opt link", href: "#/ai/write" }, "✍ " + x().write),
         h("h2", {}, x().drill), h("p", { class: "muted" }, x().drillHint), make, status);
     }
 
@@ -58,7 +58,7 @@
       const line = (who, ...kids) => { const el = h("div", { class: "line " + who }, h("span", { class: "face", "aria-hidden": "true" }, who === "f" ? "🙂" : m.icon), h("div", { class: "said" }, kids)); log.append(el); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); return el; };
       const field = h("input", { placeholder: x().type, "aria-label": x().type, maxlength: "300", autocomplete: "off", autocapitalize: "off", onkeydown: (e) => { if (e.key === "Enter" && !send.disabled) turn(field.value.trim()); } });
       const send = btn(x().send, () => turn(field.value.trim()), "btn");
-      const mic = hearMe && btn("🎙️ " + x().talkNow, () => hearMe({
+      const mic = hearMe && btn("🎙 " + x().talkNow, () => hearMe({
         start: () => { mic.disabled = true; status.textContent = t().micNow; },
         got: (list) => { status.textContent = `${x().heard}: ${list[0]}`; turn(list[0]); },
         end: (heard, why) => { mic.disabled = false; if (!heard) status.textContent = why; },
@@ -74,7 +74,7 @@
         await busy(send, status, async () => {
           let d;
           try { d = await request(); } catch (e) { if (mine) { messages.pop(); mine.remove(); field.value = said; } throw e; }
-          if (d.correction && mine) { mine.querySelector(".said").append(h("div", { class: "fix" }, "✏️ " + d.correction)); fixes.push(d.correction); }
+          if (d.correction && mine) { mine.querySelector(".said").append(h("div", { class: "fix" }, "✏ " + d.correction)); fixes.push(d.correction); }
           messages.push({ role: "assistant", content: d.reply });
           const meaning = h("div", { class: "mean", hidden: true }, d.meaning);
           line("m", plain() && d.rom ? null : h("div", { class: L().type }, d.reply), d.rom ? h("div", { class: "rom" }, d.rom) : null, d.meaning ? btn(x().meaning, () => { meaning.hidden = !meaning.hidden; }, "btn link") : null, meaning, sound(d.reply));
@@ -112,7 +112,7 @@
           let d;
           try { d = await LabAI.ask({ mode: "chat", course: course(), level: level(), scene, messages }); }
           catch (e) { if (mine) { messages.pop(); mine.remove(); input.value = said; } throw e; }
-          if (d.correction && mine) mine.querySelector(".said").append(h("div", { class: "fix" }, "✏️ " + d.correction));
+          if (d.correction && mine) mine.querySelector(".said").append(h("div", { class: "fix" }, "✏ " + d.correction));
           messages.push({ role: "assistant", content: d.reply });
           const meaning = h("div", { hidden: true }, d.meaning);
           bubble("m", plain() && d.rom ? null : h("div", { class: L().type }, d.reply), d.rom ? h("div", { class: "rom" }, d.rom) : null, d.meaning ? btn(x().meaning, () => { meaning.hidden = !meaning.hidden; }, "btn") : null, meaning, sound(d.reply));

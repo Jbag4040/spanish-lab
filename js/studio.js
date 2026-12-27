@@ -90,7 +90,7 @@
           const good = (list, need) => list.some((g_) => Quiz.close(g_, l, L()) >= need);
           const check = () => { if (!field.value.trim()) return; if (good([field.value], 0.8)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = t().talkNear; } };
           const field = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": t().typeHere, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") check(); } });
-          const mic = x.hearMe && btn("🎙️ " + t().talkSay, () => x.hearMe({
+          const mic = x.hearMe && btn("🎙 " + t().talkSay, () => x.hearMe({
             start: () => { mic.disabled = true; note.textContent = t().micNow; },
             got: (list) => { if (good(list, 0.6)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = `${t().micHeard} ${list[0]}. ${t().talkNear}`; } },
             end: (heard, why) => { mic.disabled = false; if (!heard) put(note, why + " ", testLink()); },
@@ -233,7 +233,7 @@
       const ref = () => x.pitch.get();
       function calibrate() {
         const status = h("p", { class: "verdict", role: "status" }, " "), level = h("div", { class: "vu" }, h("i", {}));
-        const b = btn(["🎙️ ", t().rec], async () => {
+        const b = btn(["🎙 ", t().rec], async () => {
           b.disabled = true;
           try {
             const r = await g.Sound.record(3, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { level.firstChild.style.width = n + "%"; } });
@@ -262,7 +262,7 @@
         const say = it.say, one = tune() && !/-/.test(it.reading);
         const box = tuneOf(it.reading, say, { height: 120, unit: one ? 170 : 78, labels: !one }) || h("div", {});
         const vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[L().toneOf(it.reading)] : " "), after = h("div", { class: "row" });
-        const b = btn(["🎙️ ", t().rec], async () => {
+        const b = btn(["🎙 ", t().rec], async () => {
           Voice.stop(); b.disabled = true; after.replaceChildren(); status.className = "verdict"; status.textContent = " ";
           let mine;
           try {
@@ -272,7 +272,7 @@
           if (!live) return;
           vu.firstChild.style.width = "0"; b.disabled = false;
           if (Tones.voiced(mine.list).length > 7) said++; else return put(status, t().toneQuiet + " ", testLink());
-          b.replaceChildren("🎙️ ", t().tryAgainWord);
+          b.replaceChildren("🎙 ", t().tryAgainWord);
           after.replaceChildren(btn("▶ " + t().recMine, () => { Voice.stop(); new Audio(mine.url).play(); }, "btn"), btn("▶ " + t().recModel, () => speak(say), "btn"));
           if (!tune()) { status.textContent = " "; return; }
           const show = (cls, text) => { status.className = "verdict " + cls; put(status, text, cls ? null : [" ", testLink()]); };
@@ -314,7 +314,7 @@
       let live = true;
       gone = () => { live = false; g.Sound.close(); };
       const vu = h("div", { class: "vu big" }, h("i", {})), status = h("p", { class: "verdict", role: "status" }, " "), after = h("div", { class: "row" });
-      const test = btn("🎙️ " + t().micTest, async () => {
+      const test = btn("🎙 " + t().micTest, async () => {
         test.disabled = true; after.replaceChildren(); Voice.stop(); status.textContent = " ";
         try {
           const r = await g.Sound.record(5, { patience: 6, ready: () => { status.textContent = t().micSay; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; } });
@@ -411,7 +411,7 @@
       const extra = tune() ? Voice.voicesOf(it.say).filter((v) => v !== "f") : [];
       return page("wide word", back("#/words", t().words),
         h("div", { class: "whead" }, x.pic(w.en), h("div", {}, h("div", { class: "glyph word", role: "heading", "aria-level": "1" }, L().ownScript ? rom(it.reading) : it.front), x.beatOf(w), L().ownScript ? h("div", { class: "thai big" }, it.front) : it.reading ? h("p", {}, (L().readingLabel || "") + it.reading) : null, h("p", { class: "mean" }, it.back)), star(w)),
-        tuneOf(it.reading, it.say, { height: 74, unit: 56, labels: true }), h("div", { class: "row" }, sound(it.say), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(it.key) }, "🎙️ " + t().sayAlong) : null),
+        tuneOf(it.reading, it.say, { height: 74, unit: 56, labels: true }), h("div", { class: "row" }, sound(it.say), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(it.key) }, "🎙 " + t().sayAlong) : null),
         extra.length ? h("p", { class: "row" }, h("span", { class: "muted" }, t().otherVoices), extra.map((v, i) => btn(String(i + 1), () => speak(it.say, { who: v }), "btn round"))) : null,
         h("p", { class: "row muted" }, meter(m), m ? `${t().strengthNames[Memory.strength(m)]}. ${t().nextSeen(m[3] - Memory.day())}` : met ? t().meet : "", k ? h("a", { href: "#/words", onclick: () => { find = { q: "", level: "all", topic: k.id }; } }, `${k.icon} ${title(k)}`) : null),
         L().usage[it.key] ? h("aside", { class: "goodnote" }, h("b", {}, t().inSpeech), h("p", {}, L().usage[it.key])) : null,

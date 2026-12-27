@@ -8,8 +8,8 @@
   const rows = (t) => t.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()));
   const NAMES = new Map(g.DRILLS.es.chant.names.map((x) => [x.show, x])), S = g.Spanish;
   const SOUND = { A: "ah", B: "b", C: "k, or s before e and i", D: "d", E: "eh", F: "f", G: "g, or a strong h before e and i", H: "silent", I: "ee", J: "a strong h", K: "k", L: "l", M: "m", N: "n", Ñ: "ny", O: "oh", P: "p", Q: "k, always with u", R: "one tap; a roll at the start", S: "s", T: "t", U: "oo", V: "b", W: "w", X: "ks", Y: "y", Z: "s" };
-  const PIC = Object.fromEntries("A🌳 B🚢 C🏠 D☝️ E🐘 F🌸 G🐱 H🍃 I🏝️ J🌷 K⚖️ L🌙 M✋ N☁️ Ñ🐦 O👁️ P🍞 Q🧀 R🐭 S☀️ T☕ U🍇 V🐄 W🕸️ X🎶 Y🥣 Z👞".split(" ").map((x) => [x[0], x.slice(1)]));
-  const MARKED = { á: ["mamá", "mom", "👩"], é: ["café", "coffee", "☕"], í: ["día", "day", "☀️"], ó: ["avión", "airplane", "✈️"], ú: ["menú", "menu", "📋"], ü: ["pingüino", "penguin", "🐧"], ñ: ["niño", "little boy", "👦"] };
+  const PIC = Object.fromEntries("A🌳 B🚢 C🏠 D☝ E🐘 F🌸 G🐱 H🍃 I🏝 J🌷 K⚖ L🌙 M✋ N☁ Ñ🐦 O👁 P🍞 Q🧀 R🐭 S☀ T☕ U🍇 V🐄 W🕸 X🎶 Y🥣 Z👞".split(" ").map((x) => [x[0], x.slice(1)]));
+  const MARKED = { á: ["mamá", "mom", "👩"], é: ["café", "coffee", "☕"], í: ["día", "day", "☀"], ó: ["avión", "airplane", "✈"], ú: ["menú", "menu", "📋"], ü: ["pingüino", "penguin", "🐧"], ñ: ["niño", "little boy", "👦"] };
   const SIGNS = { "¿": ["the opening question mark", "It stands on its head and hangs below the line.", "¿Qué?", "what?"], "?": ["the closing question mark", "The same as in English.", "¿Qué?", "what?"], "¡": ["the opening exclamation mark", "The dot on top, the line below.", "¡Hola!", "hello!"], "!": ["the closing exclamation mark", "The same as in English.", "¡Hola!", "hello!"] };
   const DIGIT = "cero uno dos tres cuatro cinco seis siete ocho nueve".split(" "), DIGITEN = "zero one two three four five six seven eight nine".split(" ");
 
@@ -64,18 +64,18 @@ P R|R has a leg.`).map(([l, tip]) => ({ items: l.split(" "), tip })),
     families: rows(`
 asa|casa house 🏠|masa dough 🥟|pasa raisin 🍇|tasa rate 📈|gasa gauze 🩹
 ato|gato cat 🐱|pato duck 🦆|rato while ⏳|dato fact 📊
-una|luna moon 🌙|cuna cradle 👶|duna dune 🏜️|tuna prickly_pear 🌵
+una|luna moon 🌙|cuna cradle 👶|duna dune 🏜|tuna prickly_pear 🌵
 ino|vino wine 🍷|pino pine 🌲|fino fine 🧵
 oca|boca mouth 👄|foca seal 🦭|roca rock 🪨|poca little 🤏
-eso|beso kiss 💋|peso weight ⚖️|yeso plaster 🧱|seso brain 🧠`).map(([end, ...w]) => ({ end, words: w.map((x) => { const [text, mean, pic] = x.split(" "); return { text, mean: mean.replace("_", " "), pic }; }).filter((x) => x.text.length === end.length + 1) })),
+eso|beso kiss 💋|peso weight ⚖|yeso plaster 🧱|seso brain 🧠`).map(([end, ...w]) => ({ end, words: w.map((x) => { const [text, mean, pic] = x.split(" "); return { text, mean: mean.replace("_", " "), pic }; }).filter((x) => x.text.length === end.length + 1) })),
     lines: rows(`
 Me llamo Ana.|My name is Ana|🙋
 ¿Cómo estás?|How are you?|👋
 Mi gato duerme mucho.|My cat sleeps a lot|🐈
 El café está caliente.|The coffee is hot|☕
-Hoy hace mucho calor.|It's very hot today|☀️
-¡Qué bonito día!|What a beautiful day!|🌤️
-Mañana viajo a Perú.|Tomorrow I'm traveling to Peru|✈️
+Hoy hace mucho calor.|It's very hot today|☀
+¡Qué bonito día!|What a beautiful day!|🌤
+Mañana viajo a Perú.|Tomorrow I'm traveling to Peru|✈
 Ella tiene tres niños.|She has three children|👨‍👧‍👦
 ¿Dónde está el baño?|Where is the bathroom?|🚻
 Muchas gracias por todo.|Thank you very much for everything|🙏

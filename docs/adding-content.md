@@ -16,6 +16,8 @@ words of a story get only a meaning, in `GLOSS_MORE`.
 
 After a change to the letters or the first themes, `python3 tools/letters/make_workbooks.py` makes the workbook again.
 
+A word with a new picture: run `tools/make-icon-font.py` (its first lines say how), or `tests/scenetest.js` will name the sign that is missing.
+
 ## How words are written
 
     la casa;house;🏠                         a noun, with its article

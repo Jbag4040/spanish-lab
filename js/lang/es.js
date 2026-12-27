@@ -138,7 +138,7 @@
       return steps;
     },
     alphabet: {
-      intro: "Spanish is written the way it's said. Ten short lessons, and you can read any word aloud.", all: "🔤 The letters that surprise", letters: "🗣️ Practice letters", reading: "📖 Practice reading", letterKinds: ["alpha"],
+      intro: "Spanish is written the way it's said. Ten short lessons, and you can read any word aloud.", all: "🔤 The letters that surprise", letters: "🗣 Practice letters", reading: "📖 Practice reading", letterKinds: ["alpha"],
       chart: (tile, h) => h("div", { class: "lgrid wide" }, LETTERS.map((a) => tile(a.ch, `${a.sound}. ${a.word}`, a.word, "", null))),
     },
   });

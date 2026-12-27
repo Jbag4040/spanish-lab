@@ -139,9 +139,9 @@
 > f: ¿Y entonces? ;; And so?
 > m: Acampamos en la montaña, cerca de un lago. ;; We camped in the mountains, near a lake.
 ? ¿Dónde pasó el hombre las vacaciones? ;; Where did the man spend his vacation?
-* ⛰️
-- 🏖️
-- 🏜️
+* ⛰
+- 🏖
+- 🏜
 > f2: Perdón, ¿sabe a qué hora sale el próximo tren a Sevilla? ;; Excuse me, do you know what time the next train to Seville leaves?
 > m2: Salió uno hace diez minutos. El próximo es a las seis y media. ;; One left ten minutes ago. The next one is at six thirty.
 > f2: ¿A las seis y media? ¡Pero yo tengo una reunión a las siete! ;; At six thirty? But I have a meeting at seven!

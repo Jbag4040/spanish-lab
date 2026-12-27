@@ -67,7 +67,7 @@
         h("table", {}, h("tbody", {}, r.skills.map((k) => h("tr", {}, h("th", { scope: "row" }, T().skill[k]), h("td", {}, m[k] ? h("span", { class: "exbar" + (m[k][0] >= 60 ? " ok" : ""), "aria-hidden": "true" }, h("i", { style: `width:${m[k][0]}%` })) : null), h("td", { class: "num" }, m[k] ? String(m[k][0]) : "–"))),
           r.all ? h("tr", { class: "sum" }, h("th", { scope: "row" }, T().total), h("td", {}, h("b", {}, T().grade[r.grade])), h("td", { class: "num" }, String(r.total))) : null)),
         h("p", { class: "muted small" }, [r.all ? T().even : T().needAll(r.skills.length - r.have.length), T().pass + "."].join(" ")), r.all && r.total < 75 ? h("p", { class: "noprint" }, T().weak(T().skill[low]), " ", h("a", { href: `#/lesson/train-${level}-${low}` }, T().trainFor(T().skill[low]))) : null,
-        r.all ? [h("p", { class: "muted small" }, new Date(r.at).toLocaleDateString()), h("p", { class: "muted small onlyprint" }, T().not), h("p", { class: "noprint" }, btn("🖨️ " + t().print, () => g.print(), "btn"))] : null);
+        r.all ? [h("p", { class: "muted small" }, new Date(r.at).toLocaleDateString()), h("p", { class: "muted small onlyprint" }, T().not), h("p", { class: "noprint" }, btn("🖨 " + t().print, () => g.print(), "btn"))] : null);
     }
 
     /* ── texts ── */
@@ -272,7 +272,7 @@
           scrollTo(0, 0);
         }
         if (a.over) return judge();
-        put(root, top(), h("p", { class: "lead" }, T().speakIntro), h("p", { class: "muted" }, `${T().mins(p.min)}. ${T().parts(p.parts.length)}.`), main("🎙️ " + T().speakGo, () => { put(root, top()); step(); }));
+        put(root, top(), h("p", { class: "lead" }, T().speakIntro), h("p", { class: "muted" }, `${T().mins(p.min)}. ${T().parts(p.parts.length)}.`), main("🎙 " + T().speakGo, () => { put(root, top()); step(); }));
       }
     }
     async function says(lines) { const mine = turn; for (const r of lines) for (const s of r.say) { await x.speak(s, { who: r.who }); if (mine !== turn) return; } }
@@ -395,14 +395,14 @@
         if (!q) return part(i + 1);
         const out = h("div", { class: "exwrites" }), vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), secs = (q.time || [0, 20])[1];
         const after = (url) => { if (url) urls.push(url); put(out, url ? h("p", {}, h("small", {}, T().speakMine), h("audio", { controls: true, src: url })) : null, h("h2", {}, T().model), model(q), h("div", { class: "row2" }, btn(t().again, () => say(i, j), "btn"), main(t().cont, () => say(i, j + 1)))); };
-        const rec = btn("🎙️ " + T().speakNow, async () => {
+        const rec = btn("🎙 " + T().speakNow, async () => {
           if (tape) return tape.stop();
           g.Voice.stop();
           try { tape = await g.Sound.telling(secs + 5, (v) => { vu.firstChild.style.width = v + "%"; }); } catch (err) { x.tell(T().speakNoMic); return after(null); }
           if (!live()) { tape.stop(); return; }
           rec.textContent = "■ " + T().speakDone;
           const r = await tape.done.catch(() => null);
-          tape = null; rec.textContent = "🎙️ " + T().speakNow;
+          tape = null; rec.textContent = "🎙 " + T().speakNow;
           if (live()) after(r && r.url);
         }, "btn-main");
         put(root, head(i), j ? null : advice(k), h("div", { class: "expart exspeak" }, h("p", {}, k.how.m), q.pics.length ? h("div", { class: "expics n" + q.pics.length }, q.pics.map(picture)) : null,

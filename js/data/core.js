@@ -64,7 +64,7 @@ ese;that (masculine);👆;fn + esos
 esa;that (feminine);👆;fn + esas
 eso;that (thing);👆;fn
 qué;what;❓;
-quién;who;🕵️;+ quiénes
+quién;who;🕵;+ quiénes
 dónde;where;📍;
 cuándo;when;⏰;
 cómo;how;🤔;
@@ -99,11 +99,11 @@ significa;it means;📖;+ significan
 la cosa;thing;📦;
 algo;something;🎁;
 alguien;someone;👤;
-después;afterward;⏭️;
-antes;before;⏮️;
+después;afterward;⏭;
+antes;before;⏮;
 hasta;until;;fn
 traer;bring;🫴;v traigo traes trae traemos traen
-ya;already;✔️;
+ya;already;✔;
 desde;since / from (a time);;fn
 ayer;yesterday;⏪;
 así;like this / this way;👇;

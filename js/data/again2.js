@@ -10,39 +10,39 @@ prohibir;forbid;⛔;v prohíbo prohíbes prohíbe prohibimos prohíben
 la paciencia;patience;🧘
 el médico;doctor;🩺;+ médica
 único;only / unique;🦄;adj
-cubrir;cover;🛏️;v + cubierto, cubierta
-el contrario;opposite;↔️;+ contrario, contraria
+cubrir;cover;🛏;v + cubierto, cubierta
+el contrario;opposite;↔;+ contrario, contraria
 cansar;tire (make tired);🥱;v
 afectar;affect;💥;v
 útil;useful;🧰;+ útiles
-la voz;voice;🗣️;+ voces
+la voz;voice;🗣;+ voces
 tratar;treat / deal with;🤝;v
 sorprender;surprise;😲;v
 la seguridad;safety / security;🔒
 saludar;greet;👋;v
-reconocer;recognize / admit;👁️;v reconozco reconoces reconoce reconocemos reconocen
+reconocer;recognize / admit;👁;v reconozco reconoces reconoce reconocemos reconocen
 el punto;point / dot;🔴
-el político;politician;🎙️;+ política~person
+el político;politician;🎙;+ política~person
 el poema;poem;📜;+ poemas
 ofrecer;offer;🎁;v ofrezco ofreces ofrece ofrecemos ofrecen
 el método;method;📐
-la máquina;machine;⚙️
+la máquina;machine;⚙
 merecer;deserve;🏅;v merezco mereces merece merecemos merecen
-matar;kill;🗡️;v
-el lado;side;◀️
-justo~fair;fair;⚖️;+ justos, justa, justas
+matar;kill;🗡;v
+el lado;side;◀
+justo~fair;fair;⚖;+ justos, justa, justas
 miles;thousands;🔢;fn
 cientos;hundreds;💯;fn
 horrible;horrible / awful;😖;+ horribles
 grave;serious (illness, mistake);❗;+ graves
-físico;physical;🏋️;adj
+físico;physical;🏋;adj
 la fuerza;strength / force;💪
 la fotografía;photography / photograph;📷
 la forma;shape / way;🔺
 existir;exist;🌍;v
 excelente;excellent;🌟;+ excelentes
 exactamente;exactly;🎯
-el especialista;specialist;🧑‍⚕️;+ la especialista, especialistas
+el especialista;specialist;🧑‍⚕;+ la especialista, especialistas
 embarazada;pregnant;🤰;+ embarazadas, embarazado
 el ejército;army;🪖
 depender de;depend on;🎲;+ depende de, dependen de, dependo de, dependía de, depende, depender
@@ -55,9 +55,9 @@ la copia;copy;📑
 la broma;joke;🤡
 el ciclista;cyclist;🚴;+ la ciclista, ciclistas
 asustar;scare;👻;v
-anterior;previous;⏮️;+ anteriores
+anterior;previous;⏮;+ anteriores
 alegrarse de;be glad;😊;+ me alegro de, se alegra de, me alegro, se alegró de, nos alegramos de, me alegré de
-el alcalde;mayor;🏛️;+ alcaldesa, alcaldes
+el alcalde;mayor;🏛;+ alcaldesa, alcaldes
 la agricultura;farming / agriculture;🌾
 acabarse;run out / be over;🔚;v + se me acabó, se nos acabó, se acabó
 aburrir;bore;🥱;v
@@ -65,12 +65,12 @@ el paquete;package;📦
 el robo;robbery / theft;🦹
 el bar;bar;🍸;+ bares
 la producción;production;🏭
-nevar;snow;❄️;+ nieva, nevó, nevaba, nevando, nevará, nieve~snows
+nevar;snow;❄;+ nieva, nevó, nevaba, nevando, nevará, nieve~snows
 la campaña;campaign;📣
 el siglo pasado;last century;📼
 puntual;punctual;⏰;+ puntuales
 la muchacha;girl / young woman;👧;+ muchacho, muchachos, muchachas
-la sílaba;syllable;🗣️
+la sílaba;syllable;🗣
 húmedo;humid / damp;💧;adj
 la siesta;nap;😴
 el telescopio;telescope;🔭
@@ -80,7 +80,7 @@ fracasar;fail;📉;v
 plantar;plant;🌱;v
 el principio;beginning;🎬;+ principios
 el fin;end;🔚;+ fines
-quinto;fifth;5️⃣;adj
+quinto;fifth;5⃣;adj
 diecisiete;seventeen;;
 poco a poco;little by little;🐢
 sordo;deaf;🧏;adj
@@ -93,7 +93,7 @@ el faro;lighthouse;🗼
 el pulpo;octopus;🐙
 donde;where (the place where);;fn
 pues;well / so;💬;fn
-delante de;in front of;⬆️;+ delante
+delante de;in front of;⬆;+ delante
 frente a;facing / in front of;🏠;+ frente al, frente
 inmediato;immediate;⚡;adj
 la obra;work (of art) / play;🎨

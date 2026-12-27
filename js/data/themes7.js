@@ -13,7 +13,7 @@ Creo que takes the ordinary form: creo que tiene razón. With no it switches: no
 "No estoy de acuerdo" can sound hard among friends. "Puede ser, pero…" says the same with a smile.
 == words
 la opinión;opinion;💭;+ opiniones
-opinar;think / give an opinion;🗯️;v
+opinar;think / give an opinion;🗯;v
 estar a favor de;be in favor of;👍;+ estoy a favor de, está a favor de, a favor de, a favor, están a favor de
 estar en contra de;be against;👎;+ estoy en contra de, está en contra de, en contra de, en contra, están en contra de
 el argumento;argument (reason);📣
@@ -21,13 +21,13 @@ por ejemplo;for example;👉
 la duda;doubt;❔
 dudar;doubt;🤔;v
 sin duda;without a doubt;💯
-convencer;convince;🗣️;v convenzo convences convence convencemos convencen
+convencer;convince;🗣;v convenzo convences convence convencemos convencen
 el punto de vista;point of view;👀;+ puntos de vista
 me parece que;it seems to me that;🧐;+ le parece que, nos parece que, te parece que
 lógico;logical;🧩;adj
 ridículo;ridiculous;🤡;adj
-injusto;unfair;⚖️;adj
-discutir;argue / discuss;🗨️;v
+injusto;unfair;⚖;adj
+discutir;argue / discuss;🗨;v
 tener sentido;make sense;🧠;+ tiene sentido, no tiene sentido, tenía sentido
 cambiar de opinión;change one's mind;🔄;+ cambié de opinión, cambió de opinión, cambio de opinión
 == lines
@@ -75,7 +75,7 @@ La mitad está a favor y la otra mitad en contra.;Half are in favor and the othe
 Por ejemplo, ayer opinabas lo contrario.;For example, yesterday you thought the opposite.
 Sin duda, es más injusto para los pobres.;Without a doubt, it's more unfair for the poor.`);
 
-  theme("society", "People and society", "🏛️", `
+  theme("society", "People and society", "🏛", `
 == can
 I can talk about laws, elections, rights and duties without taking sides.
 == note
@@ -83,22 +83,22 @@ La gente and la mayoría take a singular verb: la gente dice, la mayoría vota.
 La política is both politics and a policy; un político is a politician.
 == words
 la sociedad;society;👥;+ sociedades
-el gobierno;government;🏛️
+el gobierno;government;🏛
 la ley;law;📜;+ leyes
 el derecho~right;right;🗽;+ derechos
-el ciudadano;citizen;🧑‍⚖️;+ ciudadana
-votar;vote;🗳️;v
-las elecciones;elections;🗳️
-el presidente;president;🎙️;+ presidenta, presidentes
-la política;politics;🏛️
-la libertad;freedom;🕊️
+el ciudadano;citizen;🧑‍⚖;+ ciudadana
+votar;vote;🗳;v
+las elecciones;elections;🗳
+el presidente;president;🎙;+ presidenta, presidentes
+la política;politics;🏛
+la libertad;freedom;🕊
 la igualdad;equality;🟰
 la pobreza;poverty;🪹
 la guerra;war;💣
-la paz;peace;☮️
+la paz;peace;☮
 la religión;religion;🛐;+ religiones
 la cultura;culture;🎨
-la comunidad;community;🏘️;+ comunidades
+la comunidad;community;🏘;+ comunidades
 la frontera;border;🚧
 respetar;respect;🙇;v
 el respeto;respect;🤝
@@ -162,21 +162,21 @@ el significado;meaning;📖
 la educación;education;🏫
 el resultado;result;📊
 el nivel;level;📶;+ niveles
-la información;information;ℹ️
+la información;information;ℹ
 mejorar;improve;📈;v
 dominar;master;🥋;v
 la memoria;memory;🧠
 comprender;understand;💡;v
 la definición;definition;📚;+ definiciones
-la pronunciación;pronunciation;🗣️
+la pronunciación;pronunciation;🗣
 pronunciar;pronounce;👄;v
-el acento;accent;🎙️
+el acento;accent;🎙
 la gramática;grammar;📐
-la ortografía;spelling;✏️
+la ortografía;spelling;✏
 traducir;translate;🌐;v traduzco traduces traduce traducimos traducen
 la traducción;translation;🔤;+ traducciones
 la frase;sentence / phrase;💬
-corregir;correct;🖍️;v corrijo corriges corrige corregimos corrigen
+corregir;correct;🖍;v corrijo corriges corrige corregimos corrigen
 practicar;practice;🔁;v
 con fluidez;fluently;🌊
 de memoria;by heart;💓
@@ -237,7 +237,7 @@ Realizar means to carry out, not to realize: realizamos un proyecto. "I realized
 == words
 la meta;goal;🎯
 el objetivo;objective;🏹
-el plan;plan;🗺️;+ planes
+el plan;plan;🗺;+ planes
 el producto;product;📦
 la calidad;quality;⭐
 la cantidad;quantity / amount;🔢;+ cantidades
@@ -246,7 +246,7 @@ reducir;reduce;📉;v reduzco reduces reduce reducimos reducen
 producir;produce;🏭;v produzco produces produce producimos producen
 revisar;check / go over;🔍;v
 desarrollar;develop;🌱;v
-el desarrollo;development;🏗️
+el desarrollo;development;🏗
 las ventas;sales;💹;+ venta
 el pedido;order;🛒
 la entrega;delivery;🚚
@@ -254,7 +254,7 @@ la publicidad;advertising;📺
 el éxito;success;🏆
 el fracaso;failure;💥
 resolver;solve;🧩;v:ue
-organizar;organize;🗂️;v
+organizar;organize;🗂;v
 realizar;carry out;✅;v
 eficaz;effective;💪;+ eficaces
 == lines
@@ -312,15 +312,15 @@ I can connect my ideas with however, instead of, thanks to and in fact, and be e
 Sin embargo is however, stronger and more formal than pero. En realidad corrects: it isn't "in reality" but "actually".
 Actualmente is another false friend: it means nowadays, not actually.
 == words
-sin embargo;however;↔️
+sin embargo;however;↔
 en lugar de;instead of;🔁
 en realidad;actually;🔎
 de hecho;in fact;📌
 sobre todo;above all;🔝
-es decir;that is / in other words;🗯️
-a pesar de;in spite of;🌧️
+es decir;that is / in other words;🗯
+a pesar de;in spite of;🌧
 gracias a;thanks to;🙏
-a causa de;because of;➡️
+a causa de;because of;➡
 la causa;cause;🧨
 provocar;cause;💥;v
 convertirse en;turn into;🦋;+ se convierte en, se convirtió en, se convirtieron en, me convertí en, se convierten en, convertirse
@@ -328,7 +328,7 @@ ponerse a;start to;🏁;+ me pongo a, se pone a, se puso a, nos pusimos a, me pu
 estar a punto de;be about to;⏰;+ estoy a punto de, está a punto de, estaba a punto de, estábamos a punto de, a punto de
 actualmente;nowadays;📅
 finalmente;finally;🏁
-mientras que;whereas;⚖️
+mientras que;whereas;⚖
 adecuado;suitable / right;👌;adj
 al contrario;on the contrary;🙃
 en general;in general;🌐
@@ -382,7 +382,7 @@ Finalmente, después de tres horas, se puso a llover.;Finally, after three hours
 Lo hago mañana, es decir, nunca.;I'll do it tomorrow, that is, never.
 Gracias al médico, mi mamá está bien.;Thanks to the doctor, my mom is well.`);
 
-  theme("world2", "News and the wider world", "🗞️", `
+  theme("world2", "News and the wider world", "🗞", `
 == can
 I can understand the news in outline and talk about what's happening in the world.
 == note
@@ -391,13 +391,13 @@ Un suceso is an event, often a bad one; success is éxito.
 == words
 el suceso;event / incident;📰
 la situación;situation;🧭;+ situaciones
-la tecnología;technology;🖥️
+la tecnología;technology;🖥
 la industria;industry;🏭
-el extranjero~abroad;abroad;✈️
+el extranjero~abroad;abroad;✈
 evitar;avoid / prevent;🚫;v
 la enfermedad;disease / illness;🦠;+ enfermedades
 el premio;prize;🏅
-la región;region;🗺️;+ regiones
+la región;region;🗺;+ regiones
 anunciar;announce;📢;v
 la crisis;crisis;📉
 la economía;economy;💹
@@ -406,11 +406,11 @@ europeo;European;🇪🇺;adj
 la población;population;👨‍👩‍👧‍👦;+ poblaciones
 la manifestación;demonstration;✊;+ manifestaciones
 la huelga;strike;🪧
-el titular;headline;🗞️;+ titulares
+el titular;headline;🗞;+ titulares
 el noticiero;news program;📺
-el periodismo;journalism;🖊️
+el periodismo;journalism;🖊
 el invierno pasado;last winter;⛄
-según parece;apparently;🕵️
+según parece;apparently;🕵
 == lines
 El presidente anunció nuevas medidas.;The president announced new measures.
 Mi hijo quiere estudiar en el extranjero~abroad.;My son wants to study abroad.
@@ -481,7 +481,7 @@ la habilidad;skill;🤹;+ habilidades
 el papel~role;role;🎭
 el voluntario;volunteer;🙋;+ voluntaria
 el desconocido;stranger;👤;+ desconocida
-pertenecer a;belong to;🏷️;+ pertenezco a, pertenece a, pertenecen a, pertenecía a, pertenecemos a, perteneces a
+pertenecer a;belong to;🏷;+ pertenezco a, pertenece a, pertenecen a, pertenecía a, pertenecemos a, perteneces a
 criar;raise (a child);🍼;v crío crías cría criamos crían
 los padres;parents;👫
 el padre;father;👨
@@ -544,7 +544,7 @@ I can compare options, propose something, and sum up a discussion.
 Suponer que is to suppose, and "supongo" by itself is a very common, slightly lazy yes.
 To sum up, say "en resumen". Resumir is to summarize; resume in English is seguir or continuar.
 == words
-comparar;compare;⚖️;v
+comparar;compare;⚖;v
 aceptar;accept;✅;v
 rechazar;reject / turn down;🙅;v
 proponer;propose;💡;v propongo propones propone proponemos proponen
@@ -552,7 +552,7 @@ la propuesta;proposal;📋
 el beneficio;benefit;🎁
 el detalle;detail;🔎;+ detalles
 el resumen;summary;📄;+ resúmenes
-resumir;summarize;✂️;v
+resumir;summarize;✂;v
 exacto;exact;🎯;adj
 correcto;correct;✅;adj
 reflexionar;reflect / think over;🤔;v
@@ -563,7 +563,7 @@ considerar;consider;🧠;v
 comprobar;check / verify;🔍;v:ue
 la conclusión;conclusion;🏁;+ conclusiones
 adivinar;guess;🔮;v
-por separado;separately;↔️
+por separado;separately;↔
 tener en cuenta;take into account;📝;+ tengo en cuenta, tiene en cuenta, ten en cuenta, tuvieron en cuenta, tomar en cuenta
 el cambio~change;change;🔄;+ cambios
 == lines
@@ -616,7 +616,7 @@ Reflexioné toda la noche sobre tu propuesta.;I thought about your proposal all 
 Cada detalle tiene su importancia.;Every detail matters.
 Las conclusiones están en la última página.;The conclusions are on the last page.`);
 
-  theme("place3", "Places and surroundings", "🏞️", `
+  theme("place3", "Places and surroundings", "🏞", `
 == can
 I can describe where a place is and what it's like to live there, in town or country.
 == note
@@ -627,8 +627,8 @@ la zona;area;📍
 alrededor de;around;🔄
 los alrededores;surroundings;🏡
 el borde;edge;🪟;+ bordes
-fuera de;outside;↗️
-el sistema;system;⚙️;+ sistemas
+fuera de;outside;↗
+el sistema;system;⚙;+ sistemas
 la condición;condition;🩺;+ condiciones
 la actividad;activity;🎨;+ actividades
 los medios de comunicación;the media;📡
@@ -636,16 +636,16 @@ lejano;distant;🔭;adj
 el ambiente;atmosphere;🎶;+ ambientes
 ubicado;located;📌;adj
 rodeado de;surrounded by;🌲;+ rodeada de, rodeados de, rodeadas de
-el exterior;outside / exterior;🌤️
+el exterior;outside / exterior;🌤
 el interior;inside / interior;🏠
-urbano;urban;🏙️;adj
+urbano;urban;🏙;adj
 rural;rural / country;🚜;+ rurales
 el habitante;inhabitant;🧑‍🌾;+ habitantes
 la distancia;distance;📏
-la costa;coast;🏖️
-el paisaje;landscape;🖼️;+ paisajes
-el valle;valley;🏞️;+ valles
-la calle principal;main street;🛣️
+la costa;coast;🏖
+el paisaje;landscape;🖼;+ paisajes
+el valle;valley;🏞;+ valles
+la calle principal;main street;🛣
 == lines
 El hotel está ubicado en el centro.;The hotel is located downtown.
 El pueblo está rodeado de montañas.;The village is surrounded by mountains.
@@ -708,7 +708,7 @@ sufrir;suffer;😣;v
 luchar;fight / struggle;✊;v
 la lucha;fight / struggle;🥊
 el poder~power;power;👑
-destruir;destroy;🏚️;v destruyo destruyes destruye destruimos destruyen
+destruir;destroy;🏚;v destruyo destruyes destruye destruimos destruyen
 el apoyo;support;🫂
 la culpa;blame / fault;👉
 soportar;bear / stand;😤;v
@@ -716,15 +716,15 @@ superar;overcome;🧗;v
 loco;crazy;🤪;adj
 la esperanza;hope;🌈
 el valor;courage / value;🦁;+ valores
-rendirse;give up;🏳️;v rindo rindes rinde rendimos rinden + me rindo, te rindes, se rinde, se rindió, te rindas, nos rendimos, me rendí
+rendirse;give up;🏳;v rindo rindes rinde rendimos rinden + me rindo, te rindes, se rinde, se rindió, te rindas, nos rendimos, me rendí
 el obstáculo;obstacle;🚧
 seguir adelante;keep going;🚶;+ sigue adelante, sigo adelante, seguimos adelante, siguió adelante
 el alma;soul;👻
-la muerte;death;🕯️;+ muertes
+la muerte;death;🕯;+ muertes
 el nacimiento;birth;👶
 ánimo;cheer up / you can do it;📣
 dar vergüenza;be embarrassing;😳;+ me da vergüenza, le da vergüenza, me dio vergüenza, da vergüenza
-el destino;destiny / destination;🛤️
+el destino;destiny / destination;🛤
 == lines
 La vida tiene altos y bajos.;Life has its ups and downs.
 ¡Ánimo! Tú puedes.;Cheer up! You can do it.
@@ -775,7 +775,7 @@ Luchamos con el alma, y perdimos.;We fought with all our soul, and lost.
 Entre el nacimiento y la muerte está todo lo demás.;Between birth and death is everything else.
 Tiene poder~power, pero no tiene amigos.;He has power, but he has no friends.`);
 
-  theme("link3", "Joining longer ideas", "⛓️", `
+  theme("link3", "Joining longer ideas", "⛓", `
 == can
 I can build longer sentences with so that, unless, in case and more and more.
 == note
@@ -785,21 +785,21 @@ Cualquier loses its -a before a noun: cualquier día, any day; una persona cualq
 para que;so that;🎯
 a menos que;unless;🚫
 en caso de que;in case;🧯
-antes de que;before (something happens);⏮️
+antes de que;before (something happens);⏮
 sin que;without (someone doing);🤫
 con tal de que;as long as;🤝
 debido a;due to;📎
 a diferencia de;unlike;🔀
-al mismo tiempo;at the same time;⏱️
+al mismo tiempo;at the same time;⏱
 cada vez más;more and more;📈
 mientras tanto;meanwhile;⏳
-tras;after / behind;➡️
+tras;after / behind;➡
 cualquier;any;🎲;+ cualquiera
 el resto;the rest;🍰
 ni siquiera;not even;🤏
 tal como;just as;🪞
 siempre que;whenever / provided that;🔁
-el doble~twice;twice as much;✌️
+el doble~twice;twice as much;✌
 propio;own;🏠;adj
 los demás;the others;👥;+ las demás
 == lines
@@ -864,21 +864,21 @@ el experto;expert;🧑‍🔬;+ experta
 el equipo~gear;equipment;🧰
 el casillero;locker;🔐
 el artículo;article;📰
-el taller;workshop;🛠️;+ talleres
+el taller;workshop;🛠;+ talleres
 gratuito;free of charge;🆓;adj
 excepto;except;➖
 el principiante;beginner;🐣;+ la principiante, principiantes
 avanzado;advanced;🎓;adj
-el cupo;places (available);🎟️
+el cupo;places (available);🎟
 el socio;member (of a club) / partner;🪪;+ socia
 el reglamento;rules;📜
-describir;describe;🖌️;v
+describir;describe;🖌;v
 la lección;lesson;📘;+ lecciones
 asistir a;attend;🪑;+ asisto a, asistes a, asiste a, asistí a, asistió a, asistieron a, asistimos a
 en línea;online;💻
 la cuota;fee (monthly);💳
 obligatorio;compulsory;❗;adj
-la duración;length (of time);⏱️
+la duración;length (of time);⏱
 el servicio al cliente;customer service;🎧
 == lines
 El taller es gratuito.;The workshop is free.
@@ -949,7 +949,7 @@ disfrutar de;enjoy;😎;+ disfruto de, disfruta de, disfrutamos de, disfruté de
 aburrirse;get bored;🥱;v
 estar dispuesto a;be willing to;🙋;+ estoy dispuesto a, está dispuesto a, está dispuesta a, estoy dispuesta a, dispuesto a, dispuesta a
 arrepentirse de;regret;😔;+ me arrepiento de, se arrepiente de, me arrepentí de, te arrepientes de, me arrepiento, arrepentirse, se arrepintió de, te arrepentirás
-sospechar;suspect;🕵️;v
+sospechar;suspect;🕵;v
 asustado;scared;😨;adj
 harto;fed up;😤;adj
 confundido;confused;😵‍💫;adj
@@ -1022,22 +1022,22 @@ el experimento;experiment;🧪
 descubrir;discover;🔦;v
 el descubrimiento;discovery;💡
 inventar;invent;🔧;v
-el invento;invention;⚙️
-el parque nacional;national park;🏞️;+ parques nacionales
-la capital;capital city;🏛️;+ capitales
-el capitán;captain;🧑‍✈️;+ capitana, capitanes
+el invento;invention;⚙
+el parque nacional;national park;🏞;+ parques nacionales
+la capital;capital city;🏛;+ capitales
+el capitán;captain;🧑‍✈;+ capitana, capitanes
 el visitante;visitor;🎫;+ la visitante, visitantes
 el espacio;space;🌌
-el satélite;satellite;🛰️;+ satélites
+el satélite;satellite;🛰;+ satélites
 el universo;universe;🌠
 el investigador;researcher;🔬;+ investigadora, investigadores
 la vacuna;vaccine;💉
-el laboratorio;laboratory;⚗️
+el laboratorio;laboratory;⚗
 la teoría;theory;📐
 la prueba;proof / test;📋
 el origen;origin;🌱;+ orígenes
 explorar;explore;🧭;v
-el explorador;explorer;🗺️;+ exploradora, exploradores
+el explorador;explorer;🗺;+ exploradora, exploradores
 observar;observe;🔭;v
 el tamaño;size;📏
 enorme;huge;🐘;+ enormes

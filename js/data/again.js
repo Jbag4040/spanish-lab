@@ -7,43 +7,43 @@
   g.Spanish.add("again", `
 un abrazo;a hug / love (end of a letter);🤗;fn + abrazo
 la mitad;half;🌓;+ mitad
-la imagen;picture;🖼️;+ imágenes
-el barrio;neighborhood;🏘️
+la imagen;picture;🖼;+ imágenes
+el barrio;neighborhood;🏘
 el abrigo;coat;🧥
 la boda;wedding;💒
-pintar;paint;🖌️;v
+pintar;paint;🖌;v
 los datos;details / data;📇
 especial;special;✨;+ especiales
 ni;neither / nor;;fn
 gratis;free (costs nothing);🆓
 la salud;health;🩺
-debajo de;under;⬇️
-encima de;on top of;⬆️
+debajo de;under;⬇
+encima de;on top of;⬆
 abajo;downstairs / down;👇
 el error;mistake;❗;+ errores
 nos;us / ourselves;;fn
 dentro de;inside / in (an hour);📥
-el este~east;east;➡️
-el oeste;west;⬅️
+el este~east;east;➡
+el oeste;west;⬅
 el champú;shampoo;🧴
 el impermeable;raincoat;🧥;+ impermeables
-nublado;cloudy;☁️;adj
+nublado;cloudy;☁;adj
 la gripe;flu;🤒
 el estudio;study;📚
 la pareja;couple / partner;💑
 el garaje;garage;🏠
 el litro;liter;🥛
-el gramo;gram;⚖️
+el gramo;gram;⚖
 la ciencia;science;🔬
-la exposición;exhibition;🖼️;+ exposiciones
+la exposición;exhibition;🖼;+ exposiciones
 pasear;go for a walk;🚶;v
 la joyería;jewelry store;💎
-la alcaldía;city hall;🏛️
+la alcaldía;city hall;🏛
 la contaminación;pollution;🏭
-reciclar;recycle;♻️;v
+reciclar;recycle;♻;v
 decidir;decide;🤔;v
 afeitarse;shave;🪒;v
-hacia;toward;➡️;fn
+hacia;toward;➡;fn
 contento;happy / pleased;😊;adj
 suyo;his / hers / yours (polite);;+ suya, suyos, suyas
 el estante;shelf;📚;+ estantes`);

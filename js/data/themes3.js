@@ -12,7 +12,7 @@ I can count past ten, say a year, and use first, second and third.
 From 16 to 29 the number is one word: dieciséis, veintidós. From 31 on it's three: treinta y uno.
 Years are said as whole numbers, never in pairs: 1998 is mil novecientos noventa y ocho.
 == words
-once;eleven;1️⃣
+once;eleven;1⃣
 doce;twelve;🕛
 trece;thirteen;
 catorce;fourteen;
@@ -86,21 +86,21 @@ I can say the date, name days and months, and say when my birthday is.
 Days and months are written small: lunes, enero. "El lunes" is this Monday, "los lunes" is every Monday.
 A date goes day first: el cinco de mayo. Only the first of the month is special: el primero de mayo.
 == words
-martes;Tuesday;2️⃣
+martes;Tuesday;2⃣
 miércoles;Wednesday;🐪
-jueves;Thursday;4️⃣
+jueves;Thursday;4⃣
 febrero;February;💘
-marzo;March;🌬️
-abril;April;🌧️
+marzo;March;🌬
+abril;April;🌧
 mayo;May;🌼
 junio;June;🍒
-agosto;August;🏖️
+agosto;August;🏖
 septiembre;September;🍎
 octubre;October;🎃
 noviembre;November;🍂
 la fecha;date (on the calendar);📆
 el feriado;public holiday;🎉
-el calendario;calendar;🗓️
+el calendario;calendar;🗓
 felicidades;congratulations / happy birthday;🎂
 cumplir;turn (an age);🎈;v
 == lines
@@ -156,7 +156,7 @@ An older brother is hermano mayor, a younger one hermano menor.
 Gordo and gordito sound harsh to English ears, but between people who love each other they're often sweet nicknames. Don't try it with strangers.
 == words
 el novio;boyfriend;💑
-la novia;girlfriend;👩‍❤️‍👨
+la novia;girlfriend;👩‍❤‍👨
 el sobrino;nephew;👦
 la sobrina;niece;👧
 el nieto;grandson;🧒
@@ -226,12 +226,12 @@ Lunch, el almuerzo, is usually between one and three, and dinner is late and lig
 The verbs with "me" are things you do to yourself: me visto, I get dressed; me acuesto, I go to bed.
 == words
 despertarse;wake up;⏰;v despierto despiertas despierta despertamos despiertan + me despierto, te despiertas, se despierta, nos despertamos, se despiertan
-acostarse;go to bed;🛏️;v acuesto acuestas acuesta acostamos acuestan + me acuesto, te acuestas, se acuesta, nos acostamos, se acuestan
+acostarse;go to bed;🛏;v acuesto acuestas acuesta acostamos acuestan + me acuesto, te acuestas, se acuesta, nos acostamos, se acuestan
 vestirse;get dressed;👕;v visto vistes viste vestimos visten + me visto, te vistes, se viste, nos vestimos, se visten
 lavarse;wash (your hands, your face);🧼;v
 cepillarse;brush (your teeth);🪥;v
 desayunar;have breakfast;🥣;v
-almorzar;have lunch;🍽️;v:ue
+almorzar;have lunch;🍽;v:ue
 volver;come back;🔙;v:ue
 el mediodía;noon;🕛
 la medianoche;midnight;🌃
@@ -301,7 +301,7 @@ Before eating people say buen provecho, also to strangers as they walk past a ta
 == words
 el refrigerador;refrigerator;🧊;+ refrigeradores
 la estufa;stove;🔥
-el horno;oven;♨️
+el horno;oven;♨
 la sartén;frying pan;🍳;+ sartenes
 la botella;bottle;🍾
 la taza;cup / mug;☕
@@ -310,13 +310,13 @@ la verdura;vegetable;🥦
 el chocolate;chocolate;🍫
 la bebida;drink;🥤
 la mantequilla;butter;🧈
-la pimienta;pepper;🌶️
+la pimienta;pepper;🌶
 la servilleta;napkin;🧻
-hervir;boil;♨️;v:ie
+hervir;boil;♨;v:ie
 freír;fry;🍳;+ fríes, fríe, freímos, fríen
 mezclar;mix;🥣;v
 poner;put;👇;v pongo pones pone ponemos ponen
-el comedor;dining room;🍽️;+ comedores
+el comedor;dining room;🍽;+ comedores
 limpio;clean;✨;adj
 sucio;dirty;🧽;adj
 buen provecho;enjoy your meal;😋
@@ -375,7 +375,7 @@ Languages and nationalities are written small: soy mexicana, hablo francés.
 == words
 la nacionalidad;nationality;🪪
 el pasaporte;passport;🛂
-el idioma;language;🗣️
+el idioma;language;🗣
 el extranjero;foreigner;🌐;+ extranjera
 la bandera;flag;🚩
 francés;French;🇫🇷;adj + francesa, franceses
@@ -386,12 +386,12 @@ brasileño;Brazilian;🇧🇷;adj
 argentino;Argentinian;🇦🇷;adj
 colombiano;Colombian;🇨🇴;adj
 el viaje;trip;🧳
-el río;river;🏞️
+el río;river;🏞
 el árbol;tree;🌳;+ árboles
 el campo;countryside;🌾
-la isla;island;🏝️
+la isla;island;🏝
 el norte;north;🧭
-el sur;south;⬇️
+el sur;south;⬇
 interesante;interesting;🤔;+ interesantes
 famoso;famous;🌟;adj
 == lines
@@ -456,16 +456,16 @@ la entrada;entrance;🚪
 la piscina;swimming pool;🏊
 el elevador;elevator;🛗;+ elevadores
 el metro;subway;🚇
-cuidado;careful / watch out;⚠️
+cuidado;careful / watch out;⚠
 se puede;you can / it's allowed;👌
 hay que;you have to (everyone);📋
 reservar;book / reserve;📖;v
 el periódico;newspaper;📰
 la revista;magazine;📖
-la carta;letter;✉️
+la carta;letter;✉
 la radio;radio;📻
 internet;the internet;🌐
-el sofá;sofa;🛋️;+ sofás
+el sofá;sofa;🛋;+ sofás
 gris;gray;🩶;+ grises
 el animal;animal;🐾;+ animales
 adentro;inside;🏠
@@ -529,8 +529,8 @@ Tests are el examen; "¿Cómo te fue?" asks how it went.
 == words
 el profesor;teacher (high school, college);👨‍🏫;+ profesora, profesores, profesoras
 el cuaderno;notebook;📓
-el lápiz;pencil;✏️;+ lápices
-la pluma;pen;🖊️
+el lápiz;pencil;✏;+ lápices
+la pluma;pen;🖊
 el papel;paper;📄;+ papeles
 el diccionario;dictionary;📕
 el examen;test / exam;📝
@@ -538,8 +538,8 @@ la respuesta;answer;💡
 repetir;repeat;🔁;v:i
 preguntar;ask;🙋;v
 oír;hear;👂;v oigo oyes oye oímos oyen
-el abogado;lawyer;⚖️;+ abogada
-el secretario;secretary;🗂️;+ secretaria
+el abogado;lawyer;⚖;+ abogada
+el secretario;secretary;🗂;+ secretaria
 la empresa;company;🏢
 la fábrica;factory;🏭
 el teatro;theater;🎭

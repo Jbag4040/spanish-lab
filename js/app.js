@@ -184,7 +184,7 @@
     return el;
   }
   const btn = (label, onclick, cls, extra) => h("button", { type: "button", class: cls || "btn", onclick, ...extra }, label);
-  const sound = (text) => h("span", { class: "snd" }, btn("🔊 " + t().listen, () => speak(text), "btn round"), btn("🐢 " + t().slow, () => speak(text, true), "btn round"));
+  const sound = (text) => h("span", { class: "snd" }, btn("🔊 " + t().listen, () => speak(text), "btn round"), btn(t().slow, () => speak(text, true), "btn round"));
 
   /* ── English letters for new words ── */
   /* For a language with its own script, words outside the alphabet area are written in the learner's letters unless they
@@ -284,14 +284,6 @@
   /* Pages other than lessons take slots after the last lesson. */
   const PAGE = { "": 0, practice: 1, ai: 2, letters: 3, me: 4, chooser: 5 };
   const pageSlot = (name) => 221 + (PAGE[name] ?? 0); /* 221 = lessons in the longer course */
-
-  /* Falling scraps of papel picado, the cut paper hung over a party. */
-  const sweep = () => document.querySelectorAll(".confetti").forEach((x) => x.remove());
-  function confetti() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const box = h("div", { class: "confetti", "aria-hidden": "true" }, Array.from({ length: 60 }, (_, i) => h("i", { style: `left:${Math.random() * 100}%;background:${["#e4007c", "#ffb81c", "#1f4fa3", "#00937a"][i % 4]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s` })));
-    document.body.append(box); setTimeout(() => box.remove(), 5000);
-  }
 
   /* ── rewards ── */
   const today = (back = 0) => { const d = new Date(); d.setDate(d.getDate() - back); return d.toLocaleDateString("en-CA"); };
@@ -418,7 +410,7 @@
     top_.replaceChildren(h("div", { class: "bar-row" },
       labsLink("chip labs"), adminChip(),
       ONLY ? null : btn(face(L().flag + " ⇄", t().chipCourse), switchCourse, "chip", { title: t().switchTo, "aria-label": `${L().flag} ⇄ ${t().chipCourse}: ${t().switchTo}` }),
-      h("span", { class: "chip" + (state.lastDay === today() ? " lit" : ""), title: `${t().streak}. ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
+      h("span", { class: "chip" + (state.lastDay === today() ? " lit" : ""), title: `${t().streak}. ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄" + state.freezes : ""))),
       h("a", { class: "chip", href: "#/progress", title: t().seeProgress }, face("⭐ " + state.xp, t().chipXp)),
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
       voice() ? h("a", { class: "chip", href: "#/sound", title: t().soundTitle }, face("🔊", t().chipSound)) : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": `🔇 ${t().chipSound}: ${noVoice()}` })));
@@ -481,17 +473,17 @@
     }
     save();
   }
-  /* Five guides to choose from; the choice shows straight away. */
+  /* Nobody, or one of five animals; the choice shows straight away. */
   function guidePicker(lang, onPick) {
     const now = Guide.current().id, name = (w) => w.name[lang];
-    return h("div", { class: "picker", role: "radiogroup", "aria-label": Guide.SAY[lang].choose }, Guide.WHO.map((w) =>
+    return h("div", { class: "picker", role: "radiogroup", "aria-label": Guide.SAY[lang].choose }, [Guide.NONE, ...Guide.WHO].map((w) =>
       btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, name(w)), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${name(w)} ${w.what[lang]}` })));
   }
+  const startMark = () => { const m = h("div", { class: "startmark" }); m.innerHTML = Guide.mark(); return m; };
   function chooser() {
     const pick = (c) => () => { course = c; write("spanishlab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
-    return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), Guide.says(Guide.SAY.en.welcome, "wave", "stack"),
+    return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), startMark(),
       h("h1", {}, "Spanish Lab"), h("p", { class: "lead" }, "Learn Spanish from zero: hear it, say it, keep it. A few minutes a day, free, with no account needed."),
-      h("h3", {}, Guide.SAY.en.choose), guidePicker("en", route),
       Langs.all().map((p) => btn([h("strong", {}, ONLY ? "Start" : p.pick[0]), h("small", {}, p.pick[1])], pick(p.id), "big-choice" + (ONLY ? " go" : ""))),
       /* A phone app starts empty, whatever was done in the browser: progress comes with the account. */
       LabAccount.user() ? null : h("p", {}, h("a", { href: "#/me" }, "Started already? Sign in")));
@@ -635,7 +627,7 @@
       h("div", { class: "cert" }, Guide.draw("happy"), h("small", {}, "Spanish Lab"), h("h1", {}, t().certTitle), h("p", {}, t().certThat), name,
         h("p", {}, t().certDid(L.name)), h("ul", {}, levelSecs(id).filter((s) => s.can).map((s) => h("li", {}, s.can))),
         h("p", { class: "muted" }, `${new Date(c.at).toLocaleDateString()} · ${t().score} ${c.pct}%`), h("p", { class: "muted small" }, t().certNote(id))),
-      h("p", { class: "noprint" }, btn("🖨️ " + t().print, () => window.print(), "btn main")));
+      h("p", { class: "noprint" }, btn("🖨 " + t().print, () => window.print(), "btn main")));
   }
 
   /* ── daily goal and reminder ── */
@@ -775,7 +767,7 @@
   app.addEventListener("mousedown", (e) => { if (document.activeElement && document.activeElement.matches(".lesson input") && e.target.closest(".lesson button")) e.preventDefault(); });
   document.addEventListener("pointerdown", (e) => { const m = document.querySelector(".lmenu:not([hidden])"); if (m && !m.parentNode.contains(e.target)) { m.hidden = true; m.previousSibling.setAttribute("aria-expanded", "false"); } });
   function screen(body, footer) {
-    Voice.stop(); hush(); sweep();
+    Voice.stop(); hush();
     const pct = Math.round(100 * Math.max(run.i, run.far || 0) / run.steps.length);
     const canBack = run.i > 0 && !run.over && !run.waiting;
     const now = run.lessonId && lessons().find((x) => x.id === run.lessonId);
@@ -794,6 +786,7 @@
   function step() {
     const s = run.steps[run.i];
     if (!s) return finish();
+    if (s.type === "hello" && Guide.current() === Guide.NONE) return screen([h("h1", {}, s.title), h("p", { class: "muted" }, s.pic.caption), h("div", { class: "peek" })], mainBtn(t().cont, next));
     if (s.type === "hello") return screen([Guide.says(lines().intro(s.title, s.pic.caption), "wave", "stack"), h("div", { class: "peek" })], mainBtn(t().cont, next));
     if (s.type === "tip" && run.culture) return screen([Guide.draw("idle"), studio.noteCard(s.tip)], mainBtn(t().gotIt, next));
     if (s.type === "tip") return screen([mascot(), h("div", { class: "bubble" }, s.tip.split("\n").map((p) => h("p", {}, p)))], mainBtn(t().gotIt, next));
@@ -886,7 +879,7 @@
     };
     const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, hide && !canRead(q.big) && isWord(q.big) ? rom(show(q.big)) : show(q.big), under(q.big)) : null, q.big && q.say && !q.hear && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble " + (q.ai ? L().type : L().meanType) }, q.gap ? q.show : show(q.show)) : null,
       q.gap ? h("div", { class: "bubble gap" }, q.gap.map((w, i) => [i ? " " : "", w === null ? h("span", { class: "blank", "aria-label": "…" }) : show(w)])) : null,
-      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice, q.who), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice, q.who), "btn round", { "aria-label": t().slow })) : null];
+      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice, q.who), "btn ear", { "aria-label": t().listen }), btn(t().slow, () => speak(q.hear, true, false, q.voice, q.who), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
       screen([...head, h("div", { class: "options" + (q.options.some((o) => show(o).length > 26) ? " one" : "") }, q.options.filter((o, i, all) => o === q.answer || (show(o) !== show(q.answer) && all.findIndex((x) => show(x) === show(o)) === i)).map((o, i) => btn(q.melody ? tuneFace(o) : q.beat ? beatFace(o) : [show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o, "data-n": String(i + 1), "aria-label": q.melody ? o.split(" ").map((x) => t().tones[x]).join(", ") : q.beat ? t().beatOf(o.indexOf("1") + 1, o.length) : null })))], foot);
     } else if (q.type === "type") {
@@ -982,7 +975,6 @@
     const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(levelInfo(run.check).name)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert), exams.levels().includes(run.check) ? h("a", { class: "btn", href: "#/exam/" + run.check }, t().ex.after(run.check)) : null) : h("p", { class: "bubble" }, t().notYet)) : null;
     screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, kept ? h("p", { class: "kept" }, kept) : null, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap, again, onPaper(run)],
       step && passed ? h("div", { class: "finishnav" }, after(step), nextLes ? btn(t().nextLesson, () => openLesson(nextLes), "btn link") : null) : nextLes ? h("div", { class: "row2" }, btn(t().toPath, leave, "btn"), mainBtn(t().nextLesson, () => openLesson(nextLes))) : mainBtn(t().cont, leave));
-    if (pct >= 60) confetti();
     chime("done");
   }
 
@@ -990,7 +982,7 @@
   function onPaper(r) {
     const mine = [...new Set((r.items || []).filter((it) => L().alphabet.letterKinds.includes(it.kind) && (it.c || it.a)).map((it) => (it.c || it.a).ch))], all = (window.SHEETS[course] || { all: [] }).all;
     const list = mine.map((ch) => all.find((x) => x[0] === ch)).filter(Boolean);
-    return r.lessonId && trackOf(r.lessonId) && list.length ? h("div", { class: "row center" }, h("a", { class: "btn-main", href: "#/write/from/" + encodeURIComponent(list.join(".")) }, "✏️ " + t().wr.lessonLink), h("a", { class: "btn", href: "#/sheets/trace/" + encodeURIComponent(list.join(".")) }, "🖨️ " + t().sh.lessonLink), h("a", { class: "btn", href: "#/drills/mouth/" + encodeURIComponent(L().ownScript ? mine[0] : mine[0].toLowerCase()) }, "🗣️ " + t().dr.lessonLink)) : null;
+    return r.lessonId && trackOf(r.lessonId) && list.length ? h("div", { class: "row center" }, h("a", { class: "btn-main", href: "#/write/from/" + encodeURIComponent(list.join(".")) }, "✏ " + t().wr.lessonLink), h("a", { class: "btn", href: "#/sheets/trace/" + encodeURIComponent(list.join(".")) }, "🖨 " + t().sh.lessonLink), h("a", { class: "btn", href: "#/drills/mouth/" + encodeURIComponent(L().ownScript ? mine[0] : mine[0].toLowerCase()) }, "🗣 " + t().dr.lessonLink)) : null;
   }
 
   /* One line per item for the end-of-lesson recap. */
@@ -1148,12 +1140,12 @@
     return h("div", { class: "col pad wide" }, h("h1", {}, t().practice),
       h("section", { class: "duebox" + (due ? "" : " none") }, h("div", {}, h("h2", {}, due ? t().stepSub.refresh(due) : t().reviewNone), h("p", {}, due > pace().size ? t().capNote(pace().size) : due ? "" : t().nothing)), due ? mainBtn(t().review, startReview) : null),
       h("h2", {}, t().pr.ears), h("div", { class: "tiles" }, card("🎵", t().gymName, (gymDone() ? "✓ " : "") + t().stepSub.ear, startGym), card("👂", t().hear, t().hearSub, "#/hear"), card("📻", t().tale, t().taleSub, "#/tale"), card("🎧", t().listenMode, t().listenSub, "#/listen")),
-      h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙️", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("⏱️", t().speed, t().speedSub, "#/speed"), AI ? card("✨", t().aiTab, ai.pitch(), "#/ai") : null),
-      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, window.SHEETS[course] ? card("✏️", t().wr.card, t().wr.sub, "#/write") : null, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test"), exams.levels().length ? card("📝", t().ex.name, t().ex.sub, "#/exam") : null),
+      h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("⏱", t().speed, t().speedSub, "#/speed"), AI ? card("✨", t().aiTab, ai.pitch(), "#/ai") : null),
+      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, window.SHEETS[course] ? card("✏", t().wr.card, t().wr.sub, "#/write") : null, card("📖", t().room, t().tapWords, "#/read"), card("🗒", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test"), exams.levels().length ? card("📝", t().ex.name, t().ex.sub, "#/exam") : null),
       h("h2", {}, t().pr.quick), h("div", { class: "row quick" }, [
-        quick("📚", q.words, () => session(words)), quick("✍️", q.type, () => session(words, 3)), voice() ? quick("👂", q.hear, () => session(words, 2)) : null,
-        L().tune ? quick("〰️", q.melody, () => session(words, 6)) : null, L().beats && voice() ? quick("🥁", q.beat, () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "word" && L().beats(it.w) && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣️", q.speech, () => session(words, 4)) : null,
-        quick("🧱", q.build, () => session(sents, 0, 8)), quick("✏️", q.fill, () => session(sents, 5, 10)), L().number ? quick("🔢", q.numbers, () => Quiz.numbers(course, voice())) : null,
+        quick("📚", q.words, () => session(words)), quick("✍", q.type, () => session(words, 3)), voice() ? quick("👂", q.hear, () => session(words, 2)) : null,
+        L().tune ? quick("〰", q.melody, () => session(words, 6)) : null, L().beats && voice() ? quick("🥁", q.beat, () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "word" && L().beats(it.w) && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣", q.speech, () => session(words, 4)) : null,
+        quick("🧱", q.build, () => session(sents, 0, 8)), quick("✏", q.fill, () => session(sents, 5, 10)), L().number ? quick("🔢", q.numbers, () => Quiz.numbers(course, voice())) : null,
         quick("🔗", q.match, matchRound), has("tone") ? quick("📐", q.spelling, () => Quiz.shuffle([...Quiz.items.values()].filter((it) => it.kind === "tone" && Langs.ofItem(it.id) === L())).slice(0, 12).map((it) => Quiz.question(it, voice()))) : null, quick("🏃", q.long, longMix)]),
       h("details", { class: "topics" }, h("summary", {}, t().byTopic), h("p", { class: "muted small" }, t().allTopics),
         h("div", { class: "row quick" }, PATH[course].filter((s) => !s.abc && !s.review).map((s) => quick(s.lessons[0].icon, s.title, () => topicSteps(s))))));
@@ -1168,7 +1160,7 @@
   }
 
   function lettersView() {
-    const tile = (label, sub, say, cls, ch) => h("div", { class: "ltile" }, btn([h("span", { class: "g " + (cls || "") }, label), h("small", {}, sub)], () => speak(say), "plain"), ch ? h("a", { href: "#/write/" + encodeURIComponent(ch), title: t().trace, "aria-label": t().trace }, "✏️") : null);
+    const tile = (label, sub, say, cls, ch) => h("div", { class: "ltile" }, btn([h("span", { class: "g " + (cls || "") }, label), h("small", {}, sub)], () => speak(say), "plain"), ch ? h("a", { href: "#/write/" + encodeURIComponent(ch), title: t().trace, "aria-label": t().trace }, "✏") : null);
     return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), h("h1", {}, L().alphabet.all), L().alphabet.chart(tile, h));
   }
   /* Sign in, register, or recover an account; or who is signed in. */
@@ -1196,9 +1188,8 @@
   function accountView() {
     const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
       h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
-      h("h2", {}, lines().yours), guidePicker(L().page, route),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", { open: !!cert(L.id) }, levelHead(L.id), certLink(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, LabAI.on ? [toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote)] : null, h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, ONLY ? null : h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", { open: !!cert(L.id) }, levelHead(L.id), certLink(L.id)))), h("h2", {}, t().settings), h("details", { class: "company" }, h("summary", {}, `${lines().yours}: ${Guide.current().name.en}`), guidePicker(L().page, route)), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, LabAI.on ? [toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote)] : null, h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, ONLY ? null : h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
       h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     root.append(signInBox());
     const fail = () => tell(t().errors.other);
@@ -1270,7 +1261,7 @@
   function route() {
     if (run && !run.over) { save(); if (run.lessonId) tally("left"); } /* left with the browser's Back button */
     hush();
-    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sheets.leave(); drills.leave(); writing.leave(); sweep();
+    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sheets.leave(); drills.leave(); writing.leave();
     run = null;
     const [, name = "", raw, more] = location.hash.split("/"), arg = decode(raw);
     if (course) weeklyFreeze();

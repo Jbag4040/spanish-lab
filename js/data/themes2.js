@@ -24,14 +24,14 @@ bajo;short / low;📉;adj
 bonito;pretty;🌸;adj
 feo;ugly;👹;adj
 largo;long;📏;adj
-rápido;fast;🏎️;adj
+rápido;fast;🏎;adj
 fácil;easy;🧩;adj
 difícil;difficult;🧗;adj
 simpático;nice / friendly;😄;adj
 inteligente;smart;🧠;adj
 fuerte;strong / loud;💪;adj
 el pelo;hair;💇
-el ojo;eye;👁️
+el ojo;eye;👁
 igual que;just like;👯
 creer;think / believe;💭;v creo crees cree creemos creen
 ver;see / watch;👀;v veo ves ve vemos ven + verlo
@@ -78,7 +78,7 @@ el estómago;stomach;🤢
 la mano;hand;✋
 el pie;foot;🦶
 la espalda;back (of the body);🔙
-la garganta;throat;🗣️
+la garganta;throat;🗣
 el diente;tooth;🦷
 me duele;it hurts (me);🤕;+ me duelen, te duele, le duele
 enfermo;sick;🤒;adj
@@ -88,12 +88,12 @@ triste;sad;😢;adj
 preocupado;worried;😟;adj
 nervioso;nervous;😬;adj
 la medicina;medicine;💊
-la farmacia;pharmacy;⚕️
+la farmacia;pharmacy;⚕
 el hospital;hospital;🏥;+ hospitales
-la fiebre;fever;🌡️
+la fiebre;fever;🌡
 el resfriado;cold (the illness);🤧
 sentirse;feel;💓;v:ie
-descansar;rest;🛋️;v
+descansar;rest;🛋;v
 la pastilla;pill;💊
 el cuerpo;body;🧍
 == lines
@@ -150,12 +150,12 @@ los lentes;glasses;👓
 la bolsa;bag;👜
 la talla;size (of clothes);📐
 llevar;wear / carry;🎒;v
-mirar;look at;👁️;v + mirando
+mirar;look at;👁;v + mirando
 buscar;look for;🔎;v
 me queda;it fits me;🪞;+ me quedan, te queda, le queda
 la tienda;store;🏪
-el precio;price;🏷️
-la oferta;sale / special offer;🏷️
+el precio;price;🏷
+la oferta;sale / special offer;🏷
 abierto;open (not closed);🟢;adj
 cerrado;closed;🔴;adj
 ponerse;put on;🧤;v pongo pones pone ponemos ponen
@@ -191,14 +191,14 @@ f;Claro. Y yo quiero estos lentes.;Of course. And I want these glasses.
 What does the man want?|A jacket|A hat|Shoes
 What does the woman think of the first hat?|It's too big|It's too expensive|It's perfect`);
 
-  theme("town", "Around town", "🏙️", `
+  theme("town", "Around town", "🏙", `
 == can
 I can name places in town and say where they are.
 == note
 Most towns are built around a plaza, with a church on one side and the town hall on another. In the evening it fills with families, food carts and children playing.
 De plus el becomes del: al lado del banco, enfrente del parque.
 == words
-el centro;downtown / center;🏙️
+el centro;downtown / center;🏙
 la plaza;town square;⛲
 la iglesia;church;⛪
 el banco;bank;🏦
@@ -206,7 +206,7 @@ el mercado;market;🧺
 el supermercado;supermarket;🛒
 el restaurante;restaurant;🍴
 el parque;park;🌳
-el museo;museum;🏛️
+el museo;museum;🏛
 el cine;movie theater;🎬
 la biblioteca;library;📚
 la panadería;bakery;🥖
@@ -255,7 +255,7 @@ f;Sí, está al lado del parque.;Yes, it's next to the park.
 Why can't the man use the bank?|It's Sunday|It's too far|He has no card
 What will they do after the museum?|Eat at the market|Go to the movies|Go home`);
 
-  theme("restaurant", "At the restaurant", "🍽️", `
+  theme("restaurant", "At the restaurant", "🍽", `
 == can
 I can order a meal, ask about a dish, and pay the check.
 == note
@@ -265,7 +265,7 @@ The check doesn't come until you ask: "la cuenta, por favor". Bringing it early 
 el menú;menu;📜;+ menús
 el mesero;waiter;🤵;+ mesera, meseras
 la cuenta;check / bill;🧾
-el plato;plate / dish;🍽️
+el plato;plate / dish;🍽
 el vaso;glass;🥃
 la sopa;soup;🍜
 la ensalada;salad;🥗
@@ -282,7 +282,7 @@ la cuchara;spoon;🥄
 el desayuno;breakfast;🥞
 el almuerzo;lunch;🥪
 la cena;dinner;🌙
-picante;spicy;🌶️;adj
+picante;spicy;🌶;adj
 pedir;ask for / order;🙋;v:i
 quisiera;I'd like;🙏
 me trae;will you bring me;🫴
@@ -319,26 +319,26 @@ m;Diez por ciento está bien.;Ten percent is fine.
 What does the woman drink?|White wine|Beer|Water
 What does the man want at the end?|Coffee|Ice cream|More bread`);
 
-  theme("weather", "Weather and seasons", "🌦️", `
+  theme("weather", "Weather and seasons", "🌦", `
 == can
 I can talk about the weather, the seasons and important dates.
 == note
 Weather is made, not had: hace sol, hace calor, hace frío. For yourself, use tener: tengo frío.
 South of the equator the seasons are the other way around: in Buenos Aires, Christmas is a summer holiday.
 == words
-el tiempo;weather / time;🌤️
+el tiempo;weather / time;🌤
 hace calor;it's hot;🥵
 hace frío;it's cold;🥶
-hace sol;it's sunny;☀️
+hace sol;it's sunny;☀
 el sol;sun;🌞
-la lluvia;rain;🌧️
+la lluvia;rain;🌧
 llueve;it's raining / it rains;☔
 el viento;wind;💨
-la nieve;snow;❄️
+la nieve;snow;❄
 el cielo;sky;🌌
-la nube;cloud;☁️
+la nube;cloud;☁
 el paraguas;umbrella;🌂
-el verano;summer;🏖️
+el verano;summer;🏖
 el invierno;winter;⛄
 la primavera;spring;🌷
 el otoño;fall / autumn;🍂
@@ -346,8 +346,8 @@ el mes;month;📅
 enero;January;
 julio;July;
 diciembre;December;
-la playa;beach;🏝️
-la montaña;mountain;⛰️
+la playa;beach;🏝
+la montaña;mountain;⛰
 el mar;sea;🌊;+ mares
 el frío;the cold;🧊
 el calor;heat;🔥
@@ -397,16 +397,16 @@ cantar;sing;🎤;v
 bailar;dance;💃;v
 jugar;play (a game);🎮;v:ue
 el fútbol;soccer;⚽
-el partido;game / match;🏟️
+el partido;game / match;🏟
 el equipo;team;👕
 ganar;win;🏆;v
 nadar;swim;🏊;v
 correr;run;🏃;v
-la película;movie;🎞️
+la película;movie;🎞
 el libro;book;📕
 escuchar;listen to;🎧;v
 cocinar;cook;👩‍🍳;v
-viajar;travel;✈️;v
+viajar;travel;✈;v
 favorito;favorite;⭐;adj
 divertido;fun;🤪;adj
 aburrido;boring / bored;🥱;adj
@@ -451,7 +451,7 @@ I can buy food at a market, ask for an amount, and say how I want it.
 Sellers often call you amigo, amiga, güera, mi amor or joven. It's friendly, not personal.
 You can ask to taste first: "¿Puedo probar?". For a round price or a little extra, people ask "¿Me hace un descuento?" with a smile.
 == words
-el kilo;kilo (about 2 pounds);⚖️
+el kilo;kilo (about 2 pounds);⚖
 medio;half;🌗;adj
 la cebolla;onion;🧅
 el ajo;garlic;🧄
@@ -460,7 +460,7 @@ el plátano;banana;🍌
 el aguacate;avocado;🥑
 el maíz;corn;🌽
 la tortilla;tortilla;🫓
-el chile;chili pepper;🌶️
+el chile;chili pepper;🌶
 el aceite;oil;🫒
 la olla;pot;🍲
 fresco;fresh;🌿;adj
@@ -468,7 +468,7 @@ maduro;ripe;🥭;adj
 dulce;sweet;🍯;adj
 la lista;list;📝
 vender;sell;🏬;v
-cortar;cut;✂️;v
+cortar;cut;✂;v
 probar;try / taste;👅;v:ue
 algo más;anything else;➕
 bastante;enough / quite;👌
@@ -521,23 +521,23 @@ la fiesta;party;🎉
 el cumpleaños;birthday;🎂
 el regalo;gift;🎁
 llamar;call;📞;v + llámame
-el mensaje;message;✉️
+el mensaje;message;✉
 el celular;cell phone;📱;+ celulares
 la computadora;computer;💻
 conmigo;with me;🫂
 contigo;with you;🫵
 esta noche;tonight;🌃
-próximo;next;⏭️;adj
+próximo;next;⏭;adj
 listo;ready;🏁;adj
 ocupado;busy;🚧;adj
-libre;free (not busy);🕊️;adj
-empezar;start;▶️;v:ie
+libre;free (not busy);🕊;adj
+empezar;start;▶;v:ie
 terminar;finish;🏁;v
 pensar;think;💭;v:ie
 me encanta;I love (a thing);😍;+ me encantan
 la idea;idea;💡
 el concierto;concert;🎤
-quedarse;stay;🏕️;v
+quedarse;stay;🏕;v
 perfecto;perfect;💯;adj
 == lines
 Voy a llamar a mi mamá.;I'm going to call my mom.

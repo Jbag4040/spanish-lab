@@ -35,7 +35,7 @@ Friends often greet with one light kiss on the cheek, or a hug. With someone new
 == words
 hola;hello;👋
 buenos días;good morning;🌅
-buenas tardes;good afternoon;🌤️
+buenas tardes;good afternoon;🌤
 buenas noches;good evening / good night;🌙
 adiós;goodbye;🚪
 hasta luego;see you later;👋
@@ -55,7 +55,7 @@ y tú;and you;👉
 mucho gusto;nice to meet you;🤝
 el señor;Mr. / gentleman;👨‍🦳
 la señora;Mrs. / lady;👵
-el nombre;name;🏷️
+el nombre;name;🏷
 == lines
 Hola, buenos días.;Hello, good morning.
 Me llamo Ana.;My name is Ana.
@@ -159,15 +159,15 @@ I can count, ask what something costs, and pay.
 Prices are asked with "¿Cuánto cuesta?" for one thing and "¿Cuánto cuestan?" for several. In a market, "¿A cuánto está?" is just as common.
 Money has a different name in each country: pesos in Mexico, Colombia, Chile and Argentina, soles in Peru, quetzales in Guatemala, euros in Spain.
 == words
-uno;one;1️⃣
-dos;two;2️⃣
-tres;three;3️⃣
-cuatro;four;4️⃣
-cinco;five;5️⃣
-seis;six;6️⃣
-siete;seven;7️⃣
-ocho;eight;8️⃣
-nueve;nine;9️⃣
+uno;one;1⃣
+dos;two;2⃣
+tres;three;3⃣
+cuatro;four;4⃣
+cinco;five;5⃣
+seis;six;6⃣
+siete;seven;7⃣
+ocho;eight;8⃣
+nueve;nine;9⃣
 diez;ten;🔟
 veinte;twenty;
 treinta;thirty;
@@ -179,11 +179,11 @@ el peso;peso (money);💵
 el dinero;money;💰
 la tarjeta;card;💳
 el efectivo;cash;💵
-cuesta;it costs;🏷️;+ cuestan
+cuesta;it costs;🏷;+ cuestan
 caro;expensive;💎;adj
 barato;cheap;🪙;adj
 pagar;pay;💳;v
-comprar;buy;🛍️;v
+comprar;buy;🛍;v
 == lines
 ¿Cuánto cuesta esto?;How much is this?
 Cuesta veinte pesos.;It's twenty pesos.
@@ -241,13 +241,13 @@ la manzana;apple;🍏
 la naranja;orange;🍊
 el tomate;tomato;🍅
 la papa;potato;🥔
-comer;eat;🍽️;v
+comer;eat;🍽;v
 beber;drink;🥤;v
 me gusta;I like;😋;+ me gustan
 te gusta;you like;🙂;+ te gustan
 la comida;food / meal;🍲
 rico;delicious;😋;adj
-el hambre;hunger;🍽️
+el hambre;hunger;🍽
 la sed;thirst;🥵
 == lines
 Me gusta el café.;I like coffee.
@@ -292,8 +292,8 @@ la casa;house / home;🏠
 el apartamento;apartment;🏢
 la cocina;kitchen;🍳
 el baño;bathroom;🛁
-el cuarto;room / bedroom;🛏️
-la sala;living room;🛋️
+el cuarto;room / bedroom;🛏
+la sala;living room;🛋
 la puerta;door;🚪
 la ventana;window;🪟
 la mesa;table;🪑
@@ -303,16 +303,16 @@ la llave;key;🔑
 la lámpara;lamp;💡
 el jardín;garden / yard;🌷;+ jardines
 el piso;floor;🧱
-el teléfono;phone;☎️
-la foto;photo;🖼️;+ fotos
+el teléfono;phone;☎
+la foto;photo;🖼;+ fotos
 grande;big;🐘;adj
 pequeño;small;🐜;adj
 nuevo;new;✨;adj
-viejo;old;🏚️;adj
+viejo;old;🏚;adj
 vivir;live;🏡;v
 abrir;open;📂;v
 cerrar;close;🔒;v:ie
-entre;between;↔️;fn
+entre;between;↔;fn
 == lines
 Vivo en una casa pequeña.;I live in a small house.
 La cocina es muy grande.;The kitchen is very big.
@@ -357,23 +357,23 @@ el autobús;bus;🚌
 el taxi;taxi;🚕
 el tren;train;🚆
 el carro;car;🚗
-el avión;plane;✈️
+el avión;plane;✈
 la bicicleta;bicycle;🚲
-la calle;street;🛣️
-la cuadra;block;🏘️
+la calle;street;🛣
+la cuadra;block;🏘
 la estación;station;🚉
 el aeropuerto;airport;🛫
 la parada;bus stop;🚏
 el boleto;ticket;🎫
-el mapa;map;🗺️
-a la derecha;on the right / to the right;➡️
-a la izquierda;on the left / to the left;⬅️
-derecho;straight ahead;⬆️
+el mapa;map;🗺
+a la derecha;on the right / to the right;➡
+a la izquierda;on the left / to the left;⬅
+derecho;straight ahead;⬆
 cerca;near / close;📍
 lejos;far;🔭
 llegar;arrive / get to;🏁;v
 salir;leave / go out;🚪;v salgo sales sale salimos salen
-tomar;take / drink;🖐️;v
+tomar;take / drink;🖐;v
 caminar;walk;🚶;v
 la maleta;suitcase;🧳
 el hotel;hotel;🏨;+ hoteles
@@ -418,19 +418,19 @@ Time is counted with ser: es la una, but son las dos, son las tres. "De la maña
 Mañana is both "tomorrow" and "morning". "Mañana por la mañana" is tomorrow morning.
 == words
 la hora;hour / time;🕐
-el minuto;minute;⏱️
-el día;day;☀️;+ días
+el minuto;minute;⏱
+el día;day;☀;+ días
 la mañana~morning;morning;🌅;+ la mañana, las mañanas, esta mañana, cada mañana
 la tarde~afternoon;afternoon;🌇;+ la tarde, las tardes
 la noche;night;🌃
 hoy;today;📆
-mañana;tomorrow;⏭️
-la semana;week;🗓️
+mañana;tomorrow;⏭
+la semana;week;🗓
 el lunes;Monday;
 el viernes;Friday;
 el sábado;Saturday;
 el domingo;Sunday;
-siempre;always;♾️
+siempre;always;♾
 nunca;never;🚫
 temprano;early;🐓
 tarde;late;🦉
@@ -473,14 +473,14 @@ f;Tranquilo. Hoy es domingo.;Relax. Today is Sunday.
 Why does the man get up early?|He works far away|He studies|He has a baby
 What day is it really?|Sunday|Monday|Friday`);
 
-  theme("small", "Keeping a conversation going", "🗨️", `
+  theme("small", "Keeping a conversation going", "🗨", `
 == can
 I can say I don't understand, ask for help, and keep a short conversation going.
 == note
 "¿Mande?" in Mexico and "¿cómo?" nearly everywhere are the polite ways to say "what was that?". A plain "¿qué?" can sound sharp.
 "Claro" is worth using a lot: it means "of course" and keeps a conversation warm.
 == words
-hablar;speak / talk;🗣️;v
+hablar;speak / talk;🗣;v
 entender;understand;💡;v:ie
 no sé;I don't know;🤷
 saber;know (a fact);🧠;v sé sabes sabe sabemos saben
@@ -492,13 +492,13 @@ despacio;slowly;🐢
 otra vez;again;🔁
 claro;of course;👌
 tal vez;maybe;🤔
-la verdad;truth;⚖️
+la verdad;truth;⚖
 la pregunta;question;❓
 ayudar;help;🆘;v + ayudarme, me ayuda, me ayudas
 la ayuda;help (a noun);🛟
 con permiso;excuse me (to get by);🚶
 no importa;it doesn't matter;🙆
-el problema;problem;⚠️
+el problema;problem;⚠
 igual;the same / same here;🟰
 está bien;all right / OK;👍
 qué significa;what does it mean;📖
@@ -545,8 +545,8 @@ Age is something you have, not something you are: tengo veinte años.
 Jobs need no "a": soy maestra, soy doctor. Many change with the person: maestro and maestra, enfermero and enfermera.
 == words
 el país;country;🌎
-la ciudad;city;🏙️
-el pueblo;town / village;🏘️
+la ciudad;city;🏙
+el pueblo;town / village;🏘
 el año;year;🎂
 la edad;age;🎈
 Estados Unidos;the United States;🇺🇸
@@ -565,7 +565,7 @@ soltero;single;🙋;adj
 el apellido;last name;📛
 el correo;email / mail;📧
 la dirección;address;📮
-escribir;write;✍️;v
+escribir;write;✍;v
 leer;read;📚;v leo lees lee leemos leen
 aprender;learn;🧠;v
 nacer;be born;🐣;v + nací, nació

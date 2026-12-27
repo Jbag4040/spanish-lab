@@ -1,7 +1,7 @@
 /* Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-/* Scenes from the Spanish-speaking world, drawn in code: 24 pictures, each in four lights, shuffled afresh at every visit.
+/* Scenes from the Spanish-speaking world, drawn in code: 24 pictures, each in four lights of the evening, shuffled afresh at every visit.
  *
- * The look is a screen-printed poster: flat planes of strong color, one hard sun, shadows as solid shapes, no outlines, no people.
+ * The look is a screen print in two inks, tile blue and marigold: flat planes, one low sun, shadows as solid shapes, no outlines, no people.
  * The drawing area is 1200 x 900 with x from -300 to 900. A lesson's sheet covers the middle, so the interest sits at the left and
  * right and between y 300 and 700. Every scene is a function that returns SVG; `lamp` draws what gives off light, after the dusk
  * has been laid over the rest. */
@@ -10,11 +10,13 @@
   const r1 = (n) => Math.round(n * 10) / 10;
   /* ── light: the sky from top to bottom, the sun, the far hills, and what is laid over everything ── */
   const LIGHT = [
-    { sky: ["#8fd0ee", "#cdeaf3", "#fdf0d2"], sun: "#fff6d6", at: [660, 170, 58], far: "#a9cfe0", veil: "#ffe9b0", o: 0.06 },
-    { sky: ["#2f8fd8", "#74bdea", "#c9e8f5"], sun: "#ffffff", at: [90, 130, 50], far: "#8dbfe0", veil: "#ffffff", o: 0 },
-    { sky: ["#f2784b", "#ffae5c", "#ffe0a0"], sun: "#fff3c4", at: [560, 330, 78], far: "#d98a78", veil: "#ff8a3c", o: 0.14 },
-    { sky: ["#1c2463", "#4a3a8c", "#c05a8f"], sun: "#ffffff", at: [40, 160, 40], far: "#5a4a94", veil: "#1b1f66", o: 0.36, night: true },
+    { sky: ["#14264a", "#2f5078", "#c9954f"], sun: "#f1cd8c", at: [660, 210, 58], far: "#2b4a72", veil: "#0f1c36", o: 0.1 },
+    { sky: ["#0f1e3c", "#1f3b66", "#4a739d"], sun: "#dbe6f0", at: [90, 130, 46], far: "#28456d", veil: "#0f1c36", o: 0.16 },
+    { sky: ["#20304f", "#7d5a3f", "#d79a48"], sun: "#f6dca4", at: [560, 330, 78], far: "#4b4a5c", veil: "#1a1a30", o: 0.12 },
+    { sky: ["#0a1326", "#122544", "#274873"], sun: "#e6edf4", at: [40, 160, 40], far: "#1c3355", veil: "#0a1326", o: 0.3, night: true },
   ];
+  /* For the pictures a learner has to describe: daylight and the real colors. */
+  const DAY = { sky: ["#2f8fd8", "#74bdea", "#c9e8f5"], sun: "#ffffff", at: [90, 130, 50], far: "#8dbfe0", veil: "#ffffff", o: 0 };
   let T = LIGHT[1], lamps = [], seed = 1;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -35,7 +37,7 @@
   const ground = (y, c, d) => P(d || `M-300 ${y}H900V900H-300z`, c);
   const ridge = (y, h, c, n = 7, s = 5) => { seed = s; let d = `M-300 ${y}`; for (let i = 0; i <= n; i++) d += `L${r1(-300 + 1200 * i / n)} ${r1(y - (i % 2 ? h : h * 0.35) * (0.7 + rnd() * 0.5))}`; return P(d + `L900 ${y}V900H-300z`, c); };
   const hills = (y, h, c, s = 3) => { seed = s; let d = `M-300 ${y}`; for (let x = -300; x < 900; x += 240) { const k = h * (0.6 + rnd() * 0.7); d += `Q${x + 120} ${r1(y - k * 2)} ${x + 240} ${y}`; } return P(d + "V900H-300z", c); };
-  const cloud = (x, y, s, c = "#fff") => mv("drift", at(x, y, s, P("M-70 0a22 22 0 0 1 20-34a34 34 0 0 1 62-10a26 26 0 0 1 44 18a20 20 0 0 1 12 26z", c, 'opacity=".9"')), x % 40);
+  const cloud = (x, y, s, c = "#fff") => mv("drift", at(x, y, s, `<g opacity=".5">${R(-92, -20, 150, 7, c, 3.5) + R(-40, -7, 150, 6, c, 3) + R(-70, 6, 84, 5, c, 2.5)}</g>`), x % 40);
   const peak = (x, y, w, h, c, snow = "#fff") => P(`M${x - w} ${y}L${x} ${y - h}L${x + w} ${y}z`, c) + P(`M${x} ${y - h}L${x + w} ${y}H${x + w * 0.2}z`, DK, 'opacity=".16"') + P(`M${x} ${y - h}L${x - w * 0.32} ${y - h * 0.68}l${w * 0.12} ${-h * 0.03}l${w * 0.1} ${h * 0.09}l${w * 0.12} ${-h * 0.1}l${w * 0.12} ${h * 0.11}l${w * 0.16} ${-h * 0.07}z`, snow);
   const arch = (x, y, w, h, c) => P(`M${x} ${y}v${-h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${h - w / 2}z`, c);
   const pane = (x, y, w, h, c = "#23306b", trim = "#fff") => R(x - 5, y - 5, w + 10, h + 10, trim) + R(x, y, w, h, c) + glowBox(x, y, w, h) + L(`M${x + w / 2} ${y}v${h}`, trim, 3);
@@ -105,12 +107,26 @@
     "@keyframes turn{to{transform:rotate(360deg)}}@keyframes sway{50%{transform:rotate(2deg)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes rock{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}@keyframes drift{50%{transform:translateX(60px)}}@keyframes swim{50%{transform:translateX(-24px)}}@keyframes pulse{50%{opacity:.45}}" +
     "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>";
   const stars = () => { seed = 77; return many(46, () => C(-300 + rnd() * 1200, rnd() * 330, 1 + rnd() * 1.8, "#fff", `opacity="${r1(0.4 + rnd() * 0.6)}"`)); };
+  /* Two inks. Every color of a drawing is printed in tile blue or in marigold, whichever it is nearer to, and as dark as an evening:
+   * so 24 places in dozens of colors become one set of prints. `keep`: how much of the first color stays visible. */
+  const INKS = { cool: ["#081120", "#142b4e", "#2b5583", "#6d97bd", "#c9d8e4"], warm: ["#170f12", "#5a3424", "#a86a2c", "#dba550", "#f3dcae"] };
+  const rgb = (x) => (x.length === 4 ? [1, 2, 3].map((i) => parseInt(x[i] + x[i], 16)) : [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)));
+  const ramp = (list, v) => { const at = Math.min(0.999, Math.max(0, v)) * 4, i = Math.floor(at), a = rgb(list[i]), b = rgb(list[i + 1]); return a.map((x, k) => x + (b[k] - x) * (at - i)); };
+  const inked = new Map();
+  function ink(hex) {
+    if (inked.has(hex)) return inked.get(hex);
+    const [r, g_, b] = rgb(hex), light = (0.3 * r + 0.59 * g_ + 0.11 * b) / 255, warm = r > b + 26 && r >= g_ * 0.98, keep = 0.14;
+    const to = ramp(warm ? INKS.warm : INKS.cool, light * 0.84), out = "#" + to.map((x, i) => Math.round(x * (1 - keep) + [r, g_, b][i] * keep * 0.8).toString(16).padStart(2, "0")).join("");
+    inked.set(hex, out); return out;
+  }
+  const print = (svg) => svg.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi, ink);
+
   /** Scene `scene` in light `time`, as SVG text; `still`: without movement. */
-  function art(scene, time, still) {
-    T = LIGHT[time]; lamps = []; seed = 1;
-    const body = S[scene][1](), [x, y, r] = T.at;
+  function art(scene, time, still, plain) {
+    T = plain ? DAY : LIGHT[time]; lamps = []; seed = 1;
+    const drawn = S[scene][1](), body = plain ? drawn : print(drawn), [x, y, r] = T.at;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 1200 900" preserveAspectRatio="xMidYMax slice">${still ? "" : CSS}<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">${T.sky.map((c, i) => `<stop offset="${[0, 0.38, 0.7][i]}" stop-color="${c}"/>`).join("")}</linearGradient></defs>` +
-      `<rect x="-300" width="1200" height="900" fill="url(#s)"/>${T.night ? stars() : ""}${T.night ? "" : C(x, y, r * 1.7, T.sun, 'opacity=".25"')}${C(x, y, r, T.sun)}${body}${T.o ? `<rect x="-300" width="1200" height="900" fill="${T.veil}" opacity="${T.o}"/>` : ""}${lamps.join("")}</svg>`;
+      `<rect x="-300" width="1200" height="900" fill="url(#s)"/>${T.night ? stars() : ""}${T.night ? "" : C(x, y, r * 1.7, T.sun, 'opacity=".25"')}${C(x, y, r, T.sun)}${body}${T.o ? `<rect x="-300" width="1200" height="900" fill="${T.veil}" opacity="${T.o}"/>` : ""}${plain ? lamps.join("") : print(lamps.join(""))}</svg>`;
   }
 
   /* Which picture and light goes where: shuffled once for each visit, so that a banner and its lesson match, and nothing comes
@@ -126,7 +142,7 @@
     if (!cache.has(key)) cache.set(key, "data:image/svg+xml," + encodeURIComponent(art(scene, time, still)));
     return { url: cache.get(key), caption: S[scene][0] };
   }
-  /** One picture by its name, still and at noon. */
-  function named(name) { const scene = S.findIndex((s) => s[0] === name); return scene < 0 ? null : { url: "data:image/svg+xml," + encodeURIComponent(art(scene, 1, true)), caption: name }; }
+  /** One picture by its name, still, by day and in its own colors: the exam asks what is in it. */
+  function named(name) { const scene = S.findIndex((s) => s[0] === name); return scene < 0 ? null : { url: "data:image/svg+xml," + encodeURIComponent(art(scene, 1, true, true)), caption: name }; }
   g.Scenes = { art, get, named, slot, list: S.map(([en]) => ({ en })), size: N, lights: LIGHT.length };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -88,9 +88,9 @@ I can compare things in detail and say what they're made of and what's wrong wit
 "Tan… como" is "as … as": es tan alto como tú. With nouns it's tanto: tanto ruido como ayer.
 De + material needs no article: una mesa de madera, un vaso de plástico.
 == words
-ancho;wide;↔️;adj
+ancho;wide;↔;adj
 estrecho;narrow;🚇;adj
-pesado;heavy;🏋️;adj
+pesado;heavy;🏋;adj
 ligero;light (not heavy);🪶;adj
 duro;hard (to the touch);🪨;adj
 suave;soft;🧸;+ suaves
@@ -99,11 +99,11 @@ vacío;empty;🫙;adj
 oscuro;dark;🌑;adj
 redondo;round;⚪;adj
 cuadrado;square;🟦;adj
-cómodo;comfortable;🛋️;adj
+cómodo;comfortable;🛋;adj
 incómodo;uncomfortable;😣;adj
 ruidoso;noisy;📢;adj
-moderno;modern;🏙️;adj
-antiguo;old / antique;🏛️;adj
+moderno;modern;🏙;adj
+antiguo;old / antique;🏛;adj
 diferente;different;🔀;+ diferentes
 posible;possible;✅;+ posibles
 imposible;impossible;❌;+ imposibles
@@ -172,7 +172,7 @@ emocionado;excited;🤩;adj
 orgulloso;proud;🏅;adj
 la alegría;joy;🎉
 la tristeza;sadness;😢
-el amor;love;❤️;+ amores
+el amor;love;❤;+ amores
 la suerte;luck;🍀
 la vergüenza;embarrassment / shame;😳
 el sentimiento;feeling;💗
@@ -249,11 +249,11 @@ de acuerdo;okay / agreed;👍
 el permiso;permission;🛂
 necesario;necessary;❗;adj
 prestar;lend;🤲;v
-devolver;give back;↩️;v:ue
+devolver;give back;↩;v:ue
 el consejo;advice;💬
 recomendar;recommend;⭐;v:ie
 la oportunidad;chance / opportunity;🎯
-la manera;way (of doing something);🛤️
+la manera;way (of doing something);🛤
 explicar;explain;🧑‍🏫;v
 la emergencia;emergency;🚨
 el accidente;accident;💥
@@ -270,7 +270,7 @@ el dentista;dentist;🦷;+ la dentista
 la sangre;blood;🩸
 el formulario;form (to fill in);📝
 el documento;document / ID;📄
-firmar;sign;✍️;v
+firmar;sign;✍;v
 == lines
 ¿Me puedes hacer un favor?;Can you do me a favor?
 Estoy de acuerdo contigo.;I agree with you.
@@ -330,7 +330,7 @@ People answer the phone in different ways: bueno in Mexico, aló in much of Sout
 ¿Qué tal? wants no real answer. "Bien, ¿y tú?" is enough, even on a bad day.
 == words
 qué tal;how's it going / how was…;👋
-aló;hello (on the phone);☎️
+aló;hello (on the phone);☎
 de parte de quién;who's calling;🤨
 el recado;message (left for someone);📝
 contestar;answer;📞;v
@@ -410,22 +410,22 @@ Falta and sobra work like gusta: faltan dos sillas, two chairs are missing; sobr
 Ya no means "not anymore": ya no fumo.
 == words
 crecer;grow;🌱;v crezco creces crece crecemos crecen
-volar;fly;🕊️;v:ue
+volar;fly;🕊;v:ue
 contar;count / tell;🔢;v:ue
-respirar;breathe;🌬️;v
+respirar;breathe;🌬;v
 quitar;take off / take away;🧥;v
-guardar;put away / keep;🗄️;v
+guardar;put away / keep;🗄;v
 colgar;hang (up);🪝;v:ue
 faltar;be missing;🧩;v
 sobrar;be left over;🍱;v
 mostrar;show;👉;v:ue
-separar;separate;✂️;v
-señalar;point at;☝️;v
+separar;separate;✂;v
+señalar;point at;☝;v
 sembrar;plant (seeds);🌾;v:ie
 ocurrir;happen;❗;v
 apagar;turn off;📴;v
 encender;turn on;🔛;v:ie
-la tormenta;storm;⛈️
+la tormenta;storm;⛈
 la estrella;star;⭐
 la luna;moon;🌙
 el pedazo;piece;🍰
@@ -494,7 +494,7 @@ Many shops are named after what they sell: zapatería, librería, carnicería. A
 Se lo cambio, "I'll exchange it for you": le turns into se before lo.
 == words
 la lana;wool;🧶
-el algodón;cotton;☁️
+el algodón;cotton;☁
 el cuero;leather;👜
 el oro;gold;🥇
 la plata;silver;🥈
@@ -578,9 +578,9 @@ la aduana;customs;🛃
 ida y vuelta;round trip;🔁
 la llegada;arrival;🛬
 el retraso;delay;⏰
-la recepción;front desk;🛎️
+la recepción;front desk;🛎
 doble;double;👥;+ dobles
-sencillo;simple / single;1️⃣;adj
+sencillo;simple / single;1⃣;adj
 la reservación;reservation;📖;+ reservaciones
 el turista;tourist;📸;+ la turista, turistas
 el guía;guide;🧭;+ la guía, guías
@@ -589,10 +589,10 @@ la cámara;camera;📷
 acampar;camp;⛺;v
 la vista;view;🌄
 perderse;get lost;🧭;v pierdo pierdes pierde perdemos pierden + me pierdo, se pierde, nos perdimos, me perdí, se perdió, nos perdemos
-el desierto;desert;🏜️
+el desierto;desert;🏜
 el volcán;volcano;🌋;+ volcanes
-el grado;degree (temperature);🌡️
-la temperatura;temperature;🌡️
+el grado;degree (temperature);🌡
+la temperatura;temperature;🌡
 el insecto;insect;🐜
 el billete;ticket (in Spain) / bill;🎫
 el coche;car (in Spain and Mexico);🚗
@@ -658,13 +658,13 @@ Cuando era niño, "when I was a child", always starts with era.
 al principio;at first;🎬
 al final;in the end;🏁
 una vez;once (one day);📖
-morir;die;🕯️;+ muere, mueren, murió, murieron, muerto, muerta, moría
+morir;die;🕯;+ muere, mueren, murió, murieron, muerto, muerta, moría
 casarse;get married;💒;v
 conocerse;meet (each other);🤝;+ se conocieron, nos conocimos, me conocí
 quemar;burn;🔥;v
 celebrar;celebrate;🥳;v
 sonar;ring / sound;🔔;v:ue
-el escritor;writer;✍️;+ escritora, escritores
+el escritor;writer;✍;+ escritora, escritores
 el actor;actor;🎭;+ actores
 la actriz;actress;👩‍🎤;+ actrices
 la novela;novel;📕
@@ -674,7 +674,7 @@ el curso;course;🎓
 el título;title / degree;🎓
 aprobar;pass (a test);✅;v:ue
 la nota;grade / note;💯
-el gimnasio;gym;🏋️
+el gimnasio;gym;🏋
 el básquetbol;basketball;🏀
 la invitación;invitation;💌;+ invitaciones
 el niño~child;child (when I was a child);🧒;+ de niño, de niña

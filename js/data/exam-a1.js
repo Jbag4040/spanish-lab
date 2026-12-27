@@ -151,13 +151,13 @@
 - 😴
 
 = l match ;; Escuche cinco mensajes. ¿Qué imagen corresponde a cada uno? Hay tres que no necesita. ;; Listen to five messages. Which picture goes with each one? There are three you don't need.
-: ✈️
+: ✈
 : 🎂
 : 🏊
 : 💊
 : 🍕
 : 🔑
-: 🌧️
+: 🌧
 : 👗
 > m: Hola, mamá. Estoy en la puerta de la casa y no puedo abrir. ¿A qué hora vuelves? ;; Hi, Mom. I'm at the front door and I can't open it. What time are you back?
 ? Mensaje 1 ;; Message 1

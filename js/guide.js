@@ -1,5 +1,5 @@
 /* Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-/* The guide who goes through the program with the learner. Five to choose from, all drawn here and animated with CSS: Lola the llama,
+/* An animal for company, for those who want one: nobody is chosen at first, and "Me" offers five. All drawn here and animated with CSS: Lola the llama,
  * Coco the coquí, Lupe the axolotl, Quique the quetzal and Lino the lynx. The choice is kept in this browser. Also the logo. */
 (function (g) {
   "use strict";
@@ -10,11 +10,12 @@
     { id: "quique", name: { en: "Quique" }, what: { en: "quetzal, Guatemala" } },
     { id: "lino", name: { en: "Lino" }, what: { en: "lynx, Spain" } },
   ];
-  const current = () => { let id = null; try { id = localStorage.getItem("spanishlab.guide"); } catch (e) { /* private mode */ } return WHO.find((w) => w.id === id) || WHO[0]; };
+  const NONE = { id: "none", name: { en: "None" }, what: { en: "just the lessons" } };
+  const current = () => { let id = null; try { id = localStorage.getItem("spanishlab.guide"); } catch (e) { /* private mode */ } return WHO.find((w) => w.id === id) || NONE; };
   const set = (id) => { try { localStorage.setItem("spanishlab.guide", id); } catch (e) { /* private mode */ } };
   /* Keyed by the language of the interface. */
   const SAY = {
-    en: { choose: "Choose your guide", yours: "Your guide", get name() { return current().name.en; }, get welcome() { return `¡Hola! I'm ${current().name.en}. Shall we learn some Spanish?`; },
+    en: { choose: "Company while you learn", yours: "Company while you learn", get name() { return current().name.en; }, get welcome() { return `¡Hola! I'm ${current().name.en}. Shall we learn some Spanish?`; },
       tap: ["Five minutes today beats an hour on Sunday.", "Say it out loud. Your mouth is learning too.", "¿Listo? One more lesson.", "Mistakes are how your ear finds the edges.", "Try a word on somebody today."],
       intro: (l, c) => (c ? `${c}. Today: ${l}` : `Today: ${l}`), good: ["¡Muy bien!", "¡Eso es!", "¡Perfecto!", "¡Así se hace!", "¡Exacto!"], bad: ["Casi…", "Not quite.", "Otra vez."], done: "¡Lo lograste! You did it!" },
   };
@@ -46,6 +47,7 @@
   };
   function draw(mood, who) {
     const id = who || current().id, box = document.createElement("div");
+    if (id === "none") { box.className = "guia none"; box.hidden = true; return box; }
     box.className = "guia " + id + " " + (mood || "idle");
     box.setAttribute("aria-hidden", "true");
     box.innerHTML = svg(id, mood);
@@ -53,11 +55,11 @@
   }
   const svg = (id, mood) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132"><ellipse class="shadow" cx="60" cy="126" rx="44" ry="4.5" fill="#000" opacity=".3"/><g class="body">${ART[id](mood)}</g></svg>`;
   /* The logo: the question mark that opens a Spanish question, standing on its head, with the sun for its dot. */
-  const mark = (size = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" ${size} aria-hidden="true"><rect width="64" height="64" rx="15" fill="${PINK}"/><path d="M33 27V32C33 38 21 38 21 46.5A11 10.5 0 0 0 42.5 48.5" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="14.5" r="5.6" fill="${SUN}"/></svg>`;
+  const mark = (size = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" ${size} aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1d3f6e"/><path d="M33 27V31C33 38 21.500 38 21.500 46.500A10.500 10 0 0 0 42 48.500" fill="none" stroke="#eef2f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="15" r="4.800" fill="#e3ab4e"/></svg>`;
   /* The guide with a speech bubble. */
   function says(text, mood, cls) {
     const el = document.createElement("div"), b = document.createElement("div");
-    el.className = "guide " + (cls || "");
+    el.className = "guide " + (cls || "") + (current().id === "none" ? " plain" : "");
     b.className = "speech"; b.setAttribute("role", "status"); b.textContent = text;
     el.append(draw(mood), b);
     return el;
@@ -72,5 +74,5 @@
     ], { duration: 1000 });
   }
   const one = (list) => list[Math.floor(Math.random() * list.length)];
-  g.Guide = { draw, svg, mark, says, hop, one, SAY, WHO, current, set };
+  g.Guide = { draw, svg, mark, says, hop, one, SAY, WHO, NONE, current, set };
 })(typeof window !== "undefined" ? window : globalThis);

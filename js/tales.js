@@ -124,7 +124,7 @@
         const face = (w) => { const c = L().word(w); return h("span", { class: "cue" }, h("b", {}, L().ownScript ? x.rom(c.reading) : c.front), h("small", {}, c.back)); };
         function round(n) {
           const secs = ROUNDS[n], clock = h("div", { class: "clock", role: "timer" }, String(secs)), vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), note = h("p", { class: "verdict", role: "status" }, " "), foot = h("div", { class: "row center" });
-          const go = btn("🎙️ " + t().retellGo, async () => {
+          const go = btn("🎙 " + t().retellGo, async () => {
             g.Voice.stop(); go.disabled = true;
             let tape = null;
             try { tape = await g.Sound.telling(secs, (v) => { vu.firstChild.style.width = v + "%"; }); } catch (err) { noMic = true; note.textContent = t().retellNoMic; }
@@ -193,7 +193,7 @@
         card();
       };
       put(box, known.length < 12 ? h("p", {}, t().speedFew) : [score(key)[0] ? h("p", { class: "muted" }, t().speedBest(score(key)[0])) : null, main(t().speedGo, start)]);
-      return h("div", { class: "col pad" }, back("#/practice", t().practice), h("h1", {}, "⏱️ " + t().speed), h("p", { class: "lead" }, t().speedSub), box);
+      return h("div", { class: "col pad" }, back("#/practice", t().practice), h("h1", {}, "⏱ " + t().speed), h("p", { class: "lead" }, t().speedSub), box);
     }
     return { tale, speed, next, leave };
   };

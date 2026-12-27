@@ -12,13 +12,13 @@ I can join what I say with words like as soon as, so and hardly, and say what I'
 Así que gives the result, ya que the reason: "Llovía, así que no salí." "No salí, ya que llovía."
 Soler + verb is "usually": suelo cenar tarde. In the past, solía is "used to".
 == words
-así que;so;➡️
+así que;so;➡
 ya que;since (because);💡
 en cuanto;as soon as;⚡
 hasta que;until (something happens);⏳
 apenas;hardly / only just;🤏
 incluso;even;➕
-ambos;both;✌️;+ ambas
+ambos;both;✌;+ ambas
 el tema;topic;💬;+ temas
 de todos modos;anyway;🤷
 darse cuenta de;realize;💡;+ me doy cuenta, te das cuenta, se da cuenta, me di cuenta, se dio cuenta, darse cuenta, nos dimos cuenta
@@ -94,7 +94,7 @@ la presentación;presentation;📊;+ presentaciones
 la investigación;research;🔬;+ investigaciones
 el conocimiento;knowledge;🧠
 el esfuerzo;effort;💪
-inscribirse en;sign up for;✍️;+ me inscribo, se inscribe, me inscribí, se inscribió, inscribirme, inscribirse, inscríbete
+inscribirse en;sign up for;✍;+ me inscribo, se inscribe, me inscribí, se inscribió, inscribirme, inscribirse, inscríbete
 graduarse;graduate;👩‍🎓;v gradúo gradúas gradúa graduamos gradúan
 entregar;hand in / deliver;📤;v
 reprobar;fail (a test);❌;v:ue
@@ -168,7 +168,7 @@ medio tiempo;part-time;🕐;+ a medio tiempo
 las horas extra;overtime;🌙
 encargarse de;be in charge of;📋;+ me encargo de, te encargas de, se encarga de, nos encargamos de, me encargaba de, se encargó de, encargarme de
 responsable;responsible;🫡;+ responsables
-la responsabilidad;responsibility;⚖️;+ responsabilidades
+la responsabilidad;responsibility;⚖;+ responsabilidades
 la capacitación;training (at work);🧑‍🏫
 cumplir con;fulfill / meet;✅;+ cumplo con, cumples con, cumple con, cumplimos con, cumplen con
 el departamento~division;department;🏢
@@ -226,24 +226,24 @@ I can book, check in, complain politely and get a problem fixed.
 A hotel room is el cuarto or la habitación; you'll read habitación on websites.
 To complain and still be liked, start with "Disculpe" and use quisiera or podría: ¿Podría cambiarme de habitación?
 == words
-la habitación;room (in a hotel);🛏️;+ habitaciones
+la habitación;room (in a hotel);🛏;+ habitaciones
 el huésped;guest;🧳;+ la huésped, huéspedes
 el alojamiento;accommodation;🏠
 disponible;available;✅;+ disponibles
 incluir;include;➕;v incluyo incluyes incluye incluimos incluyen
 la almohada;pillow;🛌
-la sábana;sheet (for a bed);🛏️
+la sábana;sheet (for a bed);🛏
 la manta;blanket;🧶
-el aire acondicionado;air conditioning;❄️
-la calefacción;heating;♨️
+el aire acondicionado;air conditioning;❄
+la calefacción;heating;♨
 la caja fuerte;safe (for valuables);🔐
 quejarse;complain;😤;v
 la queja;complaint;📢
 con anticipación;in advance;📅
 registrarse;check in / sign up;📝;v
 disculpar;excuse;🙇;v
-la tarifa;rate / fare;🏷️
-el tipo;kind / type;🗂️
+la tarifa;rate / fare;🏷
+el tipo;kind / type;🗂
 == lines
 ¿Tiene habitaciones disponibles para esta noche?;Do you have any rooms available for tonight?
 El desayuno está incluido.;Breakfast is included.
@@ -308,13 +308,13 @@ el volumen;volume;🔊
 el buzón de voz;voicemail;📼
 la videollamada;video call;💻
 equivocado;wrong / mistaken;❌;adj
-cortarse;get cut off;✂️;+ se corta, se cortó, se cortaba
+cortarse;get cut off;✂;+ se corta, se cortó, se cortaba
 comunicarse con;get in touch with;🤝;+ me comunico con, se comunica con, comunicarme con, me comuniqué con, comuníquese con
 avisar;let know / warn;📣;v
 el sonido;sound;🎵
 pendiente;pending / still to do;📌;+ pendientes
 bloquear;block;🚫;v
-el modo avión;airplane mode;✈️
+el modo avión;airplane mode;✈
 == lines
 Creo que marcó un número equivocado.;I think you dialed a wrong number.
 Se cortó la llamada.;The call got cut off.
@@ -379,8 +379,8 @@ el Día de Muertos;Day of the Dead;💀
 el desfile;parade;🥁;+ desfiles
 el disfraz;costume;🦸;+ disfraces
 los fuegos artificiales;fireworks;🎇
-el altar;altar;🕯️;+ altares
-la vela;candle;🕯️
+el altar;altar;🕯;+ altares
+la vela;candle;🕯
 rezar;pray;🙏;v
 la misa;mass (church);⛪
 brindar;toast (raise a glass);🥂;v
@@ -445,22 +445,22 @@ The @ sign is arroba, a dot is punto: ana arroba correo punto com.
 == words
 la aplicación;app;📲;+ aplicaciones
 el archivo;file;📁
-la carpeta;folder;🗂️
-el teclado;keyboard;⌨️
-imprimir;print;🖨️;v
-la impresora;printer;🖨️
+la carpeta;folder;🗂
+el teclado;keyboard;⌨
+imprimir;print;🖨;v
+la impresora;printer;🖨
 el enlace;link;🔗;+ enlaces
 el usuario;user;👤;+ usuaria
 la cuenta~account;account;🪪
 instalar;install;💾;v
-descargar;download;⬇️;v
+descargar;download;⬇;v
 actualizar;update;🔄;v
-borrar;delete;🗑️;v
+borrar;delete;🗑;v
 adjuntar;attach;📎;v
 la conexión;connection;🌐;+ conexiones
-el dispositivo;device;🖥️
+el dispositivo;device;🖥
 la inteligencia artificial;artificial intelligence;🤖
-hacer clic;click;🖱️;+ hago clic, haz clic, haga clic, hice clic, hizo clic
+hacer clic;click;🖱;+ hago clic, haz clic, haga clic, hice clic, hizo clic
 la arroba;at sign;📧
 el correo no deseado;spam;🚯
 == lines
@@ -524,7 +524,7 @@ ahorrar;save (money);🐷;v
 los ahorros;savings;🐖
 el préstamo;loan;🤝
 la deuda;debt;📉
-deber;owe / should;⚖️;v
+deber;owe / should;⚖;v
 el impuesto;tax;🧾
 la moneda;coin / currency;🪙
 la tarjeta de crédito;credit card;💳;+ tarjetas de crédito
@@ -583,14 +583,14 @@ Transferí el dinero sin pagar comisión.;I transferred the money without paying
 Un país pobre no puede bajar los impuestos.;A poor country can't lower taxes.
 Quiero depositar esto y retirar cien dólares.;I want to deposit this and withdraw a hundred dollars.`);
 
-  theme("beach", "At the beach", "🏖️", `
+  theme("beach", "At the beach", "🏖", `
 == can
 I can plan a day by the sea, ask about dangers in the water, and book a boat trip.
 == note
 A red flag means don't swim, yellow means careful, green means all's well: bandera roja, amarilla, verde.
 Playa and beach words travel badly: a bathing suit is traje de baño in most places, malla in Argentina, bañador in Spain.
 == words
-la arena;sand;🏖️
+la arena;sand;🏖
 la ola;wave;🌊
 bucear;dive / scuba dive;🤿;v
 la concha;shell;🐚
@@ -603,9 +603,9 @@ la hamaca;hammock;🌴
 pescar;fish;🎣;v
 la pesca;fishing;🐟
 remar;row;🚣;v
-profundo;deep;⬇️;adj
-la orilla;shore / edge;🏝️
-la sombra;shade / shadow;⛱️
+profundo;deep;⬇;adj
+la orilla;shore / edge;🏝
+la sombra;shade / shadow;⛱
 el tiburón;shark;🦈;+ tiburones
 el delfín;dolphin;🐬;+ delfines
 el coral;coral;🪸;+ corales
@@ -671,20 +671,20 @@ el alquiler;rent;💵;+ alquileres
 el dueño;owner;🔑;+ dueña, dueños
 el depósito;deposit;💰
 el inquilino;tenant;🧍;+ inquilina
-amueblado;furnished;🛋️;adj
+amueblado;furnished;🛋;adj
 la electricidad;electricity;⚡
 el gas;gas;🔥
 los servicios;utilities / services;🚰;+ servicio
-el estacionamiento;parking lot;🅿️
+el estacionamiento;parking lot;🅿
 la mudanza;move (to a new home);🚚
-el vecindario;neighborhood;🏘️
+el vecindario;neighborhood;🏘
 el plomero;plumber;🔧;+ plomera
-reparar;repair;🛠️;v
+reparar;repair;🛠;v
 la gotera;leak (in a roof);💧
 el enchufe;socket;🔌
 la lavandería;laundry room / laundromat;🧺
-la recámara;bedroom (Mexico);🛏️
-firmado;signed;✍️;adj
+la recámara;bedroom (Mexico);🛏
+firmado;signed;✍;adj
 el requisito;requirement;📋
 compartido;shared;👥;adj
 == lines
@@ -736,7 +736,7 @@ Cumplo con todos los requisitos del dueño.;I meet all the owner's requirements.
 Los servicios suben cada invierno.;Utilities go up every winter.
 Llevé la ropa a la lavandería de la esquina.;I took the clothes to the laundromat on the corner.`);
 
-  theme("fitness", "Sports and health", "🏋️", `
+  theme("fitness", "Sports and health", "🏋", `
 == can
 I can talk about training, matches and results, and about staying healthy.
 == note
@@ -754,7 +754,7 @@ la carrera~race;race;🏃
 el músculo;muscle;💪
 sudar;sweat;💦;v
 saltar;jump;🦘;v
-el peso~weight;weight;⚖️
+el peso~weight;weight;⚖
 la dieta;diet;🥗
 saludable;healthy;🥦;+ saludables
 la pelota;ball;⚽
@@ -762,7 +762,7 @@ el gol;goal;🥅;+ goles
 empatar;tie (a game);🤝;v
 la lesión;injury;🩹;+ lesiones
 estirar;stretch;🧘;v
-el jugador;player;⛹️;+ jugadora, jugadores
+el jugador;player;⛹;+ jugadora, jugadores
 el árbitro;referee;🟨
 la derrota;defeat;😞
 == lines
@@ -833,13 +833,13 @@ rescatar;rescue;🚁;v
 huir;run away / flee;🏃;v huyo huyes huye huimos huyen
 gritar;shout / scream;📢;v
 chocar;crash;💥;v
-el peligro;danger;⚠️
+el peligro;danger;⚠
 urgente;urgent;❗;+ urgentes
-el testigo;witness;👁️;+ la testigo, testigos
+el testigo;witness;👁;+ la testigo, testigos
 el hueso;bone;🦴
-los primeros auxilios;first aid;⛑️
+los primeros auxilios;first aid;⛑
 desmayarse;faint;😵;v
-a salvo;safe (out of danger);🛡️
+a salvo;safe (out of danger);🛡
 el extintor;fire extinguisher;🧯;+ extintores
 el herido;injured person;🤕;+ herida~person, heridos
 == lines
@@ -899,24 +899,24 @@ El tiempo is today's weather, el clima the climate, though many people use clima
 == words
 la naturaleza;nature;🌳
 el medio ambiente;environment;🌍
-el clima;climate;🌡️
+el clima;climate;🌡
 la temporada;season (of the year, of sport);📆
 la cascada;waterfall;💦
-la cueva;cave;🕳️
+la cueva;cave;🕳
 la piedra;stone;🪨
 la hierba;grass;🌿
-la niebla;fog;🌫️
-el trueno;thunder;⛈️
+la niebla;fog;🌫
+el trueno;thunder;⛈
 el relámpago;lightning;⚡
-la sequía;drought;🏜️
+la sequía;drought;🏜
 el huracán;hurricane;🌀;+ huracanes
-el terremoto;earthquake;🏚️
+el terremoto;earthquake;🏚
 el planeta;planet;🪐;+ planetas
-proteger;protect;🛡️;v protejo proteges protege protegemos protegen
+proteger;protect;🛡;v protejo proteges protege protegemos protegen
 la especie;species;🦎
 desaparecer;disappear;🫥;v desaparezco desapareces desaparece desaparecemos desaparecen
 la energía;energy;🔋
-solar;solar (energy);☀️;+ solares
+solar;solar (energy);☀;+ solares
 contaminar;pollute;🏭;v
 == lines
 Hay que proteger el medio ambiente.;We have to protect the environment.
@@ -987,10 +987,10 @@ el matrimonio;marriage;💍
 divorciarse;get divorced;💔;v
 la promesa;promise;🤙
 prometer;promise;🤞;v
-perdonar;forgive;🕊️;v
+perdonar;forgive;🕊;v
 la felicidad;happiness;😊
 apoyar;support;🫂;v
-amar;love;❤️;v
+amar;love;❤;v
 el mejor amigo;best friend;👯;+ mejor amiga, mejores amigos, mejores amigas
 la mentira;lie;🤥
 mentir;lie;🤥;v:ie

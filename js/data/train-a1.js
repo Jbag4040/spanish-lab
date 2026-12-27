@@ -17,7 +17,7 @@ i — ;; The answers come in the same order as the text.
 ? ¿Dónde trabaja su tía? ;; Where does her aunt work?
 * 🥖
 - 🚓
-- 🏖️
+- 🏖
 ? ¿Qué día vuelve Marta? ;; What day is Marta coming back?
 * el domingo ;; Sunday
 - el viernes ;; Friday
@@ -61,13 +61,13 @@ i — ;; Often you hear two of the three pictures. Listen for no, pero, mejor an
 > f2: No, es maestra. Mi mamá es enfermera. ;; No, she's a teacher. My mom's a nurse.
 ? ¿Qué es la hermana? ;; What does the sister do?
 * 👩‍🏫
-- 👩‍⚕️
+- 👩‍⚕
 - 👩‍🍳
 = l match ;; Escuche los mensajes. ¿Qué imagen corresponde a cada uno? Hay una que no necesita. ;; Listen to the messages. Which picture goes with each one? There's one you don't need.
 i — ;; Look at the pictures before you listen, and say each one in Spanish to yourself.
 : 🚕
 : 🎬
-: ☀️
+: ☀
 > f: Hoy hace mucho calor. Vamos a la playa. ;; It's really hot today. Let's go to the beach.
 ? Mensaje 1 ;; Message 1
 * C

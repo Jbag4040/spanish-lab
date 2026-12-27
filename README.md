@@ -7,7 +7,7 @@ One button starts the day. The app brings back the words you are about to forget
 listen, speak, talk or read by turns. What it teaches is what people say every day in Latin America.
 
 Spanish Lab is the first program made from the [Thai Lab](https://github.com/Jbag4040/thai-lab) template: the same engine and the
-same way of teaching, with a new language, new pictures, new guides, new voices and a new look.
+same way of teaching, with a new language, new pictures, new voices and a new look.
 
 ![The first page on a computer: today's session, the week, and how well each word is remembered](docs/screenshots/today.png)
 
@@ -53,8 +53,8 @@ fewer words than people at that level usually know. Whoever wants to pass B2 sho
 - **Reading aloud in ten lessons**: five clean vowels, the silent h, ñ and ll, j and g, one r or two, where the strong part goes.
 - **A sound gym** with pairs that change the word: *pero* and *perro*, *papa* and *papá*, in four voices.
 - **"The blue key"**, one story in 26 episodes: Clara finds a key that opens nothing, and looks for its door with her neighbor and his cat.
-- **24 scenes from across the Spanish-speaking world**, drawn in code in four lights, and five guides: Lola the llama, Coco the coquí,
-  Lupe the axolotl, Quique the quetzal and Lino the lynx.
+- **24 scenes from across the Spanish-speaking world**, drawn in code and printed in two inks, tile blue and marigold, in four lights of the evening.
+  Whoever wants company can choose an animal under Me; at first there is none.
 - Everything the engine brings: a memory schedule for every word (FSRS), a hint and a second try, conversations with a role to take,
   hands-free listening, a voice studio, a phrasebook, a check-up at 0, 30 and 90 days, a level checkpoint and a certificate.
 

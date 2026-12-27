@@ -8,7 +8,7 @@
   const add = (it) => { if (!items.has(it.id)) items.set(it.id, it); return items.get(it.id); };
   const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); if (out.length > 1 && out[out.length - 1].length < 3) out[out.length - 2].push(...out.pop()); return out; };
   /* Section colors, all dark enough for white text on them. */
-  const colors = ["#c2006a", "#1f4fa3", "#b4410f", "#00705c", "#7a2a8c", "#8f5a00", "#a3241f", "#0f6a8f"];
+  const colors = ["#2f5f97", "#96602c", "#2f716f", "#7a4d62", "#4a629e", "#8a5530", "#2c6a88", "#655590"];
 
   /* Items every language has. A word knows its two sides (front, back), its reading and what to say; a sentence its
    * text, meaning and tiles. Kinds only one language has (letters, tones) are made in its pack. */
@@ -29,7 +29,7 @@
       /* More sentences, for the words the rest of the course hardly repeats (js/data/extra.js). */
       if (th.extra) chunk(th.extra.map((s, i) => Object.assign(lineItem(L, `s.${th.id}.x${i}`, s, [...th.extra, ...th.sentences]), { review: !s.light })), 4)
         .forEach((ss, i) => out.push({ id: `${th.id}-x${i}`, title: N.extra(title, i + 1), icon: "🔁", added: true, items: ss }));
-      [th.talk, ...(th.more || [])].forEach((talk, n) => out.push(Object.assign({ id: `${th.id}-talk${n ? n + 1 : ""}`, title: N.talk(title, n + 1), icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => lineItem(L, `d.${th.id}${n ? n + 1 : ""}.${i}`, l, talk)) }, n ? {} : { tip: L.notes[th.id] || null, culture: true })));
+      [th.talk, ...(th.more || [])].forEach((talk, n) => out.push(Object.assign({ id: `${th.id}-talk${n ? n + 1 : ""}`, title: N.talk(title, n + 1), icon: "🗣", kind: "talk", talk, items: talk.map((l, i) => lineItem(L, `d.${th.id}${n ? n + 1 : ""}.${i}`, l, talk)) }, n ? {} : { tip: L.notes[th.id] || null, culture: true })));
       return out;
     };
     const themes = (ids) => { for (const id of ids.split(" ")) sec(L.title(theme(id).title), themeLessons(theme(id))); };
@@ -37,7 +37,7 @@
     const tale = (x) => ({ id: x.id, title: L.title(x.title), icon: "📖", kind: "story", items: [], read: L.story(x) });
     const reading = (u, title) => ({ id: u.id, title, icon: "📖", tip: u.notes.join("\n"), kind: "story", items: [], read: L.story(u.read) });
     /* Practice with every kind of task in a level's exam (js/data/train-*.js, js/exam.js). */
-    const train = (level) => { const x = g.Exams.training(L.id, level); return x ? x.papers.map((p) => ({ id: `train-${level}-${p.id}`, title: L.names.train(p.id), icon: { l: "🎧", r: "📄", u: "🧩", w: "✍️", s: "🎙️" }[p.id], kind: "train", level, paper: p.id, items: [] })) : []; };
+    const train = (level) => { const x = g.Exams.training(L.id, level); return x ? x.papers.map((p) => ({ id: `train-${level}-${p.id}`, title: L.names.train(p.id), icon: { l: "🎧", r: "📄", u: "🧩", w: "✍", s: "🎙" }[p.id], kind: "train", level, paper: p.id, items: [] })) : []; };
     L.sections({ train, add, chunk, sec, theme, themes, themeLessons, sentences, tale, reading, read: (w, key) => readItem(L, w, key), word: (w) => wordItem(L, w) });
     for (const th of L.themes) markKey(L, th);
     return sections;
@@ -132,7 +132,7 @@
   const WAS = {};
   const nameOf = (s) => WAS[s.lessons[0].id] || s.lessons[0].id;
   const MIN = 8;
-  const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", type: "⌨️", build: "🧱", fill: "✏️", mix: "🎯", check: "🏆" };
+  const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", type: "⌨", build: "🧱", fill: "✏", mix: "🎯", check: "🏆" };
   /* Every section has at least MIN lessons: short ones end with practice on their own material. */
   const fill = (L, sections) => sections.forEach((s, si) => {
     const pool = [...new Set(s.lessons.flatMap((l) => l.items))];

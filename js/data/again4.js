@@ -16,10 +16,10 @@ coser;sew;🪡;v
 la mochila;backpack;🎒
 el violín;violin;🎻;+ violines
 el puerto;harbor / port;⚓
-el motor;engine;⚙️;+ motores
+el motor;engine;⚙;+ motores
 el turismo;tourism;📸
 el comerciante;shopkeeper;🏪;+ comerciantes, la comerciante
-el campamento;camp;🏕️
+el campamento;camp;🏕
 la compañía;company;🏢
 la locura;madness;🤪
 el alumno;student / pupil;🧑‍🎓;+ alumna, alumnas
@@ -32,10 +32,10 @@ distinguir;tell apart;🔍;v distingo distingues distingue distinguimos distingu
 agradable;pleasant;😌;+ agradables
 regalar;give (as a present);🎁;v
 la explicación;explanation;🧑‍🏫;+ explicaciones
-la discusión;argument / discussion;🗯️;+ discusiones
+la discusión;argument / discussion;🗯;+ discusiones
 el texto;text;📄
 la parte;part;🧩
-responder;answer / respond;↩️;v
+responder;answer / respond;↩;v
 el interés;interest;👀;+ intereses
 el caso;case;📁
 el contenido;content;📦
@@ -44,17 +44,17 @@ don;Mr. (before a first name);🎩;fn + doña
 la alarma;alarm;🚨
 completo;complete / full;✅;adj
 quien;who / whoever;👤;fn + quienes
-lo cual;which (all that);☝️;fn
+lo cual;which (all that);☝;fn
 jamás;never ever;🚫
 ahí;there (near you);👉
 atrás;back / behind;🔙
-el autor;author;✍️;+ autora, autores, autoras
+el autor;author;✍;+ autora, autores, autoras
 la lengua;language / tongue;👅
 la encuesta;survey;📊
 la nevera;fridge;🧊
 la mente;mind;🧠
 el cerebro;brain;🧠
-el hueco;gap / hole;🕳️
+el hueco;gap / hole;🕳
 el bolsillo;pocket;👖
 la cola;line / tail;🐕
 la casualidad;coincidence;🎲;+ casualidades
@@ -72,72 +72,72 @@ aportar;contribute;🤲;v
 raro;strange / rare;👽;adj
 surgir;arise / come up;🌱;v surjo surges surge surgimos surgen
 la cuerda;rope / string;🪢
-dibujar;draw;✏️;v
+dibujar;draw;✏;v
 reciente;recent;🆕;+ recientes
 publicar;publish;📰;v
 el piano;piano;🎹
 el pasillo;hallway;🚪
-cierto;true / certain;✔️;adj
+cierto;true / certain;✔;adj
 distinto;different;🔀;adj
 diario;daily;📅;adj
 el límite;limit;🛑
 limitar;limit;📉;v
 ideal;ideal / just right;🎯;+ ideales
-la altura;height / altitude;🏔️
+la altura;height / altitude;🏔
 la limpieza;cleaning / cleanliness;🧽
 la pérdida;loss / waste;📉
 el comentario;comment;💭
-averiguar;find out;🕵️;v
+averiguar;find out;🕵;v
 el jarrón;vase;🏺;+ jarrones
-castigar;punish;☝️;v
-el tanque;tank;🛢️
+castigar;punish;☝;v
+el tanque;tank;🛢
 la tapa;lid;🫙
 la inteligencia;intelligence;💡
 común;common;👥;+ comunes
 el gusano;worm;🪱
 el extraterrestre;alien;👾;+ extraterrestres
 probable;likely;🔮;+ probables
-vigilar;watch / guard;👁️;v
+vigilar;watch / guard;👁;v
 el aspecto;look / aspect;👤
-expresar;express;🗣️;v
+expresar;express;🗣;v
 el desacuerdo;disagreement;🙅
 la alternativa;alternative;🔀
-directo;direct;➡️;adj
+directo;direct;➡;adj
 sustituir;replace;🔄;v sustituyo sustituyes sustituye sustituimos sustituyen
 dispuesto;willing;🙋;adj
-informar;inform;ℹ️;v
+informar;inform;ℹ;v
 evidente;obvious;👀;+ evidentes
 principal;main;⭐;+ principales
 positivo;positive;➕;adj
 reaccionar;react;⚡;v
-controlar;control / check;🎛️;v
+controlar;control / check;🎛;v
 el fondo;bottom / background;🌊;+ fondos
 crear;create;🎨;+ crea, crean, creó, creado, creada, creando, creaba, creará, crearon
 el gusto;taste / pleasure;👅
 exigir;demand / require;📢;v exijo exiges exige exigimos exigen
 el tono;tone;🎵
 falso;false / fake;❌;adj
-práctico;practical;🛠️;adj
+práctico;practical;🛠;adj
 heredar;inherit;🏡;v
 el patio;courtyard / yard;🪴
 exagerado;exaggerated;🙄;adj
 bastar;be enough;👌;v
-desperdiciar;waste;🗑️;v
+desperdiciar;waste;🗑;v
 caber;fit;📦;+ cabe, caben, cabía, cabría, cupo, cabían, quepa
 mencionar;mention;💬;v
 ocupar;take up / occupy;🪑;v
 obligar;force;👊;v
-la sensación;feeling / sensation;🌡️;+ sensaciones
+la sensación;feeling / sensation;🌡;+ sensaciones
 llenar;fill;🫗;v
 el aparato;device;📟
 crítico;critical;🧐;adj
-nacional;national;🏳️;+ nacionales
+nacional;national;🏳;+ nacionales
 internacional;international;🌐;+ internacionales
 acompañar;go with / accompany;👫;v
 insistir;insist;🔨;v
 colaborar;work together;🤝;v
 el empleo;job / employment;💼
-la desgracia;misfortune;🌧️
+la desgracia;misfortune;🌧
 definitivo;final;🏁;adj + definitivamente
 la obligación;duty;📋;+ obligaciones
 fotografiar;photograph;📷;v fotografío fotografías fotografía~shoots fotografiamos fotografían

@@ -12,10 +12,10 @@
   const SIZE = { big: 46, medium: 31, small: 22 }; /* height of a letter's body */
   const KINDS = [
     /* id, icon, group, what can be chosen: L letters, S size, N new version, W word group */
-    ["trace", "✍️", "write", "LS"], ["one", "🔍", "write", "L"], ["cover", "🙈", "write", "L"], ["alike", "👯", "write", "N"], ["order", "🧭", "write", "N"],
+    ["trace", "✍", "write", "LS"], ["one", "🔍", "write", "L"], ["cover", "🙈", "write", "L"], ["alike", "👯", "write", "N"], ["order", "🧭", "write", "N"],
     ["marks", "🧩", "write", "N"], ["words", "📝", "words", "WS"], ["families", "🎩", "words", ""], ["lines", "📜", "words", "S"], ["numbers", "🔢", "words", "N"], ["own", "🙋", "words", "S"],
     ["hunt", "🔎", "play", "LN"], ["match", "🪢", "play", "LN"], ["recall", "🧠", "play", "LN"], ["dictation", "🎧", "play", "LN"],
-    ["cards", "✂️", "keep", "L"], ["chart", "🖼️", "keep", ""], ["log", "☑️", "keep", ""], ["paper", "📄", "keep", "S"],
+    ["cards", "✂", "keep", "L"], ["chart", "🖼", "keep", ""], ["log", "☑", "keep", ""], ["paper", "📄", "keep", "S"],
   ].map(([id, icon, group, uses]) => ({ id, icon, group, uses }));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const n1 = (v) => (Math.round(v * 10) / 10).toString();

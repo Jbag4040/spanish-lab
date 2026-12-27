@@ -144,7 +144,7 @@ menos;less;➖;
 le gusta;he likes / she likes;💛;+ le gustan
 nos gusta;we like;💞;+ nos gustan
 frío~cold;cold (to the touch);🧊;+ fría, fríos, frías
-caliente;hot (to the touch);♨️;adj`);
+caliente;hot (to the touch);♨;adj`);
 
   /* What a learner will really hear, or where the English meaning misleads. */
   g.WORDNOTES = {

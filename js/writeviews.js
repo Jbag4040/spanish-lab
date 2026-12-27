@@ -53,7 +53,7 @@
     /* ── the first page ── */
     const inOrder = () => D().sets.filter((s) => s.kind === "letter" ? /^s/.test(s.id) : true).map((s) => find(s.id));
     const nextSet = (id) => { const all = inOrder(), at = all.findIndex((s) => s.id === id); return [...all.slice(at + 1), ...all.slice(0, Math.max(0, at))].find((s) => known(s) < s.items.length) || null; };
-    const card = () => { const first = inOrder().some((s) => known(s)); return h("a", { class: "bigcard writehero", href: "#/write" }, h("span", { class: "heropen", "aria-hidden": "true" }, sample()), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub), h("span", { class: "btn-main herogo" }, "✏️ " + (first ? T().goOn : T().go)))); };
+    const card = () => { const first = inOrder().some((s) => known(s)); return h("a", { class: "bigcard writehero", href: "#/write" }, h("span", { class: "heropen", "aria-hidden": "true" }, sample()), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub), h("span", { class: "btn-main herogo" }, "✏ " + (first ? T().goOn : T().go)))); };
     function sample() {
       const s = document.createElementNS(NS, "svg"), ch = D().info(D().sets[0].items[0]).forms[0], A = Hand.lines(lang()), k = 78 / (A.top - A.base), w = Hand.width(ch, lang()) * k;
       s.setAttribute("viewBox", "0 0 120 120"); s.setAttribute("class", "writepad mini");
@@ -68,17 +68,17 @@
       const some = (id) => { const s = find(id); return s && s.items.length > 1 ? setCard(s) : null; };
       const more = [link("#/write/test/all", "🧠", T().test, rec("write.all")[0] ? T().best(rec("write.all")[1]) : T().testSub), link("#/write/free", "📄", T().free, T().freeSub), link("#/sheets", "📝", T().sheets, T().sheetsSub)];
       return page("hub", back("#/letters", t().letters), h("h1", {}, T().title), h("p", { class: "lead" }, T().intro),
-        h("p", {}, h("a", { class: "btn-main", href: "#/write/" + go.id }, `✏️ ${inOrder().some((s) => known(s)) ? T().goOn : T().go}: ${go.title}`)), penBar(),
+        h("p", {}, h("a", { class: "btn-main", href: "#/write/" + go.id }, `✏ ${inOrder().some((s) => known(s)) ? T().goOn : T().go}: ${go.title}`)), penBar(),
         h("h2", {}, T().groups.letters), h("div", { class: "shelf" }, some("miss"), some("mine"), sets.filter((s) => s.kind === "letter").map(setCard)),
         sets.some((s) => s.kind === "vowel" || s.kind === "mark") ? [h("h2", {}, T().groups.marks), h("div", { class: "shelf" }, sets.filter((s) => s.kind === "vowel" || s.kind === "mark").map(setCard))] : null,
         h("h2", {}, T().groups.numbers), h("div", { class: "shelf" }, sets.filter((s) => s.kind === "number").map(setCard), L().number ? link("#/write/hear", "👂", T().hear, rec("write.hear")[0] ? T().best(rec("write.hear")[1]) : T().hearSub) : null, link("#/write/sums", "➕", T().sums, rec("write.sums")[0] ? T().best(rec("write.sums")[1]) : T().sumsSub)),
         h("h2", {}, T().groups.more), h("div", { class: "shelf" }, more),
-        h("h2", {}, T().groups.words), h("div", { class: "shelf" }, link("#/write/own", "🖊️", T().own, T().ownSub), D().words.map((u, i) => (wordsOf(i).length ? link("#/write/word-" + i, (u.words.find((w) => w.pic) || { pic: "✏️" }).pic, u.title, u.words.slice(0, 5).map((w) => w.text).join(" ")) : null))));
+        h("h2", {}, T().groups.words), h("div", { class: "shelf" }, link("#/write/own", "🖊", T().own, T().ownSub), D().words.map((u, i) => (wordsOf(i).length ? link("#/write/word-" + i, (u.words.find((w) => w.pic) || { pic: "✏" }).pic, u.title, u.words.slice(0, 5).map((w) => w.text).join(" ")) : null))));
     }
     /* Shown once a stylus has been used: whether fingers write too. Before that, how a stylus works here. */
     function penBar() {
       const box = h("div", { class: "penbar" });
-      const show = () => put(box, Pad.penOnly() === null ? h("p", { class: "muted small" }, T().penTip) : h("label", {}, h("input", { type: "checkbox", checked: Pad.penOnly(), onchange: (e) => Pad.penOnly(e.target.checked) }), " ✒️ " + T().penOnly));
+      const show = () => put(box, Pad.penOnly() === null ? h("p", { class: "muted small" }, T().penTip) : h("label", {}, h("input", { type: "checkbox", checked: Pad.penOnly(), onchange: (e) => Pad.penOnly(e.target.checked) }), " ✒ " + T().penOnly));
       show(); gone.push(Pad.watch(show));
       return box;
     }
@@ -210,7 +210,7 @@
         const it = items[i];
         put(end); marks();
         put(info, h("p", {}, it.pic ? h("span", { class: "bigpic", "aria-hidden": "true" }, it.pic + " ") : null, it.name ? h("b", {}, it.name) : null, ((s) => (s ? (it.name ? ", " : "") + s : null))(help === 2 && !it.word && !row ? it.mean : it.sub)));
-        put(steps, row ? null : x.seg(T().help, ["➡️", "⋯", "🧠"].map((c, n) => [n, `${c} ${T().helps[n]}`]), help, (v) => { still(); help = v; show(); }));
+        put(steps, row ? null : x.seg(T().help, ["➡", "⋯", "🧠"].map((c, n) => [n, `${c} ${T().helps[n]}`]), help, (v) => { still(); help = v; show(); }));
         pad.set(it, help);
       }
       function finish() { chime("done"); x.reward(8); const n = nextSet(set.id); put(end, h("h2", {}, "🎉 " + T().setDone), h("div", { class: "row center" }, items[0].kept ? h("a", { class: "btn", href: "#/write/test/" + set.id }, "🧠 " + T().testOf) : null, n ? h("a", { class: "btn-main", href: "#/write/" + n.id }, `${T().nextSet}: ${n.title}`) : h("a", { class: "btn-main", href: "#/write" }, T().all))); end.scrollIntoView({ block: "nearest", behavior: "smooth" }); }

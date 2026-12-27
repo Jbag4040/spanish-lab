@@ -19,5 +19,16 @@ for (const w of Guide.WHO) for (const m of ["idle", "wave", "happy", "sad"]) { c
 ok(sound(Guide.mark()), "the logo");
 /* Dark is the only look: nothing may follow the device's setting. */
 ok(!/prefers-color-scheme/.test(file("css/styles.css") + file("index.html")) && /color-scheme:dark/.test(file("css/styles.css")), "dark only");
+/* The scenes come out in the evening colors, except the pictures an exam asks the learner to describe. */
+for (let i = 0; i < Scenes.size; i++) ok(!/#e4007c/i.test(Scenes.art(i, 0, true)), "in two inks: " + i);
+ok(Guide.current().id === "none", "nobody is chosen at first");
+/* Every picture sign is in the one-color typeface, or is one whose color is its meaning. tools/make-icon-font.py puts new ones in. */
+{
+  const css = file("css/styles.css"), list = css.match(/font-family:Pictures;[^}]*unicode-range:([^}]*)\}/)[1].split(",").map((r) => r.slice(2).split("-").map((x) => parseInt(x, 16)));
+  const has = (c) => list.some(([a, b]) => c >= a && c <= (b || a)), COLOR = "🔴🟠🟡🟢🔵🟣🟤⚫⚪🟥🟧🟨🟩🟦🟪🟫⬛⬜🌈";
+  const dir = require("path").join(__dirname, "../js"), files = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.js$/.test(f) && !/vendor|voices/.test(f));
+  const out = new Set(); for (const f of files) { const t = file("js/" + f); ok(!t.includes("\ufe0f"), f + ": a picture with a variation selector is drawn in color"); for (const c of t) { const n = c.codePointAt(0); if (n > 0x1f2ff && !has(n) && !COLOR.includes(c)) out.add(c); } }
+  ok(!out.size, "not in the typeface of pictures: " + [...out].join(" "));
+}
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

@@ -7,7 +7,7 @@ the template as of commit `db31052` (December 26, 2026), so that improvements ca
 
 | File | Change |
 |---|---|
-| `js/app.js` | `ONLY`: with a single language the first screen asks for a guide, not a language, and the switch disappears |
+| `js/app.js` | `ONLY`: with a single language the first screen has one button, no choice of language, and the switch disappears |
 | `js/app.js`, `ai.js`, `count.js` | `LabAI.on`: without a worker's address the AI tutor and the anonymous counts are not shown at all |
 | `js/app.js` | Writing sheets and writing on the screen may be missing as files, not only as data |
 | `js/voice.js` | Numbers are put together from clips by the pack's `numberWord` pattern; the device's voices are chosen by the pack's `voices` pattern. Before, both were English |
@@ -37,6 +37,17 @@ the same address without touching each other.
 `js/data/strokes.js` (the template's English letters plus the accents, ñ, ü, ¿ and ¡, whose strokes are worked out from the plain letters),
 `js/data/sheets.js`, and the Spanish side of `js/data/missions.js` and `worker/src/worker.js`. `writeviews.js` puts "capital" and "small" before
 the letter's name.
+
+## The look
+
+Made for adults, after the first version felt childish. Two inks, tile blue and marigold, on an evening-blue ground.
+
+- `js/scenes.js` prints every drawing in those two inks (`ink`), always in the evening. The pictures of the speaking exams keep their own colors,
+  because the learner has to say what is in them.
+- Pictures beside words and buttons are line drawings in one color: Noto Emoji, cut down to the signs in use by `tools/make-icon-font.py`. Signs
+  whose color is their meaning (a red circle for *rojo*) stay in color. Write new ones without the variation selector U+FE0F.
+- The guide is off until somebody picks an animal under Me, Settings. The path is a list. Nothing falls from the sky after a lesson.
+- Titles are set in Manuale.
 
 ## Left out
 

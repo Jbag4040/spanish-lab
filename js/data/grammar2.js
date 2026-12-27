@@ -23,7 +23,7 @@ No tuve tiempo.;I didn't have time.
 La fiesta fue muy divertida.;The party was really fun.
 Me dijo la verdad.;He told me the truth.
 ¿Dónde estuviste ayer?;Where were you yesterday?
-= g-was | How things used to be | 🕰️
+= g-was | How things used to be | 🕰
 * For how things were, or what someone used to do: -aba for -ar verbs, -ía for the others. Trabajaba, vivía.
 * Only three verbs are different: era, I was; iba, I went; veía, I saw.
 * The two pasts side by side: dormía cuando llamaste, I was sleeping when you called.
@@ -43,7 +43,7 @@ Todavía no hemos cenado.;We haven't had dinner yet.
 ¿Ha comido usted ceviche?;Have you ever eaten ceviche?
 Mis amigos ya han llegado.;My friends have already arrived.
 He perdido mis llaves.;I've lost my keys.
-= g-ing | What's going on now | ▶️
+= g-ing | What's going on now | ▶
 * Estar + -ando or -iendo: estoy comiendo, I'm eating right now.
 * Only for this moment. For plans use the present or voy a: mañana trabajo.
 Estoy leyendo un libro.;I'm reading a book.
@@ -111,7 +111,7 @@ Me encantaría conocer Perú.;I'd love to see Peru.
 Deberías dormir más.;You should sleep more.
 ¿Qué harías con un millón?;What would you do with a million?
 Dijo que vendría temprano.;He said he would come early.
-= g-had | What had happened before | ⏮️
+= g-had | What had happened before | ⏮
 * Había + -ado or -ido: when I arrived, the train had already left.
 * It steps one further back than the past you're telling.
 Cuando llegué, el tren ya había salido.;When I got there, the train had already left.
@@ -173,7 +173,7 @@ Se vende apartamento con vista al mar.;Apartment with sea view for sale.
 ¿Se te perdió algo?;Have you lost something?
 Aquí se come muy bien.;The food is very good here.
 Se le rompieron los lentes.;His glasses broke.
-= g-passive | It was built, it was done | 🏗️
+= g-passive | It was built, it was done | 🏗
 * Fue + -ado, -ido, matching the thing: el puente fue construido, la casa fue construida. It belongs to news and history.
 * In conversation people turn it round: construyeron el puente, or se construyó en 1910.
 El puente fue construido por ingenieros franceses.;The bridge was built by French engineers.
@@ -181,7 +181,7 @@ La novela fue escrita en la cárcel.;The novel was written in prison.
 Los heridos fueron llevados al hospital.;The injured were taken to the hospital.
 La iglesia se construyó en dos años.;The church was built in two years.
 Fueron contratados mil empleados.;A thousand employees were hired.
-= g-still | Still, about to, start to | ▶️
+= g-still | Still, about to, start to | ▶
 * Seguir + -ando: sigo trabajando, I'm still working. Llevar + time + -ando: llevo dos horas esperando, I've been waiting for two hours.
 * Ponerse a is to start suddenly, estar a punto de to be about to, acabar -ando to end up.
 Llevo dos horas esperando.;I've been waiting for two hours.
@@ -234,7 +234,7 @@ Me gustaría que fueras más puntual.;I'd like you to be more punctual.
 No creía que fuera tan difícil.;I didn't think it would be so hard.
 Mis padres no permitían que saliera de noche.;My parents didn't allow me to go out at night.
 Cerré la puerta para que no entrara el gato.;I closed the door so the cat wouldn't come in.
-= g-told | What people said | 🗨️
+= g-told | What people said | 🗨
 * Moving someone's words into the past moves every verb a step back: "Tengo hambre", dijo que tenía hambre. "Voy a ir", dijo que iba a ir. "Comí", dijo que había comido.
 * An order becomes que + the past switched form: "¡Ven!", me dijo que viniera.
 * Yes-no questions take si: me preguntó si era verdad.
@@ -243,7 +243,7 @@ Me preguntó si quería bailar.;He asked me if I wanted to dance.
 Me dijeron que esperara afuera.;They told me to wait outside.
 Prometió que lo haría.;He promised he would do it.
 Le pregunté cuándo había llegado.;I asked her when she had arrived.
-= g-although | Even if, no matter what | 🌦️
+= g-although | Even if, no matter what | 🌦
 * Aunque + ordinary form states a fact: aunque llueve, salgo. Aunque + switched form shrugs: aunque llueva, salgo, even if it rains.
 * The pairs pase lo que pase, sea como sea and cueste lo que cueste are the same shrug, ready made.
 Aunque llueva, iremos.;Even if it rains, we'll go.

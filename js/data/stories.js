@@ -53,8 +53,8 @@ desayunar|have breakfast
 contra|against`.split("\n").map((l) => l.split("|")).concat(g.GLOSS_MORE || []);
 
   S.add("series", `
-el vecino;neighbor;🏘️;+ vecina, vecinos
-seco;dry;🏜️;adj
+el vecino;neighbor;🏘;+ vecina, vecinos
+seco;dry;🏜;adj
 la caja;box;📦
 el secreto;secret;🤫`);
   g.SERIES = `
@@ -207,10 +207,10 @@ n | Y Canela duerme al sol. | And Canela sleeps in the sun.
   S.add("tail", `
 primero;first;🥇;adj + primer
 el brazo;arm;💪
-arriba;up / upstairs;⬆️;
+arriba;up / upstairs;⬆;
 ochenta;eighty;;
 el limonero;lemon tree;🍋;
-te quiero;I love you;❤️;`);
+te quiero;I love you;❤;`);
   S.names("Vega Tomás Los Salas Capitán Julio Mendoza Rosario Elvira Sanz Amparo Cielo Azul");
   S.index();
 })(typeof window !== "undefined" ? window : globalThis);

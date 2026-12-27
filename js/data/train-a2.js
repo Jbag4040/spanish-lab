@@ -44,7 +44,7 @@ i — ;; You hear it twice, with a pause. Use the pause to cross out one answer.
 ? ¿Dónde van a pasar la noche? ;; Where are they going to spend the evening?
 * 🏠
 - 🎬
-- 🍽️
+- 🍽
 > m2: La biblioteca de la calle Mayor está cerrada hasta el lunes, porque están pintando las paredes. Los libros se pueden devolver en la recepción del museo. ;; The library on Mayor Street is closed until Monday, because the walls are being painted. Books can be returned at the front desk of the museum.
 ? ¿Por qué está cerrada la biblioteca? ;; Why is the library closed?
 * porque la están pintando ;; because it's being painted

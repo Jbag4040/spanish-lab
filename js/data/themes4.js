@@ -19,21 +19,21 @@ varios;several;🔢;+ varias
 alguno;some / any;❔;+ algún, alguna, algunos, algunas
 ninguno;none / not any;🚫;+ ningún, ninguna
 aunque;although;🤷
-por eso;that's why;➡️
+por eso;that's why;➡
 mientras;while;⏳
-durante;during;🕰️
+durante;during;🕰
 sobre;on / about;📘
-contra;against;⚔️
-según;according to;🗣️
+contra;against;⚔
+según;according to;🗣
 pronto;soon;🔜
 quizás;maybe;🤔
 el mío;mine;🙋;+ mío, mía, míos, mías, la mía
-usar;use;🛠️;v
+usar;use;🛠;v
 elegir;choose;👉;v elijo eliges elige elegimos eligen
 recordar;remember;🧠;v:ue
 olvidar;forget;🫥;v
 cambiar;change;🔄;v
-llevarse;take (with you);🛍️;v
+llevarse;take (with you);🛍;v
 == lines
 Son casi las doce.;It's almost twelve.
 Esta sopa tiene demasiada sal.;This soup has too much salt.
@@ -92,14 +92,14 @@ la nariz;nose;👃;+ narices
 la boca;mouth;👄
 la oreja;ear;👂
 el cuello;neck;🧣
-el dedo;finger;☝️
+el dedo;finger;☝
 la rodilla;knee;🦵
-la piel;skin;🖐️
-el corazón;heart;❤️;+ corazones
+la piel;skin;🖐
+el corazón;heart;❤;+ corazones
 el bigote;mustache;🥸
 rizado;curly;➰;adj
 liso;straight (hair);💇;adj
-corto;short (not long);✂️;adj
+corto;short (not long);✂;adj
 castaño;brown (hair, eyes);🟤;adj
 calvo;bald;👨‍🦲;adj
 débil;weak;🪫;+ débiles
@@ -167,7 +167,7 @@ trabajador;hardworking;💪;+ trabajadora, trabajadores, trabajadoras
 flojo;lazy;🦥;adj
 paciente;patient;🧘;+ pacientes
 callado;quiet;🤐;adj
-hablador;talkative;🗣️;+ habladora, habladores, habladoras
+hablador;talkative;🗣;+ habladora, habladores, habladoras
 gracioso;funny;😂;adj
 honesto;honest;🤝;adj
 valiente;brave;🦁;+ valientes
@@ -247,16 +247,16 @@ el conejo;rabbit;🐇
 el oso;bear;🐻
 el león;lion;🦁;+ leones
 el mono;monkey;🐒
-la araña;spider;🕷️
+la araña;spider;🕷
 la abeja;bee;🐝
 la mariposa;butterfly;🦋
 el mosquito;mosquito;🦟
 el bosque;forest;🌲
 la selva;jungle;🌴
-el lago;lake;🏞️
+el lago;lake;🏞
 la tierra;earth / land;🌍
 el miedo;fear;😨
-peligroso;dangerous;☠️;adj
+peligroso;dangerous;☠;adj
 cuidar;take care of;🤲;v
 == lines
 ¿Tienes alguna mascota?;Do you have any pets?
@@ -317,11 +317,11 @@ limpiar;clean;🧽;v
 lavar;wash;🧺;v
 barrer;sweep;🧹;v
 planchar;iron;👔;v
-ordenar;tidy up;🗄️;v
+ordenar;tidy up;🗄;v
 tirar;throw away;🚮;v
 arreglar;fix;🔧;v
-funcionar;work (of a machine);⚙️;v
-la basura;trash;🗑️
+funcionar;work (of a machine);⚙;v
+la basura;trash;🗑
 la escoba;broom;🧹
 la lavadora;washing machine;🌀
 roto;broken;💔;adj
@@ -332,11 +332,11 @@ el balcón;balcony;🌇;+ balcones
 el espejo;mirror;🪞
 el clóset;closet;🚪;+ clósets
 la ducha;shower;🚿
-el mueble;piece of furniture;🛋️;+ muebles
+el mueble;piece of furniture;🛋;+ muebles
 la luz;light;💡;+ luces
 el ruido;noise;🔊
 la planta;plant;🪴
-alquilar;rent;🏘️;v
+alquilar;rent;🏘;v
 mudarse;move (to another home);📦;v
 == lines
 Limpio~limpiar la casa los sábados.;I clean the house on Saturdays.
@@ -395,27 +395,27 @@ Drive is manejar in most of Latin America, conducir in Spain. Everyone understan
 Directions come as commands: siga derecho, doble a la izquierda, cruce la calle.
 == words
 manejar;drive;🚗;v
-la moto;motorcycle;🏍️;+ motos
+la moto;motorcycle;🏍;+ motos
 el camión;truck;🚚;+ camiones
 el barco;boat / ship;⛵
-el conductor;driver;🧑‍✈️;+ conductora, conductores
+el conductor;driver;🧑‍✈;+ conductora, conductores
 el tráfico;traffic;🚦
 el semáforo;traffic light;🚦
-la carretera;highway / road;🛣️
+la carretera;highway / road;🛣
 la gasolina;gas (for a car);⛽
-el camino;way / path;🛤️
+el camino;way / path;🛤
 el kilómetro;kilometer;📏
 el asiento;seat;💺
 la licencia;license;🪪
-el casco;helmet;⛑️
+el casco;helmet;⛑
 cruzar;cross;🚸;v
-doblar;turn (a corner);↩️;v
-seguir;go on / follow;➡️;v sigo sigues sigue seguimos siguen
-subir;go up / get on;⬆️;v
-bajar;go down / get off;⬇️;v
+doblar;turn (a corner);↩;v
+seguir;go on / follow;➡;v sigo sigues sigue seguimos siguen
+subir;go up / get on;⬆;v
+bajar;go down / get off;⬇;v
 pasar;pass / happen;➿;v
 parar;stop;🛑;v
-estacionar;park;🅿️;v
+estacionar;park;🅿;v
 el centro comercial;mall;🏬;+ centros comerciales
 == lines
 Voy al trabajo en moto.;I go to work by motorcycle.
@@ -494,7 +494,7 @@ amargo;bitter;😖;adj
 vegetariano;vegetarian;🥗;adj
 asado;grilled / roasted;🔥;adj
 la lata;can;🥫
-servir;serve;🍽️;v:i
+servir;serve;🍽;v:i
 la orden;order;📝;+ órdenes
 == lines
 Dos tacos de pollo, por favor.;Two chicken tacos, please.
@@ -555,7 +555,7 @@ With jobs there's no un or una: soy ingeniero, es periodista. Add it only with a
 el ingeniero;engineer;👷;+ ingeniera, ingenieros
 el periodista;reporter;📰;+ la periodista, periodistas
 el bombero;firefighter;🚒;+ bombera
-el vendedor;salesperson;🛍️;+ vendedora, vendedores
+el vendedor;salesperson;🛍;+ vendedora, vendedores
 el peluquero;hairdresser;💇;+ peluquera
 el empleado;employee;🧑‍💼;+ empleada
 el gerente;manager;👔;+ la gerente, gerentes
@@ -566,8 +566,8 @@ la entrevista;interview;🎤
 el puesto;position / job;🪑
 la experiencia;experience;📈
 la reunión;meeting;👥;+ reuniones
-el horario;schedule;🗓️
-las vacaciones;vacation;🏖️
+el horario;schedule;🗓
+las vacaciones;vacation;🏖
 el contrato;contract;📄
 desempleado;unemployed;🚫;adj
 conseguir;get / manage to get;🎯;v consigo consigues consigue conseguimos consiguen
@@ -629,8 +629,8 @@ Hace + time + the past is "ago": hace dos años, two years ago. Acabo de + verb 
 Madrugada is the time from midnight until dawn. English has no word for it.
 == words
 anoche;last night;🌃
-pasado;last (week, year);⏮️;adj
-el momento;moment;⏱️
+pasado;last (week, year);⏮;adj
+el momento;moment;⏱
 la época;time (period);🏺
 el siglo;century;💯
 el futuro;future;🔮
@@ -641,7 +641,7 @@ rápidamente;quickly;💨
 normalmente;normally;📆
 por fin;at last;🏁
 enseguida;right away;⚡
-acabar de;have just;✔️;+ acabo de, acabas de, acaba de, acabamos de, acaban de
+acabar de;have just;✔;+ acabo de, acabas de, acaba de, acabamos de, acaban de
 volver a;do again;🔂;+ vuelvo a, vuelves a, vuelve a, volvemos a, vuelven a, volví a, volvió a
 dejar de;stop (doing);✋;+ dejo de, dejas de, deja de, dejé de, dejó de, dejar~de
 tardar;take (time);🐌;v

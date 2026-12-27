@@ -7,7 +7,7 @@
   /** Fill a box: lists inside lists are fine, and nothing is shown for what is missing. */
   const put = (box, ...kids) => box.replaceChildren(...kids.flat(9).filter((k) => k !== null && k !== undefined && k !== false));
   const GROUPS = { sound: ["chant", "mouth", "vowels"], join: ["spell", "ladder", "tones", "ends", "cluster"], ear: ["twins", "air", "buzz", "long"], fast: ["rush", "twist", "walk"] };
-  const ICON = { chant: "🔤", mouth: "👄", vowels: "🗺️", spell: "🧱", ladder: "🪜", tones: "🎼", ends: "🔚", cluster: "🔗", twins: "👂", air: "💨", buzz: "🐝", long: "📏", rush: "⏱️", twist: "👅", walk: "🎧" };
+  const ICON = { chant: "🔤", mouth: "👄", vowels: "🗺", spell: "🧱", ladder: "🪜", tones: "🎼", ends: "🔚", cluster: "🔗", twins: "👂", air: "💨", buzz: "🐝", long: "📏", rush: "⏱", twist: "👅", walk: "🎧" };
   g.drillViews = (x) => {
     const { h, btn, main, t, L, course, state, save, speak, chime, rom } = x, { Voice, Phones, Tones, Mouth } = g;
     const D = () => g.DRILLS[course()], T = () => t().dr, has = (id) => !!(D()[id] || (id === "walk" && D().chant));
@@ -23,7 +23,7 @@
     const page = (id, ...kids) => h("div", { class: "col pad wide drill" }, h("p", {}, h("a", { href: "#/drills" }, "← " + T().title)), h("h1", {}, `${ICON[id]} ${T().kinds[id][0]}`), h("p", { class: "lead" }, T().kinds[id][1]), kids);
 
     /* ── the list ── */
-    const card = () => h("a", { class: "bigcard", href: "#/drills" }, h("span", { class: "bigicon", "aria-hidden": "true" }, "🗣️"), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub)));
+    const card = () => h("a", { class: "bigcard", href: "#/drills" }, h("span", { class: "bigicon", "aria-hidden": "true" }, "🗣"), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub)));
     function menu() {
       return h("div", { class: "col pad wide" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), h("h1", {}, T().title), h("p", { class: "lead" }, T().intro),
         Object.entries(GROUPS).map(([gid, ids]) => [h("h2", {}, T().groups[gid]), h("div", { class: "shelf" }, ids.filter((id) => has(id) && T().kinds[id][0]).map((id) => { const [n, b] = record_(id); return h("a", { class: "shelfcard", href: "#/drills/" + id }, h("span", { "aria-hidden": "true" }, ICON[id]), h("b", {}, T().kinds[id][0]), h("small", {}, T().kinds[id][1], n ? h("i", { class: "didit" }, `${T().times(n)}${["twins", "spell", "ladder", "ends", "air", "long", "buzz"].includes(id) && b ? ", " + T().best(b + "%") : ""}`) : null)); }))]));
@@ -34,18 +34,18 @@
     function echo(it, { judge, max = 3, patience = 5, onSaid } = {}) {
       const mine = turn, status = h("p", { class: "verdict", role: "status" }, " "), vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), after = h("div", { class: "row center" });
       const play = (url) => { Voice.stop(); return new Promise((r) => { const a = new Audio(url); a.onended = a.onerror = r; a.play().catch(r); }); };
-      const rec = btn("🎙️ " + T().rec, async () => {
+      const rec = btn("🎙 " + T().rec, async () => {
         Voice.stop(); rec.disabled = true; after.replaceChildren(); status.className = "verdict"; status.textContent = " ";
         let r = null;
         try { r = await g.Sound.record(max, { patience, even: !judge, ready: () => { status.textContent = T().micNow; }, live: (_, n) => { vu.firstChild.style.width = n + "%"; } }); } catch (e) { status.textContent = e && e.message === "none" ? T().micNone : T().micBlocked; rec.disabled = false; if (onSaid) onSaid(null); return; }
         if (mine !== turn) return;
-        vu.firstChild.style.width = "0"; rec.disabled = false; rec.textContent = "🎙️ " + T().recAgain; urls.push(r.url); status.textContent = " ";
+        vu.firstChild.style.width = "0"; rec.disabled = false; rec.textContent = "🎙 " + T().recAgain; urls.push(r.url); status.textContent = " ";
         put(after, btn("▶ " + T().mine, () => play(r.url), "btn"), btn("▶ " + T().model, () => say(it), "btn"), btn("⇄ " + T().both, async () => { await say(it); await Voice.wait(250); if (mine === turn) await play(r.url); }, "btn"));
         const v = judge ? judge(r) : null;
         if (v) { status.className = "verdict " + (v[0] === null ? "" : v[0] ? "good" : "near"); status.textContent = v[1]; if (v[0]) chime("right"); }
         if (onSaid) onSaid(r, v);
       }, "btn mic");
-      return h("div", { class: "echo" }, h("div", { class: "row center" }, btn("🔊 " + T().listen, () => say(it), "btn"), btn("🐢 " + T().slow, () => say(it, { slow: true }), "btn"), rec), vu, status, after);
+      return h("div", { class: "echo" }, h("div", { class: "row center" }, btn("🔊 " + T().listen, () => say(it), "btn"), btn(T().slow, () => say(it, { slow: true }), "btn"), rec), vu, status, after);
     }
 
     /** Plays a list, with time after each to repeat it. show(i) marks the one being said. Resolves to true at the end. */

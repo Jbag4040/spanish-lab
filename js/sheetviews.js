@@ -17,7 +17,7 @@
     const paperHere = () => { let r = ""; try { r = new Intl.Locale(navigator.language).maximize().region || ""; } catch (e) { /* unknown */ } return /^(US|CA|MX|PH|CO|CL|VE|CR|PA|GT)$/.test(r) ? "letter" : "a4"; };
 
     /* ── the shelf ── */
-    const card = () => h("a", { class: "bigcard", href: "#/sheets" }, h("span", { class: "bigicon", "aria-hidden": "true" }, "✍️"), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub)));
+    const card = () => h("a", { class: "bigcard", href: "#/sheets" }, h("span", { class: "bigicon", "aria-hidden": "true" }, "✍"), h("span", {}, h("b", {}, T().title), h("small", {}, T().sub)));
     function shelf() {
       const all = Sheets.kinds(L().id), book = (g.WORKBOOKS || {})[L().id];
       return h("div", { class: "col pad wide" }, back("#/letters", t().letters), h("h1", {}, T().title), h("p", { class: "lead" }, T().intro),
@@ -71,7 +71,7 @@
       const root = h("div", { class: "col pad wide sheetpage" }, back("#/sheets", T().back), h("h1", { class: "noprint" }, `${kind.icon} ${T().kinds[id][0]}`), h("p", { class: "lead noprint" }, T().kinds[id][1]),
         h("div", { class: "picks noprint" }, uses("L") ? choose(T().letters, id === "dictation" ? sets.filter((s) => !lists[s[0]]) : sets, o.set, (v) => { o.set = v; }) : null, uses("W") ? choose(T().wordsOf, D().words.map((w, i) => [i, w.title]), o.word, (v) => { o.word = Number(v); }) : null, uses("S") ? choose(T().size, Object.entries(T().sizes), o.size, (v) => { o.size = v; }) : null, choose(T().paper, Object.entries(T().papers), o.paper, (v) => { o.paper = v; })),
         area ? h("label", { class: "noprint" }, h("span", { class: "muted small" }, T().ownLabel), area) : null,
-        h("div", { class: "row noprint" }, main("✏️ " + W().fill, () => { fill(!root.classList.contains("filling")); }), btn("🖨️ " + T().print, () => { g.Voice.stop(); g.print(); }, "btn"), uses("N") ? btn("🔀 " + T().fresh, () => { seed = 1 + Math.floor(Math.random() * 98); draw(); }, "btn") : null),
+        h("div", { class: "row noprint" }, main("✏ " + W().fill, () => { fill(!root.classList.contains("filling")); }), btn("🖨 " + T().print, () => { g.Voice.stop(); g.print(); }, "btn"), uses("N") ? btn("🔀 " + T().fresh, () => { seed = 1 + Math.floor(Math.random() * 98); draw(); }, "btn") : null),
         play, bar, info, papers, size);
       filled = () => root.classList.contains("filling");
       draw();
