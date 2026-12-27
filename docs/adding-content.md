@@ -11,7 +11,8 @@ A theme is one block of text in `js/data/themes*.js`; the top of `themes1.js` ex
 4. `npm test`. It says which word is missing from the dictionary, which is used before it is taught, and what is not Latin American.
 5. `python3 tools/voice/make_voice.py` makes only the recordings that are missing, and lists the doubtful ones in `tools/voice/doubtful.csv`.
 
-For level A2, add the level in `js/data/goals.js` with the title of its last section, and its themes after "Making plans".
+For level B1, add the level in `js/data/goals.js` with the title of its last section, and its themes after the A2 exam, in the order of the template's
+`js/lang/th.js`.
 
 ## How words are written
 

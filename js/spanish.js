@@ -103,6 +103,41 @@
   }
   const SELF = ["me", "te", "se", "nos", "se"];
 
+  /* ── past, going on, and asking: the forms A2 needs, for every verb ── */
+  const PAST = { seguir: "seguí seguiste siguió seguimos siguieron", conseguir: "conseguí conseguiste consiguió conseguimos consiguieron", ser: "fui fuiste fue fuimos fueron", ir: "fui fuiste fue fuimos fueron", dar: "di diste dio dimos dieron", ver: "vi viste vio vimos vieron", hacer: "hice hiciste hizo hicimos hicieron", decir: "dije dijiste dijo dijimos dijeron", traer: "traje trajiste trajo trajimos trajeron", "reír": "reí reíste rio reímos rieron", "sonreír": "sonreí sonreíste sonrió sonreímos sonrieron", "oír": "oí oíste oyó oímos oyeron" };
+  const STEM = { estar: "estuv", tener: "tuv", poder: "pud", poner: "pus", saber: "sup", querer: "quis", venir: "vin", haber: "hub", andar: "anduv" };
+  const DONE = { hacer: "hecho", decir: "dicho", ver: "visto", escribir: "escrito", abrir: "abierto", poner: "puesto", volver: "vuelto", devolver: "devuelto", romper: "roto", morir: "muerto", "freír": "frito", ir: "ido" };
+  const GOING = { seguir: "siguiendo", conseguir: "consiguiendo", ir: "yendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", "reír": "riendo", "oír": "oyendo" };
+  const ASK = { ir: "vaya vayan", ser: "sea sean", estar: "esté estén", dar: "dé den", saber: "sepa sepan" }, DO = { hacer: "haz", decir: "di", poner: "pon", salir: "sal", tener: "ten", venir: "ven", ir: "ve" };
+  /** What a verb can also look like. five: its present; the vowel that changes in it changes here too. */
+  function later(verb, five) {
+    const self = /se$/.test(verb), base = verb.replace(/se$/, ""), kind = plain(base).slice(-2, -1), stem = base.slice(0, -2), vowel = /[aeiouáéíóú]$/.test(stem) && !/[gq]u$/.test(stem);
+    const bare = five.map((f) => f.split(" ").pop()), narrow = kind === "i" ? (/(ie|i)[^aeiou]+(e|o)$/.test(bare[0]) && /e[^aeiou]+$/.test(stem) ? stem.replace(/e([^aeiou]+)$/, "i$1") : /o[^aeiou]+$/.test(stem) && /ue/.test(bare[0]) ? stem.replace(/o([^aeiou]+)$/, "u$1") : stem) : stem;
+    const soft = stem.replace(/c$/, "qu").replace(/g$/, "gu").replace(/z$/, "c");
+    const past = PAST[base] ? PAST[base].split(" ") : STEM[base] ? ["e", "iste", "o", "imos", "ieron"].map((e) => STEM[base] + e) : kind === "a" ? [soft + "é", stem + "aste", stem + "ó", stem + "amos", stem + "aron"]
+      : vowel ? [stem + "í", stem + "íste", stem + "yó", stem + "ímos", stem + "yeron"] : [stem + "í", stem + "iste", narrow + "ió", stem + "imos", narrow + "ieron"];
+    const was = base === "ser" ? ["era", "eras", "era", "éramos", "eran"] : base === "ir" ? ["iba", "ibas", "iba", "íbamos", "iban"] : base === "ver" ? ["veía", "veías", "veía", "veíamos", "veían"] : kind === "a" ? ["aba", "abas", "aba", "ábamos", "aban"].map((e) => stem + e) : ["ía", "ías", "ía", "íamos", "ían"].map((e) => stem + e);
+    const done = DONE[base] || stem + (kind === "a" ? "ado" : vowel ? "ído" : "ido"), going = GOING[base] || (kind === "a" ? stem + "ando" : vowel ? stem + "yendo" : narrow + "iendo");
+    const ask = ASK[base] ? ASK[base].split(" ") : (() => { const r = bare[0].replace(/o$/, ""), x = kind === "a" ? r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/z$/, "c") + "e" : r + "a"; return [x, x + "n"]; })();
+    const mine = (list) => (self ? list.map((f, i) => SELF[i] + " " + f) : list);
+    const out = [...mine(past), ...mine(was), done, going, ...ask, ask[0] + "s"];
+    if (DO[base]) out.push(DO[base]);
+    /* With the little words at the end: verlo, dígame, siéntese, ayúdame, mirándolo. */
+    const strong = (f) => {
+      if (/[áéíóú]/.test(f)) return f;
+      const parts = split(f), at = stress(f), flat = (l) => l.flat().map((x) => x.v || x.c).join(""), syl = parts[at], lead = syl.slice(0, syl.findIndex((x) => x.v)), i = flat(parts.slice(0, at)).length + flat([lead]).length, rest = syl.find((x) => x.v).v, m = rest.match(/[aeo]/) || rest.match(/[iu](?!.*[iu])/);
+      return m ? f.slice(0, i + m.index) + { a: "á", e: "é", i: "í", o: "ó", u: "ú" }[m[0]] + f.slice(i + m.index + 1) : f;
+    };
+    const little = self ? ["me", "te", "se", "nos"] : ["me", "te", "lo", "la", "los", "las", "le", "les", "nos"], tu = DO[base] || bare[2];
+    for (const x of little) {
+      out.push(base + x, strong(going) + x);
+      const many = (f) => split(f).length > 1;
+      if (x !== "te" || self) { out.push((many(ask[0]) ? strong(ask[0]) : plain(ask[0])) + x, strong(ask[1]) + x); }
+      if (x !== "se") out.push((many(tu) ? strong(tu) : tu) + x);
+    }
+    return out;
+  }
+
   /* ── numbers ── */
   const ONES = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve".split(" ");
   const TENS = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"], HUNDREDS = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
@@ -120,6 +155,9 @@
   const WORDS = new Map(), TOPICS = {}, FORMS = new Map(), NAMES = new Set();
   const RUN = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:~[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)?/g;
   let longest = 1;
+  const MORE = [];
+  /** Forms of a word that no rule makes: forms("morir", "murió, murieron"). */
+  const forms = (key, list) => MORE.push([key, list.split(",").map((x) => x.trim())]);
   const form = (f, key) => { if (!FORMS.has(f)) FORMS.set(f, key); longest = Math.max(longest, f.split(" ").length); };
   /** Words of a topic, one on each line:  Spanish ; English ; picture ; kind
    * A noun is written with its article: "la casa". kind: adj, or v (a regular verb), v:ue, v:ie, v:i (the vowel changes), or v with the
@@ -147,6 +185,8 @@
   function index() {
     for (const w of TOPICS.core || []) { WORDS.delete(w.key); WORDS.set(w.key, w); } /* little words stand last in lists */
     FORMS.clear(); longest = 1; for (const w of WORDS.values()) if (w.key === w.es) { FORMS.set(w.es.toLowerCase(), w.key); longest = Math.max(longest, w.es.split(" ").length); } for (const w of WORDS.values()) for (const f of w.forms || []) form(f, w.key);
+    for (const w of WORDS.values()) if (w.verb && w.key === w.es) for (const f of later(w.es, w.verb)) form(f, w.key);
+    for (const [k, list] of MORE) for (const f of list) form(f, k);
   }
   /** A text in pieces: { t, k } for a word, k being the dictionary word it is a form of (or itself, if there is none), and { t, sep: true }
    * between words. Words that belong together ("buenos días", "me levanto") are one piece. */
@@ -175,5 +215,5 @@
   /** Words of a sentence that are neither in the dictionary nor a name: the tests want none. */
   const strangers = (t) => split_(t).filter((x) => !x.sep && !x.known && !NAMES.has(x.t) && !NAMES.has(x.t.toLowerCase())).map((x) => x.t);
 
-  g.Spanish = { plain, syllables, stress, beats, sounds, plural, adjective, present, number, add, index, split: split_, clean, wordsOf, strangers, names: (s) => s.split(" ").forEach((n) => NAMES.add(n)), WORDS, TOPICS, FORMS, NAMES };
+  g.Spanish = { plain, syllables, stress, beats, sounds, plural, adjective, present, later, forms, number, add, index, split: split_, clean, wordsOf, strangers, names: (s) => s.split(" ").forEach((n) => NAMES.add(n)), WORDS, TOPICS, FORMS, NAMES };
 })(typeof window !== "undefined" ? window : globalThis);

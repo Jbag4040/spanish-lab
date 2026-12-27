@@ -4,6 +4,7 @@
  *   words   Spanish ; English ; picture ; kind        (js/spanish.js explains the kinds)
  *   lines   Spanish ; English
  *   talk    f or m ; Spanish ; English                talk2   the second conversation
+ *   more    sentences that bring the words back (for the first themes these stand in more.js)
  *   ask     one question about each conversation:     question | right | wrong | wrong
  * "word~key" says which dictionary word is meant when two are spelled alike; the part after ~ is never shown.
  * Reword freely and add at the end of a list, but take nothing out: progress is stored by a word's name and a sentence's place.
@@ -20,6 +21,7 @@
     const line = ([es, en]) => ({ es, en }), said = ([who, es, en]) => ({ who, es, en });
     g.THEMES.push({ id, title: { en: title }, icon, topics: [id], sentences: rows(part.lines).map(line), talk: rows(part.talk).map(said), more: [rows(part.talk2).map(said)] });
     g.CANS.es[title] = part.can; g.CULTURE.es[id] = part.note;
+    if (part.more) g.THEMES[g.THEMES.length - 1].extra = rows(part.more).map(line);
     part.ask.split("\n").forEach((l, i) => { const [q, ...a] = l.split("|").map((x) => x.trim()); g.LISTENQ.es.set(`${id}.${i}`, { q, a }); });
   };
   const theme = g.addTheme;

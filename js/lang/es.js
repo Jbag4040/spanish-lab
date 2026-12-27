@@ -59,6 +59,8 @@
       const pairs = (id, title, from, to, tip) => ({ id, title, icon: "👂", tip, items: PAIRS.slice(from, to).map((p) => add({ id: `es.p.${p.a}-${p.b}`, kind: "pair", a: p.a, b: p.b, why: p.why })) });
       const lesson = (id, ...more) => sec(theme(id).title.en, [...themeLessons(theme(id)), ...more]);
 
+      /* The order of the template (js/lang/th.js in Thai Lab). Describing, clothes, health, weather, restaurant and free time come in A1
+       * here, because the official Spanish exam at A1 (DELE) asks for them. */
       lesson("hello");
       sec("Read Spanish aloud", reads.slice(0, 4), true);
       lesson("people", gram("s-gender"));
@@ -69,12 +71,22 @@
       lesson("home", gram("s-ser-estar"));
       lesson("travel", gram("s-question"));
       lesson("time", gram("s-reflexive"));
-      themes("small about1");
+      themes("small relatives numbers2 market kitchen");
       sec("How sentences work", ["s-ar", "s-er", "s-no", "s-mio", "s-tener"].map(gram));
-      themes("describe health clothes town restaurant weather free market");
+      themes("town routine dates countries signs1 about1 school1 describe clothes health weather restaurant free");
       sec("Say more", ["s-stem", "s-compare", "s-going"].map(gram));
       themes("plans");
-      sec("Stories", STORIES.map(tale), true);
+      const ready = (level, list) => sec(`Get ready for the ${level} exam`, [...list.map(gram), ...b.train(level)]);
+      ready("A1", ["s-lo", "s-rules", "s-que"]);
+      themes("useful looks personality animals2 housework");
+      sec("What happened", ["g-past", "g-past2", "g-do"].map(gram));
+      themes("transport food2 jobs now2");
+      sec("How things were", ["g-was", "g-ing", "g-have"].map(gram));
+      themes("doing describe3 feel2 help2 speak3");
+      sec("Building sentences", ["g-selo", "g-as"].map(gram));
+      themes("move3 thing3 trip2 past2");
+      ready("A2", ["g-join"]);
+      sec("Reading and stories", STORIES.map(tale), true);
     },
 
     asks: {

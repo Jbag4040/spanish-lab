@@ -19,14 +19,26 @@ same way of teaching, with a new language, new pictures, new guides, new voices 
 
 | | |
 |---|---|
-| **Path** | 345 lessons and 228 short practice lessons in 30 sections, all at level A1 |
-| **Words** | 577; 9 in 10 come back in at least three different sentences |
-| **Conversations** | 36, each with a role to take |
+| **Path** | 821 lessons and 559 short practice lessons in 71 sections, from zero to the end of A2, in the order of the template |
+| **Words** | 1,199; 95 in 100 come back in at least three different sentences |
+| **Conversations** | 88, each with a role to take |
+| **Exams** | A full practice exam for A1 and for A2, in the shape of DELE, the official exam, each after its own training |
 | **Reading** | 6 short stories and 10 episodes of one long one |
-| **Grammar** | 14 short lessons, plus notes where English speakers go wrong |
-| **Culture** | 18 notes |
-| **Voices** | 2,178 recordings in four voices, about 23 MB |
+| **Grammar** | 26 short lessons, plus notes where English speakers go wrong |
+| **Culture** | 44 notes |
+| **Voices** | 4,282 recordings in four voices, about 45 MB |
 
+### Does it cover A1 and A2?
+
+Measured, not guessed; `node tests/covertest.js 1` prints it again.
+
+| | A1 | A2 |
+|---|:---:|:---:|
+| Words of the practice exam that are taught before it | 98% | 98% |
+| Kinds of task in the exam that are trained before it | all | all |
+
+The practice exams were written for this course from the published exam guides, so this shows that the course teaches what they ask for. It is not proof
+that a learner passes the real exam: nobody has tried that yet.
 
 - **Strong syllables you can see.** Every word shows its beats, a big circle for the strong one, and how it sounds to someone who
   reads English: *guitarra*, ghee-TAH-rrah. Both are worked out from the spelling (`js/spanish.js`).
@@ -45,17 +57,16 @@ same way of teaching, with a new language, new pictures, new guides, new voices 
 - **No native speaker has reviewed the Spanish.** It was written by an AI model (Claude) and checked by rules: every word is in the
   dictionary, is taught before it is used, and belongs to one variety. That finds errors, not awkward sentences. Start with the first
   three themes in `js/data/themes1.js`; what is corrected there will not be repeated in later ones.
-- **The voices are made by computer**: three open models, four voices. A Spanish speech recognizer listened to every recording: about 94% came back as written or nearly so. The other 128, mostly single
+- **The voices are made by computer**: three open models, four voices. A Spanish speech recognizer listened to every recording: about 96% came back as written or nearly so. The other 168, mostly single
   syllables and very short words, are listed in `tools/voice/doubtful.csv` and are the first to check by ear. The app has a page for marking clips by ear (`#/check`).
 - **How much people learn with it has not been measured**, and it has not been tried on real phones.
-- It ends at A1. A learner at the end knows about 570 words and can manage simple, friendly conversations.
+- It ends at A2. The template goes on to B2.
 
 ## Not here yet
 
 | Part | Why |
 |---|---|
-| Levels A2 to B2 | The next themes. `docs/adding-content.md` says how to write one |
-| Practice exam | It should follow DELE A1. The exam reader still needs its change for a new pair of languages (`js/exams.js`) |
+| Levels B1 and B2 | The next 45 themes of the template. `docs/adding-content.md` says how to write one |
 | AI tutor | Its worker speaks only Thai and English. With a Spanish worker's address in `js/ai.js` and in the content policy in `index.html`, and `js/aiviews.js` and `js/data/missions.js` from Thai Lab, it comes back |
 | Handwriting | Left out on purpose: these are the letters the learner already writes |
 

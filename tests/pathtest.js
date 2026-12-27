@@ -7,7 +7,7 @@ let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
 
 const ids = new Set();
-for (const l of lessons) { ok(!ids.has(l.id), "duplicate lesson " + l.id); ids.add(l.id); ok(l.title && l.icon && (l.kind === "story" ? l.read : l.items.length) && l.items.every(Boolean), "empty lesson " + l.id); if (l.kind !== "story") for (const audio of [false, true]) ok(Quiz.lesson(l, audio, [], [...l.items]).every(Boolean), l.id + " steps"); }
+for (const l of lessons) { ok(!ids.has(l.id), "duplicate lesson " + l.id); ids.add(l.id); ok(l.title && l.icon && (l.kind === "story" ? l.read : l.kind === "train" || l.items.length) && l.items.every(Boolean), "empty lesson " + l.id); if (l.kind !== "story") for (const audio of [false, true]) ok(Quiz.lesson(l, audio, [], [...l.items]).every(Boolean), l.id + " steps"); }
 Quiz.setMic(true);
 for (const it of Quiz.items.values()) for (const audio of [true, false]) for (const v of [0, 1, 2, 3, 4, 5, 6]) {
   const q = Quiz.question(it, audio, v);

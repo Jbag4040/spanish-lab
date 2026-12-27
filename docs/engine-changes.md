@@ -14,6 +14,8 @@ the template as of commit `db31052` (December 26, 2026), so that improvements ca
 | `js/voice.js`, `voicekey.js` | Four voices take turns over words and sentences, instead of two |
 | `js/quiz.js` | A typed answer that is nearly one of several right ones ("la casa / casa") now gets the hint "very close"; `¿¡«»` are ignored like other marks |
 | `js/path.js` | `closeBy: true` in a pack: words such as *but*, *with* and *already* are taught just before the first sentences that use them, not in one long list |
+| `js/path.js` | An extra sentence marked `light` is practiced in its lesson but does not join the memory schedule, so that many extra sentences do not make the daily review longer |
+| `js/exams.js` | Pass marks of A1 and A2 are those of DELE: 60%, in two pairs of papers |
 | `js/drills.js` | The hands-free drill offers only the sets a language has. Before, it failed without the ladder of syllables or the clusters |
 | `js/reader.js` | Only the measuring is left. Splitting a text into words belongs to the pack |
 | `tools/check-pack.js` | Interface texts are compared with one set |
@@ -31,4 +33,4 @@ the same address without touching each other.
 
 ## Left out
 
-`thai.js`, `aiviews.js`, `hand.js`, `pad.js`, `sheets.js`, `sheetviews.js`, `writeviews.js`, the worker, the exams and the workbooks.
+`thai.js`, `aiviews.js`, `hand.js`, `pad.js`, `sheets.js`, `sheetviews.js`, `writeviews.js`, the worker, the exams of B1 and B2, and the workbooks.

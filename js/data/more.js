@@ -132,10 +132,13 @@ El tren es más rápido que el autobús.;The train is faster than the bus.
 Este hotel es mejor.;This hotel is better.
 Hoy hace menos calor.;It's less hot today.
 El té es más barato que el café.;Tea is cheaper than coffee.
-Mi español es mejor ahora.;My Spanish is better now.`.trim().split(/^= /m).filter(Boolean).map((b) => {
+Mi español es mejor ahora.;My Spanish is better now.`.trim();
+  /** Lessons written as above, as a list. */
+  g.grammarOf = (text) => text.trim().split(/^= /m).filter(Boolean).map((b) => {
     const [head, ...rest] = b.trim().split("\n"), [id, title, icon] = head.split(" | ");
     return { id, title, icon, notes: rest.filter((l) => l.startsWith("* ")).map((l) => l.slice(2)), sentences: rest.filter((l) => l && !l.startsWith("* ")).map((l) => { const [es, en] = l.split(";"); return { es, en }; }) };
   });
+  g.GRAMMAR = g.grammarOf(g.GRAMMAR);
   S.add("grammar", `
 menos;less;➖;
 le gusta;he likes / she likes;💛;+ le gustan

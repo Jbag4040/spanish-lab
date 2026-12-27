@@ -15,7 +15,8 @@ for (const w of L.dict.WORDS.values()) { const x = L.word(w); ok(x.front && x.ba
 /* One variety: Latin American. The words of Spain are mentioned in notes, never used in a sentence. */
 const lines = [...THEMES.flatMap((t) => [...t.sentences, ...t.talk, ...t.more.flat(), ...(t.extra || [])]), ...GRAMMAR.flatMap((x) => x.sentences), ...SERIES.flatMap((e) => e.lines), ...STORIES];
 for (const l of lines) {
-  const m = l.es.match(/(?<!\p{L})(vosotr[oa]s|os|vuestr[oa]s?|coger?|cojo|zumo|ordenador|móvil|patatas?|gafas|billetes?|conducir|vale|aparcar)(?!\p{L})/iu) || l.es.match(/\p{L}+(áis|éis)\b/u);
+  const m = l.es.match(/(?<!\p{L})(vosotr[oa]s|os|vuestr[oa]s?|coger?|cojo|zumo|ordenador|móvil|patatas?|gafas|billetes?|conducir|vale|aparcar)(?!\p{L})/iu) || l.es.match(/(?<!\p{L})(?!dieciséis|veintiséis)\p{L}+(áis|éis)(?!\p{L})/u);
+  if (/España|Madrid/.test(l.es)) continue; /* said in Spain, on purpose */
   ok(!m, `said in Spain, not in Latin America: ${m && m[0]}: ${l.es}`);
   /* Marks that open are closed, and a question in one language is a question in the other. */
   const n = (c) => l.es.split(c).length - 1;

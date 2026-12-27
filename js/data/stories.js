@@ -140,7 +140,7 @@ n | La señora dice que sí. | The lady says yes.
 m | ¡Qué bonita! | How pretty!
 n | Y ella dice: «Todavía me queda bien». | And she says, "It still fits me."
 ? Who is the woman in the photo? | Mrs. Vega | Clara's grandma | Teo's mother
-= 7 | town | The baker's story
+= 7 | health | The baker's story
 n | La señora Vega habla despacio. | Mrs. Vega speaks slowly.
 n | La llave es de su esposo, Tomás. | The key belongs to her husband, Tomás.
 f | ¿Y qué abre? | And what does it open?
@@ -168,7 +168,7 @@ f | ¡Teo! Llueve, y tu gato está seco. | Teo! It's raining, and your cat is dr
 m | Entonces no viene de la calle. | Then he hasn't been on the street.
 f | Viene de arriba. | He's been upstairs.
 ? What is strange about the cat? | He's dry in the rain | He's very hungry | He has the key
-= 9 | market | Following Canela
+= 9 | restaurant | Following Canela
 n | Clara compra pescado en el mercado. | Clara buys fish at the market.
 f | Medio kilo, por favor. Es para un gato muy inteligente. | Half a kilo, please. It's for a very smart cat.
 n | En el edificio, Canela come todo el pescado. | In the building, Canela eats all the fish.

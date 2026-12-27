@@ -4,7 +4,7 @@
 require("./load.js");
 const { PATH, Reader, Langs, GLOSS, Spanish, SERIES, VoiceKey } = globalThis, L = Langs.get("es");
 let fails = 0, checks = 0;
-const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
+const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 90) console.log("FAIL " + m); } };
 const whole = (t, id) => { const k = L.split(t); ok(k.map((x) => x.t).join("") === Spanish.clean(t), `${id} splits without losing text: ${t}`); return k; };
 for (const l of PATH.es.flatMap((s) => s.lessons).filter((x) => x.kind === "story")) {
   const lost = whole(l.read.text, l.id).filter((x) => !x.sep && L.counts(x) && !L.find(x.k)).map((x) => x.t);

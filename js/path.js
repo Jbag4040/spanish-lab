@@ -27,7 +27,7 @@
       chunk(th.sentences.map((s, i) => lineItem(L, `s.${th.id}.${i}`, s, th.sentences)), 3)
         .forEach((ss, i) => out.push({ id: `${th.id}-s${i}`, title: N.sentences(title, i + 1), icon: "💬", items: ss }));
       /* More sentences, for the words the rest of the course hardly repeats (js/data/extra.js). */
-      if (th.extra) chunk(th.extra.map((s, i) => Object.assign(lineItem(L, `s.${th.id}.x${i}`, s, [...th.extra, ...th.sentences]), { review: true })), 4)
+      if (th.extra) chunk(th.extra.map((s, i) => Object.assign(lineItem(L, `s.${th.id}.x${i}`, s, [...th.extra, ...th.sentences]), { review: !s.light })), 4)
         .forEach((ss, i) => out.push({ id: `${th.id}-x${i}`, title: N.extra(title, i + 1), icon: "🔁", added: true, items: ss }));
       [th.talk, ...(th.more || [])].forEach((talk, n) => out.push(Object.assign({ id: `${th.id}-talk${n ? n + 1 : ""}`, title: N.talk(title, n + 1), icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => lineItem(L, `d.${th.id}${n ? n + 1 : ""}.${i}`, l, talk)) }, n ? {} : { tip: L.notes[th.id] || null, culture: true })));
       return out;

@@ -39,7 +39,7 @@ if (process.argv[2]) console.log(`once: ${lonely.length} of ${known.size}: ${lon
 /* ── sentences on the schedule ── */
 for (const id of ["es"]) {
   const all = [...PATH.items.values()].filter((it) => it.kind === "sent" && it.id.startsWith(id + ".")), back = all.filter((it) => it.review);
-  ok(back.length > 180 && back.length < 500, `${id}: ${back.length} sentences come back`);
+  ok(back.length > 600 && back.length < 950, `${id}: ${back.length} sentences come back`);
   ok(back.every((it) => it.tiles.length > 1 && !/\.d\./.test(it.id)), id + ": lines of conversations are not on the schedule");
   for (const t of THEMES) ok(back.some((it) => it.id.startsWith(`${id}.s.${t.id}.`)), `${id}: a sentence of ${t.id} comes back`);
 }
