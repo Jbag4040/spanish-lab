@@ -1,0 +1,23 @@
+/* Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
+/* The pictures and the guides are drawn without a hole in them, and no picture comes twice before all have been seen. */
+"use strict";
+globalThis.document = {}; globalThis.localStorage = { getItem: () => null, setItem: () => {} };
+require("../js/scenes.js"); require("../js/guide.js");
+const { Scenes, Guide } = globalThis, fs = require("fs"), file = (f) => fs.readFileSync(require("path").join(__dirname, "..", f), "utf8");
+let fails = 0, checks = 0;
+const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } };
+/** Every tag that is opened is closed, in order. */
+const sound = (svg) => { const open = []; for (const [, end, tag, self] of svg.matchAll(/<(\/?)([a-zA-Z]+)[^>]*?(\/?)>/g)) { if (self) continue; if (end) { if (open.pop() !== tag) return false; } else open.push(tag); } return !open.length; };
+const N = Scenes.size * Scenes.lights, seen = new Set();
+ok(Scenes.size === 24 && new Set(Scenes.list.map((s) => s.en)).size === 24, "24 different pictures");
+for (let i = 0; i < Scenes.size; i++) for (let t = 0; t < Scenes.lights; t++) { const s = Scenes.art(i, t); ok(!/NaN|undefined|\[object/.test(s), `bad value in ${Scenes.list[i].en}`); ok(sound(s), `broken drawing: ${Scenes.list[i].en}`); }
+for (let i = 0; i < N; i++) { const s = Scenes.slot(i); seen.add(s.scene + "." + s.time); }
+ok(seen.size === N, `no picture repeats in ${N} lessons`);
+ok(Scenes.get(-1).url.length > 500 && Scenes.get(N * 3 + 5).caption, "any place on the path has a picture");
+ok(Guide.WHO.length === 5, "five guides");
+for (const w of Guide.WHO) for (const m of ["idle", "wave", "happy", "sad"]) { const s = Guide.svg(w.id, m); ok(!/NaN|undefined/.test(s) && sound(s), `${w.id} ${m}`); }
+ok(sound(Guide.mark()), "the logo");
+/* Dark is the only look: nothing may follow the device's setting. */
+ok(!/prefers-color-scheme/.test(file("css/styles.css") + file("index.html")) && /color-scheme:dark/.test(file("css/styles.css")), "dark only");
+console.log(`${checks} checks, ${fails} failures`);
+process.exit(fails ? 1 : 0);

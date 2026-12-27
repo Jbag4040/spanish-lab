@@ -1,0 +1,34 @@
+# From Thai Lab to a program of its own
+
+Thai Lab's guide says of a program of its own: "Nobody has done this yet, so expect a surprise or two." This is what it took, from
+the template as of commit `db31052` (December 26, 2026), so that improvements can be copied in both directions and the next language goes faster.
+
+## Changes worth taking back to the template
+
+| File | Change |
+|---|---|
+| `js/app.js` | `ONLY`: with a single language the first screen asks for a guide, not a language, and the switch disappears |
+| `js/app.js`, `ai.js`, `count.js` | `LabAI.on`: without a worker's address the AI tutor and the anonymous counts are not shown at all |
+| `js/app.js` | Writing sheets and writing on the screen may be missing as files, not only as data |
+| `js/voice.js` | Numbers are put together from clips by the pack's `numberWord` pattern; the device's voices are chosen by the pack's `voices` pattern. Before, both were English |
+| `js/voice.js`, `voicekey.js` | Four voices take turns over words and sentences, instead of two |
+| `js/quiz.js` | A typed answer that is nearly one of several right ones ("la casa / casa") now gets the hint "very close"; `¿¡«»` are ignored like other marks |
+| `js/path.js` | `closeBy: true` in a pack: words such as *but*, *with* and *already* are taught just before the first sentences that use them, not in one long list |
+| `js/drills.js` | The hands-free drill offers only the sets a language has. Before, it failed without the ladder of syllables or the clusters |
+| `js/reader.js` | Only the measuring is left. Splitting a text into words belongs to the pack |
+| `tools/check-pack.js` | Interface texts are compared with one set |
+
+## Renamed
+
+Everything the browser stores begins with `spanishlab.`, saved files are `spanishlab-shell` and `spanishlab-audio`, and the shared
+account keeps the progress under `labs.spanish`. `tests/fixtest.js` fails if a Thai Lab name comes back. Both programs can stand at
+the same address without touching each other.
+
+## Written new
+
+`js/spanish.js` (the counterpart of `thai.js`), `js/lang/es.js`, all of `js/data/`, `js/scenes.js`, `js/guide.js`, `js/voicekey.js`, the look in
+`css/styles.css`, icons and launch pictures, `tools/voice/`, and the tests `spanishtest`, `readertest`, `pathtest`, `fixtest`, `scenetest`, `voicetest`.
+
+## Left out
+
+`thai.js`, `aiviews.js`, `hand.js`, `pad.js`, `sheets.js`, `sheetviews.js`, `writeviews.js`, the worker, the exams and the workbooks.

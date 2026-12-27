@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' blob: https://linux-lab-api.jmayo-dev.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spanish Lab · Learn Spanish from zero</title>
+  <meta name="description" content="Learn Spanish from zero, in English. Real voices, short lessons, conversations to act out, and one long story. Free, and works offline.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#21173a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- As an app on the Home Screen: full screen under the clock, its own name and icon, and a first picture for every iPhone. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spanish Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=1">
+  <link rel="apple-touch-startup-image" href="splash/640x1136.png?v=1" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/750x1334.png?v=1" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1242x2208.png?v=1" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1125x2436.png?v=1" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/828x1792.png?v=1" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1242x2688.png?v=1" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1170x2532.png?v=1" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1179x2556.png?v=1" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1206x2622.png?v=1" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1260x2736.png?v=1" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1284x2778.png?v=1" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1290x2796.png?v=1" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1320x2868.png?v=1" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="preload" href="fonts/asap-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="icons/tab-32.png?v=1" type="image/png" sizes="32x32">
+  <link rel="icon" href="icons/tab-48.png?v=1" type="image/png" sizes="48x48">
+  <link rel="icon" href="icons/icon-192.png?v=1" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <div id="bg" aria-hidden="true"></div>
+  <header class="top" id="top"></header>
+  <!-- Seen until the program is here. js/app.js takes its place. -->
+  <main id="app" tabindex="-1"><div class="boot" role="status"><img src="icons/icon-96.png?v=1" width="96" height="96" alt=""><b>Spanish Lab</b><span>Loading…</span><i aria-hidden="true"></i><small>The first visit takes the longest.</small></div></main>
+  <nav class="tabs" id="tabs" aria-label="Main"></nav>
+  <noscript><p>Spanish Lab needs JavaScript.</p></noscript>
+  <script src="js/device.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/voicekey.js"></script>
+  <script src="js/tones.js"></script>
+  <script src="js/spanish.js"></script>
+  <script src="js/data/core.js"></script>
+  <script src="js/data/themes1.js"></script>
+  <script src="js/data/themes2.js"></script>
+  <script src="js/data/more.js"></script>
+  <script src="js/data/stories.js"></script>
+  <script src="js/data/sounds.js"></script>
+  <script src="js/data/goals.js"></script>
+  <script src="js/data/voices.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/phones.js"></script>
+  <script src="js/mouth.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/pick.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/lang/es.js"></script>
+  <script src="js/exams.js"></script>
+  <script src="js/path.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/memory.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/pack.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/count.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/tales.js"></script>
+  <script src="js/checkup.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/drills.js"></script>
+  <script src="js/workshop.js"></script>
+  <script src="js/chimes.js"></script>
+  <script src="js/resume.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
