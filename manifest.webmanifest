@@ -1,7 +1,7 @@
 {
   "name": "Spanish Lab",
   "short_name": "Spanish Lab",
-  "description": "Learn Spanish from zero, in English. Hear it, say it, keep it.",
+  "description": "Learn Spanish from zero, in English. Aprende inglés desde cero, en español.",
   "id": "/spanish-lab/",
   "start_url": "./",
   "scope": "./",

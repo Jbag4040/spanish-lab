@@ -4,13 +4,13 @@
 (function (g) {
   "use strict";
   const WHO = [
-    { id: "lola", name: { en: "Lola" }, what: { en: "llama, the Andes" } },
-    { id: "coco", name: { en: "Coco" }, what: { en: "coquí, Puerto Rico" } },
-    { id: "lupe", name: { en: "Lupe" }, what: { en: "axolotl, Mexico" } },
-    { id: "quique", name: { en: "Quique" }, what: { en: "quetzal, Guatemala" } },
-    { id: "lino", name: { en: "Lino" }, what: { en: "lynx, Spain" } },
+    { id: "lola", name: { en: "Lola", es: "Lola" }, what: { en: "llama, the Andes", es: "llama, los Andes" } },
+    { id: "coco", name: { en: "Coco", es: "Coco" }, what: { en: "coquí, Puerto Rico", es: "coquí, Puerto Rico" } },
+    { id: "lupe", name: { en: "Lupe", es: "Lupe" }, what: { en: "axolotl, Mexico", es: "ajolote, México" } },
+    { id: "quique", name: { en: "Quique", es: "Quique" }, what: { en: "quetzal, Guatemala", es: "quetzal, Guatemala" } },
+    { id: "lino", name: { en: "Lino", es: "Lino" }, what: { en: "lynx, Spain", es: "lince, España" } },
   ];
-  const NONE = { id: "none", name: { en: "None" }, what: { en: "just the lessons" } };
+  const NONE = { id: "none", name: { en: "None", es: "Nadie" }, what: { en: "just the lessons", es: "solo las lecciones" } };
   const current = () => { let id = null; try { id = localStorage.getItem("spanishlab.guide"); } catch (e) { /* private mode */ } return WHO.find((w) => w.id === id) || NONE; };
   const set = (id) => { try { localStorage.setItem("spanishlab.guide", id); } catch (e) { /* private mode */ } };
   /* Keyed by the language of the interface. */
@@ -18,6 +18,9 @@
     en: { choose: "Company while you learn", yours: "Company while you learn", get name() { return current().name.en; }, get welcome() { return `¡Hola! I'm ${current().name.en}. Shall we learn some Spanish?`; },
       tap: ["Five minutes today beats an hour on Sunday.", "Say it out loud. Your mouth is learning too.", "¿Listo? One more lesson.", "Mistakes are how your ear finds the edges.", "Try a word on somebody today."],
       intro: (l, c) => (c ? `${c}. Today: ${l}` : `Today: ${l}`), good: ["¡Muy bien!", "¡Eso es!", "¡Perfecto!", "¡Así se hace!", "¡Exacto!"], bad: ["Casi…", "Not quite.", "Otra vez."], done: "¡Lo lograste! You did it!" },
+    es: { choose: "Compañía mientras aprendes", yours: "Compañía mientras aprendes", get name() { return current().name.es; }, get welcome() { return `Hi! Soy ${current().name.es}. ¿Aprendemos inglés?`; },
+      tap: ["Cinco minutos hoy valen más que una hora el domingo.", "Dilo en voz alta. Tu boca también está aprendiendo.", "Ready? Una lección más.", "Con los errores tu oído encuentra los límites.", "Hoy usa una palabra con alguien."],
+      intro: (l, c) => (c ? `${c}. Hoy: ${l}` : `Hoy: ${l}`), good: ["Very good!", "That's it!", "Perfect!", "Well done!", "Exactly!"], bad: ["Almost…", "Casi.", "Otra vez."], done: "You did it! ¡Lo lograste!" },
   };
   const p = (d, f, a = "") => `<path d="${d}" fill="${f}" ${a}/>`, l = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const c = (x, y, r, f, a = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`, e = (x, y, rx, ry, f, a = "") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${a}/>`;

@@ -7,7 +7,7 @@ let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 20) console.log("FAIL " + m); } };
 const sig = (s) => [s.type === "choice" || s.type === "build" || s.type === "type" || s.type === "speak" ? "q" + s.type + s.id : s.type, s.item && s.item.id, s.pairs && s.pairs.map((p) => p.id).sort().join()].join("|");
 let biggest = 0;
-for (const mic of [false, true]) { Quiz.setMic(mic); for (const course of ["es"]) for (const l of PATH[course].flatMap((s) => s.lessons)) {
+for (const mic of [false, true]) { Quiz.setMic(mic); for (const course of ["es", "en"]) for (const l of PATH[course].flatMap((s) => s.lessons)) {
   if (l.kind === "story" || l.kind === "train" || (!mic && l.kind === "practice")) continue;
   const steps = [{ type: "hello", title: l.title }, ...(l.tip ? [{ type: "tip", tip: l.tip }] : []), ...Quiz.lesson(l, true, l.items, l.items)];
   const intro = l.tip ? 2 : 1, run = { steps, first: 3, asked: 5, retried: new Set(["a"]) };

@@ -397,6 +397,7 @@
   const ICON = {
     "": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>', practice: '<path d="M5 8.5A8 8 0 0 1 19.5 10M19 15.5A8 8 0 0 1 4.5 14M19.8 5.5V10h-4.5M4.2 18.5V14h4.5"/>',
     words: '<path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H7A2 2 0 0 1 5 17.500zM5 17.500A2 2 0 0 1 7 15.500h12M9 8.500h6"/>', letters: '<path d="M6.5 20V10l11 10V10M7.5 6q2.300-2.500 4.600-.9t4.600-.9"/>',
+    w: '<path d="M4 6l4 12.500L12 8l4 10.500L20 6"/>', /* for a language without the ñ */
     ai: '<path d="M4 5.500h16v10.500h-8.500L7 19.500V16H4zM8.500 9.500h7M8.500 12.500h4.500"/>', me: '<circle cx="12" cy="8.500" r="3.700"/><path d="M5 20c.6-4 3.300-6 7-6s6.400 2 7 6"/>', progress: '<path d="M5 19.500V13M10 19.500V8M15 19.500v-8M20 19.500V5"/>',
   };
   const icon = (k) => { const i = h("span", { class: "ti" }); i.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`; return i; };
@@ -416,7 +417,7 @@
       voice() ? h("a", { class: "chip", href: "#/sound", title: t().soundTitle }, face("🔊", t().chipSound)) : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": `🔇 ${t().chipSound}: ${noVoice()}` })));
     const due = dueIds().length;
     tabs.replaceChildren(h("a", { class: "brand", href: "#/", "aria-label": "Spanish Lab", onclick: (e) => { if (run) { e.preventDefault(); goTo("#/"); } } }, h("span", { class: "mark", "aria-hidden": "true" }), h("b", {}, "Spanish Lab")), ...[["", t().learn], ["practice", t().practice], ["words", t().words], ["letters", t().letters], ...(AI ? [["ai", t().aiTab]] : []), ["progress", t().progress], ["me", t().me]].map(([k, label]) =>
-      h("a", { href: "#/" + k, class: k === "ai" || k === "progress" ? "railonly" : null, onclick: (e) => { if (run) { e.preventDefault(); goTo("#/" + k); } }, "aria-current": k === tab ? "page" : null }, icon(k), h("span", {}, label), k === "practice" && due ? h("b", { class: "badge", "aria-label": t().reviewDueShort(due) }, due > 99 ? "99+" : String(due)) : null)));
+      h("a", { href: "#/" + k, class: k === "ai" || k === "progress" ? "railonly" : null, onclick: (e) => { if (run) { e.preventDefault(); goTo("#/" + k); } }, "aria-current": k === tab ? "page" : null }, icon(k === "letters" && !L().script.test("ñ") ? "w" : k), h("span", {}, label), k === "practice" && due ? h("b", { class: "badge", "aria-label": t().reviewDueShort(due) }, due > 99 ? "99+" : String(due)) : null)));
     tabs.querySelector(".mark").innerHTML = Guide.mark();
   }
 
@@ -483,10 +484,10 @@
   function chooser() {
     const pick = (c) => () => { course = c; write("spanishlab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
     return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), startMark(),
-      h("h1", {}, "Spanish Lab"), h("p", { class: "lead" }, "Learn Spanish from zero: hear it, say it, keep it. A few minutes a day, free, with no account needed."),
-      Langs.all().map((p) => btn([h("strong", {}, ONLY ? "Start" : p.pick[0]), h("small", {}, p.pick[1])], pick(p.id), "big-choice" + (ONLY ? " go" : ""))),
+      h("h1", {}, "Spanish Lab"), h("p", { class: "lead" }, "Hear it, say it, keep it. A few minutes a day, free, with no account needed."), ONLY ? null : h("p", { class: "lead", lang: "es" }, "Escúchalo, dilo, no lo olvides. Unos minutos al día, gratis y sin abrir una cuenta."),
+      Langs.all().map((p) => btn([h("strong", {}, ONLY ? "Start" : p.pick[0]), h("small", {}, p.pick[1])], pick(p.id), "big-choice" + (ONLY ? " go" : ""), { lang: p.page })),
       /* A phone app starts empty, whatever was done in the browser: progress comes with the account. */
-      LabAccount.user() ? null : h("p", {}, h("a", { href: "#/me" }, "Started already? Sign in")));
+      LabAccount.user() ? null : h("p", {}, h("a", { href: "#/me" }, "Started already? Sign in"), ONLY ? null : [h("br"), h("a", { href: "#/me", lang: "es" }, "¿Ya empezaste? Inicia sesión")]));
   }
 
   /* The top of the first page: a picture, today's session, and one button. */
@@ -820,7 +821,7 @@
     const hide = plain() && !scripted(q.id);
     const show = (x) => (hide && !canRead(x) ? latin(x) : x);
     const note = q.note && hide ? q.note.replace(new RegExp(L().script.source + "+\\s*", "g"), "") : q.note;
-    const under = (x) => (q.pair ? null : soundOf(x) ? h("small", { class: "say" }, soundOf(x)) : hide && canRead(x) && isWord(x) ? h("small", { class: "say" }, latin(x)) : null);
+    const under = (x) => (q.pair ? null : soundOf(x) && soundOf(x) !== q.answer ? h("small", { class: "say" }, soundOf(x)) : hide && canRead(x) && isWord(x) ? h("small", { class: "say" }, latin(x)) : null);
     const judge = (given, el) => {
       if (answered) return;
       const g = Quiz.grade(q, given), ok = g.ok, again = run.retried.has(q.id);
@@ -1189,7 +1190,7 @@
     const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
       h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", { open: !!cert(L.id) }, levelHead(L.id), certLink(L.id)))), h("h2", {}, t().settings), h("details", { class: "company" }, h("summary", {}, `${lines().yours}: ${Guide.current().name.en}`), guidePicker(L().page, route)), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, LabAI.on ? [toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote)] : null, h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, ONLY ? null : h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", { open: !!cert(L.id) }, levelHead(L.id), certLink(L.id)))), h("h2", {}, t().settings), h("details", { class: "company" }, h("summary", {}, `${lines().yours}: ${Guide.current().name[L().page]}`), guidePicker(L().page, route)), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, LabAI.on ? [toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote)] : null, h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, ONLY ? null : h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
       h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     root.append(signInBox());
     const fail = () => tell(t().errors.other);

@@ -48,7 +48,7 @@ const LOOK = `(() => {
   const home = `http://127.0.0.1:${server.address().port}/`;
   const chrome = spawn(FOUND, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${path.join(tmp, "profile")}`, "--no-first-run", "--disable-gpu", "--mute-audio", ...(env.CI || (process.getuid && process.getuid() === 0) ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const done = (code) => { chrome.kill(); server.close(); setTimeout(() => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* Windows may still hold it */ } process.exit(code); }, 300); };
-  setTimeout(() => { console.log("FAIL the browser test took more than 15 minutes"); done(1); }, 900000).unref();
+  setTimeout(() => { console.log("FAIL the browser test took more than 30 minutes"); done(1); }, 1800000).unref();
   const port = await new Promise((go, no) => { let s = ""; chrome.stderr.on("data", (d) => { s += d; const m = s.match(/ws:\/\/[^:]+:(\d+)/); if (m) go(m[1]); }); chrome.on("exit", () => no(new Error("Chrome did not start: " + s.slice(0, 300)))); });
   const target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page");
   const ws = new WebSocket(target.webSocketDebuggerUrl), waiting = new Map(); let n = 0, errors = [];

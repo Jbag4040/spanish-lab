@@ -8,7 +8,7 @@ require("../../tests/load.js");
 const { PATH, Langs, VoiceKey, DRILLS, STORIES, SERIES, THEMES, Spanish } = globalThis, L = Langs.get("es"), all = new Map();
 const add = (t, ...v) => { const k = VoiceKey.key(t); if (!VoiceKey.clean(t)) return; if (!all.has(k)) all.set(k, { t: String(t).split(" / ")[0], v: [] }); const x = all.get(k); for (const w of v.length ? v : [VoiceKey.voiceOf(t)]) if (!x.v.includes(w)) x.v.push(w); };
 for (const w of L.dict.WORDS.values()) add(L.word(w).say);
-for (const it of PATH.items.values()) {
+for (const it of PATH.items.values()) if (it.id.startsWith("es.")) {
   if (it.kind === "read") add(it.say); else if (it.kind === "alpha") add(it.a.word);
   else if (it.kind === "pair") for (const x of [it.a, it.b]) add(x, "f", "m", "f2", "m2");
   else if (it.kind === "sent") it.s.who ? add(it.say, it.s.who) : add(it.say);

@@ -18,15 +18,20 @@
   "use strict";
   const SIDES = g.EXAM_SIDES || [];
   const LEVELS = ["A1", "A2", "B1", "B2"];
-  /* Share of the marks that is a pass, from the published pass marks of the exams these are modeled on. */
+  /* Share of the marks that is a pass, by the language tested, from the published pass marks of the exams these are modeled on: DELE for
+   * Spanish; for English, LanguageCert at A1 and A2 and Cambridge at B1 and B2. */
+  const SIX = { l: 0.6, r: 0.6, w: 0.6, s: 0.6 };
   const PASS = {
-    A1: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
-    A2: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
-    B1: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
-    B2: { l: 0.6, r: 0.6, w: 0.6, s: 0.6 },
+    es: { A1: SIX, A2: SIX, B1: SIX, B2: SIX },
+    en: {
+      A1: { l: 0.5, r: 0.5, w: 0.5, s: 0.5 },
+      A2: { l: 17 / 25, r: 20 / 30, w: 18 / 30, s: 27 / 45 },
+      B1: { l: 18 / 25, r: 23 / 32, w: 24 / 40, s: 18 / 30 },
+      B2: { l: 18 / 30, r: 24 / 42, u: 18 / 28, w: 24 / 40, s: 36 / 60 },
+    },
   };
   /* Skills that are added up together, where the real exam does so: each pair has to reach the pass mark by itself. */
-  const DELE = [["r", "w"], ["l", "s"]], PAIRS = { A1: DELE, A2: DELE, B1: DELE, B2: DELE };
+  const PAIRS = { es: [["r", "w"], ["l", "s"]] };
   /* What writing and speaking are marked on, each from 0 to 5; the last one for speaking counts for a third. */
   const CRITERIA = {
     w: { A1: ["content", "organize", "language"], A2: ["content", "organize", "language"], B1: ["content", "style", "organize", "language"], B2: ["content", "style", "organize", "language"] },
@@ -45,8 +50,8 @@
   }
 
   /** An exam as data. side: the language being tested. Every text is { t: in that language, m: its meaning }. */
-  function parse(source, side) {
-    const at = SIDES.indexOf(side), other = SIDES[1 - at];
+  function parse(source, side, sides = SIDES) {
+    const at = sides.indexOf(side), other = sides[1 - at];
     const both = (s) => { const p = s.split(" ;; "); return p.length > 1 ? { t: p[at].trim(), m: p[1 - at].trim() } : { t: s.trim(), m: "" }; };
     const papers = [];
     let paper = null, part = null, q = null, wait = null, nr = 0, time = null, pics = [];
@@ -92,20 +97,17 @@
   }
 
   const cache = new Map();
+  /* A language may bring exams of its own, in the shape of the exams people take in it: g.EXAM_OWN[side] = { sides, EXAM, TRAIN }. */
+  function read(kind, side, level) {
+    const own = (g.EXAM_OWN || {})[side], src = own ? own[kind][level] : (g[kind + "_TEXT"] || {})[level], sides = own ? own.sides : SIDES, k = kind + side + level;
+    if (!src || !sides.includes(side)) return null;
+    if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side, sides), { level }));
+    return cache.get(k);
+  }
   /** The exam of a level in a language, or null. */
-  function get(side, level) {
-    const src = (g.EXAM_TEXT || {})[level], k = side + level;
-    if (!src || !SIDES.includes(side)) return null;
-    if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side), { level }));
-    return cache.get(k);
-  }
+  const get = (side, level) => read("EXAM", side, level);
   /** Training for a level's exam: the same kinds of task with advice, as papers named after their skill, or null. */
-  function training(side, level) {
-    const src = (g.TRAIN_TEXT || {})[level], k = "train" + side + level;
-    if (!src || !SIDES.includes(side)) return null;
-    if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side), { level }));
-    return cache.get(k);
-  }
+  const training = (side, level) => read("TRAIN", side, level);
   const levels = (side) => LEVELS.filter((l) => get(side, l));
   const paperOf = (exam, id) => exam.papers.find((p) => p.id === id);
   const skillsOf = (paper) => [...new Set(paper.parts.map((p) => p.skill))];
@@ -169,16 +171,16 @@
     return (rest.reduce((a, b) => a + b, 0) / rest.length * 2 + marks[marks.length - 1]) / 15;
   }
   /** A share of the marks as points from 0 to 100, in which 60 is always the pass. */
-  function points(level, skill, share) {
-    const p = PASS[level][skill], s = Math.max(0, Math.min(1, share));
+  function points(level, skill, share, side) {
+    const p = PASS[side][level][skill], s = Math.max(0, Math.min(1, share));
     return Math.round(s < p ? 60 * s / p + 1e-9 - (s / p > 0.99 ? 0.5 : 0) : 60 + 40 * (s - p) / (1 - p));
   }
   /** The result of an exam from { l: [points, when], … }: every paper counts the same, so a strong one makes up for a weak one. */
-  function result(level, marks) {
-    const skills = Object.keys(PASS[level]), have = skills.filter((k) => marks && marks[k]);
+  function result(level, marks, side) {
+    const skills = Object.keys(PASS[side][level]), have = skills.filter((k) => marks && marks[k]);
     if (have.length < skills.length) return { skills, have, all: false };
     const total = Math.round(skills.reduce((a, k) => a + marks[k][0], 0) / skills.length);
-    const short = (PAIRS[level] || []).some((p) => p.reduce((a, k) => a + marks[k][0], 0) / p.length < 60);
+    const short = (PAIRS[side] || []).some((p) => p.reduce((a, k) => a + marks[k][0], 0) / p.length < 60);
     return { skills, have, all: true, total, grade: short ? "below" : total >= 90 ? "top" : total >= 75 ? "good" : total >= 60 ? "pass" : "below", at: Math.max(...skills.map((k) => marks[k][1])) };
   }
   /** Every line that is spoken in the exams of a language: [who, text, words]. For the voice tools. */

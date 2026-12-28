@@ -27,14 +27,14 @@
     const waiting = (p, a) => a && a.over && p.parts.some((k) => k.type === "write" || k.type === "say") && !a.marks;
     const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
     function got(level, skill, share) {
-      const k = course() + "." + level, pts = E.points(level, skill, share), old = marksOf(level)[skill];
+      const k = course() + "." + level, pts = E.points(level, skill, share, course()), old = marksOf(level)[skill];
       if (!old || pts > old[0]) state().exams = Object.assign({}, state().exams, { [k]: Object.assign({}, marksOf(level), { [skill]: [pts, Date.now()] }) });
       save();
       return pts;
     }
 
     /* ── the list, one exam, and the way in from the course ── */
-    const badge = (level) => { const r = E.result(level, marksOf(level)); return r.all ? h("span", { class: "exbadge " + (r.total >= 60 ? "ok" : "") }, `${r.total}`) : r.have.length ? h("span", { class: "exbadge" }, `${r.have.length} / ${r.skills.length}`) : null; };
+    const badge = (level) => { const r = E.result(level, marksOf(level), course()); return r.all ? h("span", { class: "exbadge " + (r.total >= 60 ? "ok" : "") }, `${r.total}`) : r.have.length ? h("span", { class: "exbadge" }, `${r.have.length} / ${r.skills.length}`) : null; };
     /** On the path, after the section that ends a level. */
     const card = (level) => (exam(level) ? h("a", { class: "excard", href: "#/exam/" + level }, h("b", { class: "exlevel", "aria-hidden": "true" }, level), h("span", {}, h("b", {}, T().exam(level)), h("small", {}, T().card)), badge(level)) : null);
     /** On the first page: the level is finished and its exam not taken yet. */
@@ -48,7 +48,7 @@
         h("div", { class: "exlist" }, levels().map((l) => h("a", { class: "excard", href: "#/exam/" + l }, h("b", { class: "exlevel", "aria-hidden": "true" }, l), h("span", {}, h("b", {}, T().exam(l)), h("small", {}, T().aim[l])), badge(l)))), smallprint());
     }
     function overview(level) {
-      const e = exam(level), r = E.result(level, marksOf(level)), top = level === E.LEVELS[E.LEVELS.length - 1];
+      const e = exam(level), r = E.result(level, marksOf(level), course()), top = level === E.LEVELS[E.LEVELS.length - 1];
       const rows = e.papers.map((p) => {
         const a = load(level, p.id), best = E.skillsOf(p).filter((k) => marksOf(level)[k]), go = (label, cls) => h("a", { class: cls || "btn", href: `#/exam/${level}/${p.id}` }, label);
         return h("li", { class: "expaper" }, h("div", {}, h("h3", {}, paperName(p)), h("p", { class: "muted small" }, `${T().mins(p.min)}. ${sizeOf(p)}`),
@@ -195,9 +195,9 @@
       /* Handed in: the marks, what was right, and marking what only a person can judge. */
       function after() {
         const s = E.score(p, a.ans, L()), writes = qs.filter((k) => k.part.type === "write");
-        const lines = Object.entries(s).map(([k, v]) => { const pts = E.points(level, k, v.got / v.of); return h("div", { class: "exscore" + (pts >= 60 ? " ok" : "") }, h("small", {}, T().skill[k]), h("b", {}, String(pts)), h("span", {}, pts >= 60 ? T().passed : T().failed), h("small", {}, T().marks(v.got, v.of))); });
+        const lines = Object.entries(s).map(([k, v]) => { const pts = E.points(level, k, v.got / v.of, course()); return h("div", { class: "exscore" + (pts >= 60 ? " ok" : "") }, h("small", {}, T().skill[k]), h("b", {}, String(pts)), h("span", {}, pts >= 60 ? T().passed : T().failed), h("small", {}, T().marks(v.got, v.of))); });
         const box = h("div", { class: "exwrites" }), scores = h("div", { class: "exscores" }, lines);
-        const written = () => { if (!a.marks) return; const pts = E.points(level, "w", a.marks.reduce((b, m) => b + E.judged("w", m), 0) / a.marks.length); scores.append(h("div", { class: "exscore" + (pts >= 60 ? " ok" : "") }, h("small", {}, T().skill.w), h("b", {}, String(pts)), h("span", {}, pts >= 60 ? T().passed : T().failed))); };
+        const written = () => { if (!a.marks) return; const pts = E.points(level, "w", a.marks.reduce((b, m) => b + E.judged("w", m), 0) / a.marks.length, course()); scores.append(h("div", { class: "exscore" + (pts >= 60 ? " ok" : "") }, h("small", {}, T().skill.w), h("b", {}, String(pts)), h("span", {}, pts >= 60 ? T().passed : T().failed))); };
         written();
         if (writes.length) put(box, h("h2", {}, a.marks ? T().skill.w : T().judge), a.marks ? null : h("p", { class: "muted" }, T().judgeSub), judgeWriting(writes));
         put(root, top(), h("h2", {}, T().done), scores, h("p", { class: "muted small" }, T().pass + "."), box,
@@ -259,7 +259,7 @@
           step();
         }
         function judge() {
-          const saved = a.marks, marks = saved || [], grid = criteria("s", level, marks, !!saved), pts = saved && E.points(level, "s", E.judged("s", saved));
+          const saved = a.marks, marks = saved || [], grid = criteria("s", level, marks, !!saved), pts = saved && E.points(level, "s", E.judged("s", saved), course());
           put(root, top(), saved ? h("div", { class: "exscores" }, h("div", { class: "exscore" + (pts >= 60 ? " ok" : "") }, h("small", {}, T().skill.s), h("b", {}, String(pts)), h("span", {}, pts >= 60 ? T().passed : T().failed))) : h("p", { class: "want" }, T().speakEnd),
             h("ol", { class: "exturns" }, steps.map((q, k) => h("li", {}, q.rec.map((r) => h("p", {}, btn("🔊", () => says([r]), "btn round", { "aria-label": t().listen }), " ", face(r.t), aid(level, q.part, r.t), mean(r))), pics(q),
               saved ? null : tapes[k] ? h("p", {}, h("small", {}, T().speakMine), h("audio", { controls: true, src: tapes[k] })) : h("p", { class: "muted small" }, T().speakLost),

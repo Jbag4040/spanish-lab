@@ -10,11 +10,13 @@ const ok = (c, m) => { n++; if (!c) { bad++; if (bad < 40) console.log("FAIL", m
 /* ── the path of the pen ── */
 for (const c of "abcdefghijklmnñopqrstuvwxyzáéíóúüABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ0123456789¿?¡!.,") ok(Hand.knows("es", c), "no strokes for " + c);
 for (const w of Spanish.WORDS.values()) if (/^[\p{L} ]+$/u.test(w.es)) ok(Hand.knows("es", w.es), "cannot write " + w.es);
+for (const w of globalThis.English.WORDS.values()) if (/^[a-z ]+$/i.test(w.word)) ok(Hand.knows("en", w.word), "cannot write " + w.word);
+for (const c of ["es", "en"]) { ok(SHEETS[c].words.length > 30, `${SHEETS[c].words.length} themes have words to write`); for (const u of SHEETS[c].words) ok(u.words.length > 4 && u.words.every((w) => Hand.knows(c, w.text) && w.mean && w.pic), "words of " + u.title); }
 for (const u of SHEETS.es.words) ok(u.words.length > 4 && u.words.every((w) => Hand.knows("es", w.text) && w.mean && w.pic), "words of " + u.title);
 ok(SHEETS.es.words.length > 30, `${SHEETS.es.words.length} themes have words to write`);
 for (const f of SHEETS.es.families) ok(f.words.length > 2 && f.words.every((w) => w.text.endsWith(f.end)), "family " + f.end);
 /* What a learner drew. */
-for (const [lang, list] of [["es", "A a B g i k Q s 5 ñ á ü Ñ É ¿ ¡".split(" ")]]) for (const ch of list) {
+for (const [lang, list] of [["es", "A a B g i k Q s 5 ñ á ü Ñ É ¿ ¡".split(" ")], ["en", "A a B g W w 7".split(" ")]]) for (const ch of list) {
   const b = Hand.lines(lang).base, path_ = Hand.lay(ch, lang).parts.flatMap((p) => p.strokes.map((s) => s.map(([x, y]) => [p.x + x, p.y + y - b])));
   ok(Hand.check(ch, lang, path_) === "good", `${ch} drawn right is right`); ok(Hand.check(ch, lang, path_.map((s) => s.slice().reverse())) === "dir", `${ch} drawn backwards is noticed`);
   ok(Hand.check(ch, lang, [path_[0].slice(0, 2)]) === "short", `half of ${ch} is not enough`); ok(["off", "start"].includes(Hand.check(ch, lang, [[[900, -300], [1500, 900], [1900, -200]]])), `a scribble is not ${ch}`);
@@ -40,7 +42,7 @@ for (const [lang, list] of [["es", "A a B g i k Q s 5 ñ á ü Ñ É ¿ ¡".spli
 /* ── the sheets ── */
 const box = (svg) => { let out = 0; const [, , W, H] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number); for (const [, d] of svg.replace(/<g transform.*?<\/g>/g, "").matchAll(/ d="([^"]+)"/g)) { const v = d.match(/-?\d+(\.\d+)?/g); if (!v || /[HVh]/.test(d)) continue; for (let i = 0; i + 1 < v.length; i += 2) if (v[i] < 8 || v[i] > W - 8 || v[i + 1] < 8 || v[i + 1] > H - 16) out++; } return out; };
 for (const lang of Langs.ids()) {
-  const D = SHEETS[lang], t = I18N.en.sh, L = Langs.get(lang), kinds = Sheets.kinds(lang);
+  const D = SHEETS[lang], L = Langs.get(lang), t = L.ui.sh, kinds = Sheets.kinds(lang);
   ok(kinds.length === 19, lang + " has all its kinds of sheet");
   for (const k of kinds) {
     ok(t.kinds[k.id] && t.kinds[k.id][0] && t.how[k.id === "own" ? "own" : k.id], `${lang} ${k.id} has its texts`);
@@ -62,8 +64,8 @@ for (const lang of Langs.ids()) {
   const inSets = new Set(D.sets.filter((s) => /^s/.test(s.id)).flatMap((s) => s.items)); for (const x of D.all) ok(inSets.has(x), `${lang}: ${x} is in no set`);
 }
 
-const clip = (text) => { const k = VoiceKey.key(text); return ["f", "m", "f2", "m2"].some((v) => fs.existsSync(path.join(__dirname, "../audio/es", v, k + ".mp3"))); };
-for (const s of SHEETS.es.sets) for (const x of s.items) ok(clip(SHEETS.es.info(x).say), "no voice for " + SHEETS.es.info(x).say);
+const clip = (text, c) => { const k = VoiceKey.key(text); return ["f", "m", "f2", "m2"].some((v) => fs.existsSync(path.join(__dirname, "../audio/" + c, v, k + ".mp3"))); };
+for (const c of ["es", "en"]) for (const s of SHEETS[c].sets) for (const x of s.items) ok(clip(SHEETS[c].info(x).say, c), `no ${c} voice for ${SHEETS[c].info(x).say}`);
 console.log(`${n} checks, ${bad} failures`);
 process.exit(bad ? 1 : 0);
 /* Spanish Lab © 2026 Jonathan Philip Mayo. All rights reserved. */

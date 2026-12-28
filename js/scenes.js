@@ -109,6 +109,33 @@
   const stars = () => { seed = 77; return many(46, () => C(-300 + rnd() * 1200, rnd() * 330, 1 + rnd() * 1.8, "#fff", `opacity="${r1(0.4 + rnd() * 0.6)}"`)); };
   /* Two inks. Every color of a drawing is printed in tile blue or in marigold, whichever it is nearer to, and as dark as an evening:
    * so 24 places in dozens of colors become one set of prints. `keep`: how much of the first color stays visible. */
+  /* The captions in Spanish, for a course whose page is in Spanish. */
+  const ES = new Map(`
+A town square with a yellow church|Una plaza de pueblo con una iglesia amarilla
+Painted houses on a hill, Valparaíso|Casas pintadas en un cerro, Valparaíso
+Balconies and bougainvillea, Cartagena|Balcones y buganvilias, Cartagena
+Windmills in La Mancha|Molinos en La Mancha
+Llamas below the snow, high in the Andes|Llamas bajo la nieve, en lo alto de los Andes
+The mirror of the salt flats, Uyuni|El espejo del salar, Uyuni
+Saguaros in the Sonoran desert|Saguaros en el desierto de Sonora
+Wooden boats on a Caribbean beach|Barcos de madera en una playa del Caribe
+A cool patio with blue tiles, Seville|Un patio fresco de azulejos azules, Sevilla
+Fruit at the market|Fruta en el mercado
+A street dressed in papel picado|Una calle adornada con papel picado
+A volcano over the lake, Atitlán|Un volcán sobre el lago, Atitlán
+Coffee by the window|Un café junto a la ventana
+A guitar in the afternoon sun|Una guitarra al sol de la tarde
+A stepped pyramid in the jungle, Yucatán|Una pirámide escalonada en la selva, Yucatán
+Olive groves in Andalusia|Olivares en Andalucía
+Painted walls in La Boca, Buenos Aires|Paredes pintadas en La Boca, Buenos Aires
+Penguins on a Patagonian shore|Pingüinos en una costa de la Patagonia
+A kitchen with clay pots|Una cocina con ollas de barro
+A mountain bus on its way up|Un autobús que sube la montaña
+Stone terraces in the clouds|Terrazas de piedra entre las nubes
+A fair with lights and a wheel|Una feria con luces y una rueda
+A quiet courtyard with a pool|Un patio tranquilo con una piscina
+A toucan in the rain forest|Un tucán en la selva`.trim().split("\n").map((l) => l.split("|")));
+  const inPage = (name, course) => ((g.Langs && (g.Langs.get(course) || {}).page) === "es" ? ES.get(name) || name : name);
   const INKS = { cool: ["#081120", "#142b4e", "#2b5583", "#6d97bd", "#c9d8e4"], warm: ["#170f12", "#5a3424", "#a86a2c", "#dba550", "#f3dcae"] };
   const rgb = (x) => (x.length === 4 ? [1, 2, 3].map((i) => parseInt(x[i] + x[i], 16)) : [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)));
   const ramp = (list, v) => { const at = Math.min(0.999, Math.max(0, v)) * 4, i = Math.floor(at), a = rgb(list[i]), b = rgb(list[i + 1]); return a.map((x, k) => x + (b[k] - x) * (at - i)); };
@@ -140,7 +167,7 @@
   function get(n, lang, still) {
     const { scene, time } = slot(n), key = `${scene}.${time}.${still ? 1 : 0}`;
     if (!cache.has(key)) cache.set(key, "data:image/svg+xml," + encodeURIComponent(art(scene, time, still)));
-    return { url: cache.get(key), caption: S[scene][0] };
+    return { url: cache.get(key), caption: inPage(S[scene][0], lang) };
   }
   /** One picture by its name, still, by day and in its own colors: the exam asks what is in it. */
   function named(name) { const scene = S.findIndex((s) => s[0] === name); return scene < 0 ? null : { url: "data:image/svg+xml," + encodeURIComponent(art(scene, 1, true, true)), caption: name }; }

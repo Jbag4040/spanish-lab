@@ -27,6 +27,19 @@ A word with a new picture: run `tools/make-icon-font.py` (its first lines say ho
     el hotel;hotel;🏨;+ hoteles              more forms after a plus
     la mañana~morning;morning;🌅;+ la mañana    a second word with the same spelling
 
+## The English course
+
+Both courses share the themes, so a new theme is a new theme in both. What the English side needs besides:
+
+1. `js/data/words-en.js`: only what the shared word list cannot give, such as odd forms, a better meaning, or a word to leave out.
+2. `js/data/es-side.js`: the theme's name, goal, note about life in the United States and questions, in Spanish.
+3. `js/data/again-en.js`: a sentence that makes no sense the other way round ("I am learning Spanish") gets its English twin here.
+4. `node tools/say-en.js FOLDER-OF-THE-CMU-DICTIONARY` spells every new word for Spanish eyes. Run it after any change to an English word.
+5. `python3 tools/voice/make_voice_en.py` makes the missing recordings and lists the doubtful ones in `tools/voice/doubtful-en.txt`.
+6. `npm test`. `tests/englishtest.js` says which word has no meaning, no spelling or no sentence.
+
+American English throughout: *apartment, elevator, cell phone*, and the contractions people use.
+
 ## Rules
 
 - **Write what people say**, in both languages. Translate the situation, not the words.

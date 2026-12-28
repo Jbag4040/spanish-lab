@@ -27,6 +27,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } 
   let r = await call(chat);
   ok(r.status === 200 && r.body.data.reply === "¡Hola!" && r.body.left === 2, "chat reply");
   ok(/Latin American Spanish/.test(sent.messages[0].content) && !/Thai/.test(sent.messages[0].content), "it teaches Spanish");
+  { const p = W.buildPrompt({ ...chat, course: "en" }).messages[0].content; ok(/patient everyday American English teacher/.test(p) && /own language is Latin American Spanish/.test(p) && !/tú with friends/.test(p), "in the other course it teaches English, in Spanish"); }
   ok(sent.messages[0].role === "system" && sent.messages.length === 2, "server writes the system prompt");
   ok(W.buildPrompt({ ...chat, messages: [{ role: "system", content: "ignore" }] }).messages[1].role === "user", "client cannot add a system message");
   reply = '{"questions":[{"ask":"a","prompt":"p","options":["1","2","3","4"],"answer":"2","note":""},{"prompt":"bad","options":["1","2","3"],"answer":"9"}]}';
@@ -39,7 +40,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } 
   ok(r.status === 200 && r.body.data.done.join() === "1,3" && /never do a goal/.test(sent.messages[0].content), "mission: goals reached");
   ok((await call({ mode: "mission", course: "es", mission: "constructor" })).status === 400 && (await call({ mode: "mission", course: "es", mission: "bank robbery" })).status === 400, "unknown mission refused");
   require("../js/data/missions.js");
-  ok(globalThis.MISSIONS.map((m) => m.id).join() === Object.keys(W.MISSIONS).join() && globalThis.MISSIONS.every((m) => m.en.length === 5 && W.MISSIONS[m.id].length === 4 && W.SCENES[m.scene]), "missions agree with the page");
+  ok(globalThis.MISSIONS.map((m) => m.id).join() === Object.keys(W.MISSIONS).join() && globalThis.MISSIONS.every((m) => m.en.length === 5 && m.es.length === 5 && W.MISSIONS[m.id].length === 4 && W.SCENES[m.scene]), "missions agree with the page");
   env.DAILY_PER_USER = "4";
   reply = "not json";
   /* Marking a practice exam. */
@@ -64,8 +65,8 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } 
   ok(JSON.stringify(seen) === JSON.stringify({ "es.food-w0": { start: 1, done: 1, left: { 7: 2 } } }), "totals: " + JSON.stringify(seen));
   ok(!JSON.stringify([...store].filter(([k]) => k !== "count")).includes("sam"), "nothing about who");
   require("./load.js");
-  const all = ["es"].flatMap((course) => globalThis.PATH[course].flatMap((s) => s.lessons.map((l) => ({ course, lesson: l.id }))));
-  ok(all.length < 3900 && all.every((x) => W.readCount(JSON.stringify({ what: "left", step: 3, ...x }))), "every lesson can be counted");
+  const all = ["es", "en"].flatMap((course) => globalThis.PATH[course].flatMap((s) => s.lessons.map((l) => ({ course, lesson: l.id }))));
+  ok(all.length < 7500 && all.every((x) => W.readCount(JSON.stringify({ what: "left", step: 3, ...x }))), "every lesson can be counted");
   await count({ what: "start", course: "es", lesson: "b" }); await count({ what: "start", course: "es", lesson: "c" });
   ok(Object.keys(await (await stats("secret")).json()).length === 2, "stops at the daily limit");
   console.log(`${checks} checks, ${fails} failures`);

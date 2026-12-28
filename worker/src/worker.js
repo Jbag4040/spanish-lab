@@ -38,15 +38,19 @@ const CRITERIA = {
 const EXAMS = { A1: ["content", "organize", "language"], A2: ["content", "organize", "language"], B1: Object.keys(CRITERIA), B2: Object.keys(CRITERIA) };
 
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const TARGET = "everyday Latin American Spanish", BASE = "American English";
+/* What each course teaches, and the language it is explained in. */
+const COURSES = {
+  es: { target: "everyday Latin American Spanish", base: "American English", manner: "Speak the way people really talk every day: use tú with friends and family and usted with strangers, never vosotros; write every accent, ñ, ¿ and ¡." },
+  en: { target: "everyday American English", base: "Latin American Spanish", manner: "Speak the way people in the United States really talk every day, with contractions. Explain in simple, warm Spanish with tú, never vosotros, and point out what Spanish does differently when that is where the mistake comes from." },
+};
 const history = (list) => (Array.isArray(list) ? list : []).slice(-12)
   .map((m) => ({ role: m && m.role === "assistant" ? "assistant" : "user", content: text(m && m.content, 500) }))
   .filter((m) => m.content);
 
 export function buildPrompt(body) {
-  const target = TARGET, base = BASE;
+  const { target, base, manner } = COURSES[body.course === "en" ? "en" : "es"];
   const level = ["beginner", "intermediate", "advanced"].includes(body.level) ? body.level : "beginner";
-  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else. All English must be American: American spelling, words and phrasing. Speak the way people really talk every day: use tú with friends and family and usted with strangers, never vosotros; write every accent, ñ, ¿ and ¡. Never translate word for word.`;
+  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else. All English must be American: American spelling, words and phrasing. ${manner} Never translate word for word.`;
   const json = "Reply with one JSON object and nothing else.";
   const romRule = '"rom" is an empty string';
   if (body.mode === "chat") {
@@ -120,7 +124,7 @@ export function shape(mode, raw) {
 export function readCount(raw) {
   let b = null;
   try { b = JSON.parse(raw); } catch { return null; }
-  if (!b || !["start", "done", "left"].includes(b.what) || b.course !== "es" || typeof b.lesson !== "string" || !/^[\w-]{1,48}$/.test(b.lesson)) return null;
+  if (!b || !["start", "done", "left"].includes(b.what) || !Object.hasOwn(COURSES, b.course) || typeof b.lesson !== "string" || !/^[\w-]{1,48}$/.test(b.lesson)) return null;
   return { what: b.what, id: b.course + "." + b.lesson, step: Math.min(60, Math.max(0, Math.floor(Number(b.step)) || 0)) };
 }
 
@@ -148,7 +152,7 @@ export class Counter {
     if (!m || m.day !== day) m = { day, n: 0, month: now.slice(0, 7), names: m && m.month === now.slice(0, 7) ? m.names : 0 };
     if (m.n >= limit) return Response.json({ ok: false });
     let c = await this.storage.get(key);
-    if (!c) { if (m.names >= 4000) return Response.json({ ok: false }); c = { start: 0, done: 0, left: {} }; m.names += 1; }
+    if (!c) { if (m.names >= 8000) return Response.json({ ok: false }); c = { start: 0, done: 0, left: {} }; m.names += 1; }
     if (what === "left") c.left[step] = (c.left[step] || 0) + 1; else c[what] += 1;
     m.n += 1;
     await this.storage.put({ [key]: c, meta: m });
