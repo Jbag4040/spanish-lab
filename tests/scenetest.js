@@ -16,7 +16,8 @@ ok(seen.size === N, `no picture repeats in ${N} lessons`);
 ok(Scenes.get(-1).url.length > 500 && Scenes.get(N * 3 + 5).caption, "any place on the path has a picture");
 ok(Guide.WHO.length === 5, "five guides");
 for (const w of Guide.WHO) for (const m of ["idle", "wave", "happy", "sad"]) { const s = Guide.svg(w.id, m); ok(!/NaN|undefined/.test(s) && sound(s), `${w.id} ${m}`); }
-ok(sound(Guide.mark()), "the logo");
+/* The logo is a picture: both sizes have to be there, and index.html has to name them, or they are not published nor kept for use without a connection. */
+for (const big of [false, true]) { const src = (Guide.mark(big).match(/src="([^"]+)"/) || [])[1]; ok(sound(Guide.mark(big)) && src && file("index.html").includes(`href="${src}"`) && fs.existsSync(require("path").join(__dirname, "..", src.split("?")[0])), "the logo: " + src); }
 /* Dark is the only look: nothing may follow the device's setting. */
 ok(!/prefers-color-scheme/.test(file("css/styles.css") + file("index.html")) && /color-scheme:dark/.test(file("css/styles.css")), "dark only");
 /* The scenes come out in the evening colors, except the pictures an exam asks the learner to describe. */

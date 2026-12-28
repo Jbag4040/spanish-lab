@@ -76,6 +76,7 @@ ok(E.judged("w", [3, 3, 3]) === 0.6 && Math.abs(E.judged("s", [3, 3, 3, 3]) - 0.
 ok(JSON.stringify(E.order(4, "x")) === JSON.stringify(E.order(4, "x")) && E.order(4, "x").slice().sort().join() === "0,1,2,3", "options keep their order for a seed");
 ok(new Set(Array.from({ length: 60 }, (_, i) => E.order(3, i).join())).size === 6, "and every order comes up");
 ok(new Set(Array.from({ length: 60 }, (_, i) => E.order(3, i)[0])).size === 3, "the right one is not always first");
+for (const odd of ["constructor", "__proto__", "toString", "", "C9", undefined]) ok(E.get("es", odd) === null && E.training("en", odd) === null, "no exam called " + odd);
 /* Kept with the progress. */
 const m = TSync.mergeState({ xp: 1, exams: { "es.A1": { l: [50, 1], r: [70, 1] } } }, { xp: 1, exams: { "es.A1": { l: [65, 2] }, "es.B2": { s: [30, 2] } } }, false);
 ok(m.exams["es.A1"].l[0] === 65 && m.exams["es.A1"].r[0] === 70 && m.exams["es.B2"].s[0] === 30, "two devices: the best of each paper");

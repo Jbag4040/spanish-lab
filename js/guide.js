@@ -57,8 +57,9 @@
     return box;
   }
   const svg = (id, mood) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132"><ellipse class="shadow" cx="60" cy="126" rx="44" ry="4.5" fill="#000" opacity=".3"/><g class="body">${ART[id](mood)}</g></svg>`;
-  /* The logo: the question mark that opens a Spanish question, standing on its head, with the sun for its dot. */
-  const mark = (size = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" ${size} aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1d3f6e"/><path d="M33 27V31C33 38 21.500 38 21.500 46.500A10.500 10 0 0 0 42 48.500" fill="none" stroke="#eef2f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="15" r="4.800" fill="#e3ab4e"/></svg>`;
+  /* The logo: the parrot in the straw hat (art/parrot.png, tools/make-icons.py). Its head where it is small, the whole bird where there is room.
+   * index.html names both files too, so they are published and kept for use without a connection. */
+  const mark = (big) => `<img src="icons/icon-${big ? 192 : 96}.png?v=2" width="96" height="96" alt=""/>`;
   /* The guide with a speech bubble. */
   function says(text, mood, cls) {
     const el = document.createElement("div"), b = document.createElement("div");

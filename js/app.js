@@ -480,7 +480,7 @@
     return h("div", { class: "picker", role: "radiogroup", "aria-label": Guide.SAY[lang].choose }, [Guide.NONE, ...Guide.WHO].map((w) =>
       btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, name(w)), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${name(w)} ${w.what[lang]}` })));
   }
-  const startMark = () => { const m = h("div", { class: "startmark" }); m.innerHTML = Guide.mark(); return m; };
+  const startMark = () => { const m = h("div", { class: "startmark" }); m.innerHTML = Guide.mark(true); return m; };
   function chooser() {
     const pick = (c) => () => { course = c; write("spanishlab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
     return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), startMark(),

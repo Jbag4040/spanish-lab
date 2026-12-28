@@ -99,6 +99,7 @@
   const cache = new Map();
   /* A language may bring exams of its own, in the shape of the exams people take in it: g.EXAM_OWN[side] = { sides, EXAM, TRAIN }. */
   function read(kind, side, level) {
+    if (!LEVELS.includes(level)) return null; /* an address can name anything, "constructor" too */
     const own = (g.EXAM_OWN || {})[side], src = own ? own[kind][level] : (g[kind + "_TEXT"] || {})[level], sides = own ? own.sides : SIDES, k = kind + side + level;
     if (!src || !sides.includes(side)) return null;
     if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side, sides), { level }));

@@ -48,6 +48,8 @@ Made for adults, after the first version felt childish. Two inks, tile blue and 
   whose color is their meaning (a red circle for *rojo*) stay in color. Write new ones without the variation selector U+FE0F.
 - The guide is off until somebody picks an animal under Me, Settings. The path is a list. Nothing falls from the sky after a lesson.
 - Titles are set in Manuale.
+- The icon is the parrot in the straw hat Jon chose on December 28, 2026, in its own full colors: `art/parrot.png`, cut to every size by
+  `tools/make-icons.py`. The whole bird where there is room, its head where the icon is small. It is the program's sign, not a sixth guide.
 
 ## The second course: English for Spanish speakers
 

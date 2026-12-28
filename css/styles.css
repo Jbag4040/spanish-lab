@@ -521,7 +521,7 @@ h1{font-size:2.05rem;line-height:1.15;color:var(--gold-ink)}h2{font-size:1.42rem
 .start .pad::before,.cert::before{content:"";display:block;height:14px;background:var(--tiles) 0 0/14px 14px}
 .start .pad{overflow:hidden}.start .pad::before{margin:-20px -16px 0}.cert{border:0;box-shadow:0 0 0 1px var(--line);padding-top:0;overflow:hidden}.cert::before{width:calc(100% + 52px)}
 .lesson .stage:has(.peek){min-height:0;padding:30px 22px 22px}.company summary{cursor:pointer;font-weight:600;padding:8px 0}
-.startmark{margin:26px 0 0}.startmark svg{width:60px;height:60px;display:block;margin:0 auto}
+.startmark{margin:26px 0 0}.startmark img{width:96px;height:96px;display:block;margin:0 auto}
 /* today: the picture runs into the sheet, the greeting stands on it */
 .hero{height:230px}.hero::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,var(--sheet))}
 .herotext{z-index:1;left:16px;right:16px;bottom:0}.herotext>div:last-child{background:none;padding:0 0 4px}.herotext h1{font-size:1.9rem}.herotext p{color:var(--ink)}.herotext .guia{margin:0}
@@ -540,7 +540,7 @@ h1{font-size:2.05rem;line-height:1.15;color:var(--gold-ink)}h2{font-size:1.42rem
 .guide.plain .speech{border:0;background:none;padding:0;font:600 1.3rem/1.35 var(--title);color:var(--gold-ink)}
 .glyph{color:var(--ink)}.bigshow{background:var(--ground);color:var(--gold-ink)}
 .lgrid.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ltile small{display:block;padding:0 8px;line-height:1.35}
-.mark{display:grid;place-items:center}.mark svg{width:34px;height:34px;display:block}
+.mark{display:grid;place-items:center}.mark img{width:34px;height:34px;display:block}
 .start .lead{max-width:none;font-size:1.08rem}
 .picker{grid-template-columns:repeat(3,1fr)}.pick{justify-content:center}
 @media (min-width:1000px){.hero{height:300px}.herotext{left:22px}.tabs{padding-top:0}.tabs::before{content:"";height:14px;margin:0 -12px 16px;background:var(--tiles) 0 0/14px 14px;flex:none}.tabs .brand b{font-size:1.3rem;color:var(--ink)}}
